@@ -1,24 +1,27 @@
 import { create } from "zustand";
 import { v4 as uuid } from "uuid";
-import type { Section, Content } from "../types";
+import type { Section, Content, Point } from "../types";
 
 type Store = {
   sections: Record<string, Section>;
   rootIds: string[];
-
-  createSection: (parentId?: string) => string;
-  moveSection: (id: string, x: number, y: number) => void;
-  updateContent: (sectionId: string, index: number, patch: Partial<Content>) => void;
-
-  setSelected: (id: string | null) => void;
   selectedId: string | null;
 
-  addContent: (sectionId: string, content: Content) => void;
+  createSection: (parentId?: string | null) => string;
+  moveSection: (id: string, x: number, y: number) => void;
 
+  addContent: (sectionId: string, content: Content) => void;
+  updateContent: (
+    sectionId: string,
+    index: number,
+    patch: Partial<Content>
+  ) => void;
+
+  setSelected: (id: string | null) => void;
   bringToFront: (id: string) => void;
 };
 
-function nextSpawnPosition(existingCount: number) {
+function nextSpawnPosition(existingCount: number): Point {
   const baseX = 60;
   const baseY = 60;
   const stepX = 40;
@@ -29,6 +32,10 @@ function nextSpawnPosition(existingCount: number) {
   const row = Math.floor(existingCount / perRow);
 
   return { x: baseX + col * stepX, y: baseY + row * stepY };
+}
+
+function maxZIndex(sections: Record<string, Section>): number {
+  return Math.max(0, ...Object.values(sections).map((s) => s.zIndex));
 }
 
 export const useStore = create<Store>((set, get) => ({
@@ -43,25 +50,22 @@ export const useStore = create<Store>((set, get) => ({
     const existingCount = state.rootIds.length;
     const position = nextSpawnPosition(existingCount);
 
-    const maxZ =
-      Math.max(
-        0,
-        ...Object.values(state.sections).map(
-          (s: any) => (s?.zIndex as number) ?? 0
-        )
-      ) + 1;
+    const maxZ = maxZIndex(state.sections) + 1;
 
     const newSection: Section = {
       id,
       parentId: parentId ?? null,
       children: [],
       content: [],
-      position: position,
-      ...({ zIndex: maxZ } as any),
+      position,
+      zIndex: maxZ,
     };
 
     set((prev) => {
-      const sections = { ...prev.sections, [id]: newSection };
+      const sections: Record<string, Section> = {
+        ...prev.sections,
+        [id]: newSection,
+      };
 
       let rootIds = prev.rootIds;
 
@@ -70,11 +74,10 @@ export const useStore = create<Store>((set, get) => ({
       } else {
         const parent = prev.sections[parentId];
         if (parent) {
-          const nextParent = {
+          sections[parentId] = {
             ...parent,
-            children: [...(parent.children ?? []), id],
+            children: [...parent.children, id],
           };
-          sections[parentId] = nextParent as any;
         } else {
           rootIds = [...prev.rootIds, id];
         }
@@ -91,11 +94,11 @@ export const useStore = create<Store>((set, get) => ({
       const s = prev.sections[sectionId];
       if (!s) return prev;
 
-      const next = [...(s.content ?? [])];
+      const next = [...s.content];
       const current = next[index];
       if (!current) return prev;
 
-      next[index] = { ...current, ...patch } as any;
+      next[index] = { ...current, ...patch } as Content;
 
       return {
         sections: {
@@ -103,12 +106,11 @@ export const useStore = create<Store>((set, get) => ({
           [sectionId]: {
             ...s,
             content: next,
-          } as any,
+          },
         },
       };
     });
   },
-
 
   moveSection: (id, x, y) => {
     set((prev) => {
@@ -121,7 +123,7 @@ export const useStore = create<Store>((set, get) => ({
           [id]: {
             ...s,
             position: { x, y },
-          } as any,
+          },
         },
       };
     });
@@ -139,8 +141,8 @@ export const useStore = create<Store>((set, get) => ({
           ...prev.sections,
           [sectionId]: {
             ...s,
-            content: [...(s.content ?? []), content],
-          } as any,
+            content: [...s.content, content],
+          },
         },
       };
     });
@@ -151,20 +153,14 @@ export const useStore = create<Store>((set, get) => ({
       const s = prev.sections[id];
       if (!s) return prev;
 
-      const nextZ =
-        Math.max(
-          0,
-          ...Object.values(prev.sections).map(
-            (sec: any) => (sec?.zIndex as number) ?? 0
-          )
-        ) + 1;
+      const nextZ = maxZIndex(prev.sections) + 1;
 
       return {
         sections: {
           ...prev.sections,
           [id]: {
             ...s,
-            ...({ zIndex: nextZ } as any),
+            zIndex: nextZ,
           },
         },
       };

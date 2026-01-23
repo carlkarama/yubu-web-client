@@ -8,7 +8,8 @@ export interface Section {
     parentId: string | null,
     children: string[],
     content: Content[],
-    position: Point
+    position: Point,
+    zIndex: number;
   }
   
   export type Content =

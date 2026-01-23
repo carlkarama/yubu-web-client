@@ -1,6 +1,7 @@
 import React, { useRef, useMemo } from "react";
 import { useDrag } from "react-dnd";
 import { useStore } from "../context/store";
+import { Content } from "../types";
 
 type DragItem = {
   type: "SECTION";
@@ -16,10 +17,18 @@ export default function Section({ id }: { id: string }) {
   const addContent = useStore((s) => s.addContent);
   const updateContent = useStore((s) => s.updateContent);
 
-  const content = section.content ?? [];
-  const firstTextIndex = content.findIndex((c) => c.type === "text");
-  const firstText = firstTextIndex >= 0 ? (content[firstTextIndex] as any) : null;
+  const content = section.content;
+  let firstTextIndex = -1;
+  let firstText: Extract<Content, { type: "text" }> | undefined;
 
+  for (let i = 0; i < content.length; i++) {
+    const c = content[i];
+    if (c.type === "text") {
+      firstTextIndex = i;
+      firstText = c;
+      break;
+    }
+  }
 
   const ref = useRef<HTMLDivElement>(null);
 
@@ -56,7 +65,7 @@ export default function Section({ id }: { id: string }) {
       style={{
         left: section.position.x,
         top: section.position.y,
-        zIndex: (section as any).zIndex ?? 1,
+        zIndex: section.zIndex,
       }}
 
       onMouseDown={() => {
@@ -85,15 +94,36 @@ export default function Section({ id }: { id: string }) {
           }}
         />
 
-        {content
-          .map((c: any, i: number) => ({ c, i }))
-          .filter(({ c }) => c.type !== "text")
-          .map(({ c, i }) => (
-            <div key={c.id ?? i} className="text-sm text-zinc-800">
-              {c.type === "emoji" ? c.value : null}
-            </div>
-          ))}
-          
+        {content.map((c, i) => {
+          if (c.type === "text") return null;
+
+          if (c.type === "emoji") {
+            return (
+              <div key={i} className="text-sm text-zinc-800">
+                {c.value}
+              </div>
+            );
+          }
+
+          if (c.type === "image") {
+            return <img key={i} src={c.src} className="w-full rounded-lg" />;
+          }
+
+          if (c.type === "video") {
+            return <video key={i} src={c.src} controls className="w-full rounded-lg" />;
+          }
+
+          if (c.type === "drawing") {
+            return (
+              <div key={i} className="text-xs text-zinc-500">
+                Drawing ({c.path.length} points)
+              </div>
+            );
+          }
+
+          return null;
+        })}
+
         {content.length === 0 && (
           <div className="rounded-xl border border-dashed border-zinc-200 bg-zinc-50 px-3 py-2">
             <div className="text-xs font-medium text-zinc-500">Empty section</div>
