@@ -37,3 +37,7 @@ Carl subsequently requested a planning map for placeable diagram icons, using Lu
 ## Proposed template-library extension
 
 Carl also requested templates using three additional reference screenshots. The [template-library pack](template-library/README.md) specifies an expanded gallery/detail preview, editable new-board creation and explicit insertion into an existing board. Its [inventory](template-library/catalogue.csv) retains the four implemented starters and proposes 25 additions. YUBU-113–117 separate gallery, original content, insertion, specialist discovery and verification; YUBU-113/114/115 now deliver 19 editable stage-A templates; YUBU-116 retains specialist discovery and YUBU-117 records verification/manual gates. Symbol-based scenes depend on the icon extension; generic scenes do not. The [implementation record](template-library/implementation-progress.md) distinguishes delivered behavior, executed checks and later specialist scope.
+
+## Dark mode and infographic shapes
+
+The user requested planning followed by implementation for site/canvas dark mode and missing person/AI-chip/annotation shapes. [Connected scope and contracts](dark-mode/README.md) define DARK-REQ-01–05 and YUBU-127–129, including explicit export backgrounds and backward-compatible storage recovery. [Execution status](dark-mode/implementation-progress.md) records results separately from the plan.

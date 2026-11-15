@@ -1,0 +1,3 @@
+# YUBU-129 — Themed exports and verification
+
+Requested local implementation. Scope, branch, dependencies, canonical requirements, acceptance and checks are defined in the [connected dark-mode pack](../dark-mode/README.md). Execution status is maintained in [progress](../dark-mode/implementation-progress.md). Preserve existing content, use focused commits and do not push/deploy as part of local implementation.
