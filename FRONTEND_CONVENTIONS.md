@@ -15,3 +15,5 @@ Storage serializes raster bytes before opening an IndexedDB transaction and reco
 Construct Zod schemas through `shared/lib/schemaValidation.ts`. It configures interpreted validation before schema creation so the app does not probe dynamic evaluation under its strict content policy.
 
 Templates own the searchable catalog, original seed layouts, SHA-256 content manifest, previews and gallery. Board creation uses the existing document repository; editor insertion uses a pure merge command. Previews share SceneArtwork. Session history retains scene plus assets so insertion/image undo does not leave an unrelated asset subset.
+
+Cloud icons own their provider catalogs, source metadata, search/preferences, insertion command and library UI in `features/cloud-icons`. Data packs load on demand from local JSON with a closed metadata parser; document assets reuse the existing raster boundary and asset-aware history. No provider catalogs are fetched from a runtime external CDN. Regeneration requires pinned archive hashes in `scripts/generate-cloud-icons.py`.

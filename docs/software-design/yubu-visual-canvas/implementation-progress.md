@@ -42,3 +42,8 @@ The integrated candidate now includes 19 editable templates, gallery/detail prev
 ## Noir appearance and native infographic follow-on
 
 The current candidate adds System/Light/Dark appearance, pure #000000 site/panels/canvas and Dark SVG/PNG paper; original Person/AI chip/Line/Bracket/Dashed rectangle presets; and safe v1-to-v2 native-shape promotion with retained original download. [Execution evidence](dark-mode/implementation-progress.md) records 36 unit and 85 browser passes (2 deliberate benchmark skips), performance and visual results. This supersedes earlier schema-1-only statements for the integrated candidate; template seeds remain v1 and provider symbol packs remain planned. Manual/native-browser/UAT/hosting gates remain pending.
+
+
+## Searchable cloud-icon follow-on
+
+Cloud icons are now accessible from the top of the editor rail: 305 AWS service entries and 261 current/legacy Google Cloud entries, provider/category/edition search, favorites/recent and asset-aware insertion. Existing image semantics provide save/reload/connectors/backup/export; there is no symbol-schema migration. The [execution record](icon-library/implementation-progress.md) records 42 unit passes, 104 browser passes (4 deliberate benchmark skips), all-PNG validation, safe failures, offline WebKit correction, both performance workloads and built-preview smoke. Earlier planning-only/icon-absent statements describe historical increments. Broader vector/application/LLM/container scope and manual/native-browser/UAT/hosting gates remain pending.

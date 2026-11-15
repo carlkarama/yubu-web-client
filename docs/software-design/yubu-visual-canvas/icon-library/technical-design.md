@@ -1,5 +1,7 @@
 # Technical contracts — proposed, not implemented
 
+> Current cloud delivery: [ICON-DEC-06 and implementation](cloud-implementation.md) reuse validated PNG image assets without a schema change. Searchable AWS/Google PNG catalogs are implemented; the vector/symbol-definition contracts below remain future work.
+
 > Version allocation update, 15 November 2026: current schema 2 implements only the finite native infographic shapes in [the dark-mode release](../dark-mode/README.md). All symbol-definition/schema-2 proposals below are unimplemented historical proposals; their eventual implementation must allocate a new schema version and support current v1/v2 recovery. Native Person/AI chip/Line/Bracket/Dashed rectangle are available; provider packs and symbolDefinitions are not.
 
 ## Evidence and ownership

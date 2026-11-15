@@ -16,7 +16,9 @@ This is a feature epic across multiple ticket branches, not a `yubu-r1` branch. 
 
 First ready slice: YUBU-106. No implementation is blocked on deciding the final number of branded icons; generic groundwork can advance after the bounded format audit. Provider publication depends on its asset review, not on inventing a blanket license. Carl decides stage selection; technical/source review owner is unassigned. No effort estimates, delivery dates or budget are asserted.
 
-## Planned verification — none executed for this extension
+## Original verification catalog — current execution recorded separately
+
+The raster-backed cloud subset now has [execution evidence](implementation-progress.md). The broader proposed vector/symbol/container cases below are not all complete; ICON-DEC-06 defines the delivered boundary.
 
 | ID | Fixture / action | Expected result and evidence |
 |---|---|---|

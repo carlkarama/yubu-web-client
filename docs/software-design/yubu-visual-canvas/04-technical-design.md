@@ -126,3 +126,7 @@ The original schema-1 contracts remain a historical R1 baseline; current native-
 ## Expanded template contracts — stage A implemented
 
 [TPL-CT-01/02](template-library/design.md#tpl-ct-01-catalog-and-ownership) specify immutable local metadata/seeds, preview digests, ID remapping, independent board creation and atomic asset-aware insertion. Generic template expansion adds no board schema fields. Symbol/specialist content must use its own compatible versioned domain contracts; never insert unknown fields into strict R1 records.
+
+## Current cloud catalog extension
+
+[ICON-DEC-06](icon-library/cloud-implementation.md) delivers original provider PNGs through the existing v1/v2 image/asset contracts. Catalog entries are metadata and local image bytes, not executable SVG or new scene kinds. Repeated exact artwork shares an asset within a document. Weak byte/data-URI caches at raster storage boundaries preserve offline WebKit reads/rendering while persisted records still contain ArrayBuffer bytes; untrusted raster validation retains size/header/real decode checks. Broader vector definitions require a future version and remain proposed.

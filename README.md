@@ -54,3 +54,9 @@ Template content is versioned in `src/features/templates`. After an intentional 
 Use **Appearance → Dark** on Home or in the editor for pure-black site panels and canvas. **System** follows your device, and your choice persists locally. Shape and image colors remain authored. In **Export**, SVG/PNG offer Transparent, Light or Dark paper; Dark is exactly #000000.
 
 Open **Shapes and symbols** in the editor to add original Person, AI chip, Line, Bracket, Dashed rectangle or Colored bar presets. They remain editable in backups. Existing v1 boards remain readable; first native-shape promotion retains the original atomically. **Help → Download original-format backup** retrieves that snapshot, which excludes later edits. Current v2 backups require compatible Yubu versions. See [Noir implementation evidence](docs/software-design/yubu-visual-canvas/dark-mode/implementation-progress.md).
+
+### Cloud icons
+
+Open a board and click **Cloud icons** (cloud button at the top of the left toolbar). Browse/search **305 AWS service entries** and **261 Google Cloud entries**, filter by provider/category/current or legacy edition, and save favorites. Select a result to insert it at the viewport center as a PNG-backed image in one undo step. Move, resize, rotate, connect and name it with existing image controls. Artwork is embedded in saving and backups; no external icon service is needed. The catalog becomes available offline after its first load in the session. Refresh the app if the new button is absent.
+
+These are provider PNG images, preserving original colors, not editable vector paths. Application/LLM logos, remaining AWS resource variants and architecture boundary presets remain planned. See [implementation and verification](docs/software-design/yubu-visual-canvas/icon-library/implementation-progress.md) and `/CLOUD_ICON_NOTICES.txt`.

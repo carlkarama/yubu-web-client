@@ -17,3 +17,7 @@ Pin the official archive; distinguish category/service/resource/container entrie
 ICON-TEST-07/08 in [verification/release plan](../icon-library/delivery-and-verification.md). AWS manifest/source ledger, starter/export visual fixtures, category coverage and expansion dispositions.
 
 Keep changes feature-owned under existing frontend conventions. Use multiple focused lowercase `feat: ...` / `fix: ...` commits where there are distinct reviewable changes. Commit only this ticket's scope; compare a stacked branch to its immediate prerequisite and record the base. Do not merge, push, create remote tickets or deploy merely because this local ticket exists. Catalog completion may produce further specifically scoped tickets; do not put a full-catalog epic on one implementation branch.
+
+## Cloud delivery follow-on, 15 November 2026
+
+The [cloud implementation record](../icon-library/implementation-progress.md) records YUBU-110's delivered subset, actual branch/checkpoint and checks. This does not mark the broader original vector/brand/resource/container requirements complete.

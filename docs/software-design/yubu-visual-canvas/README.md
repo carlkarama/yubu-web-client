@@ -1,6 +1,6 @@
 # Yubu visual canvas — design and implementation pack
 
-Version 1.5 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
+Version 1.6 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
 
 Yubu combines diagrams and brainstorming on one personal canvas, with local saving first and team collaboration reserved for R2. The user authorized R1 implementation from this pack and requested feature-owned frontend code, multiple focused commits, and ticket-sized feature branches.
 
@@ -32,7 +32,7 @@ The original first-ready slice WORK-01 has been implemented. The next useful wor
 
 ## Proposed icon-library extension
 
-Carl subsequently requested a planning map for placeable diagram icons, using Lucidchart screenshots. The [icon-library pack](icon-library/README.md) refines the library portion of REQ-13 into a proposed local-first feature epic: 165 starter candidates, full AWS/GCP category expansion, UX/data/export/migration contracts and seven repository-local tickets (YUBU-106–112). This extension is planning only, not implemented or accepted release scope. YUBU-106 is the first ready discovery slice; the candidate and release gates above remain unchanged.
+Carl subsequently requested a planning map for placeable diagram icons, using Lucidchart screenshots. The [icon-library pack](icon-library/README.md) refines the library portion of REQ-13 into a proposed local-first feature epic: 165 starter candidates, full AWS/GCP category expansion, UX/data/export/migration contracts and seven repository-local tickets (YUBU-106–112). A [cloud subset is now implemented](icon-library/implementation-progress.md): 305 AWS service entries and 261 current/legacy Google Cloud PNG entries, searchable and portable through existing image assets. ICON-DEC-06 records this bounded decision; generic/application/LLM vector catalogs, resource variants and architecture containers remain planned. Formal release gates remain unchanged.
 
 ## Proposed template-library extension
 

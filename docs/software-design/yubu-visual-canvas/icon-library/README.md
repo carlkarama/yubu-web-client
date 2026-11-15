@@ -1,8 +1,12 @@
-# Yubu icon and symbol library — proposed extension
+# Yubu icon and symbol library — plan and cloud implementation
 
-15 November 2026 · Planning only · Baseline inspected: `1eac657` · Feature: ICON-EPIC-01.
+15 November 2026 · Original plan plus implemented cloud subset · Baseline inspected: `1eac657` · Feature: ICON-EPIC-01.
 
-Carl asked to map the icons to add using eleven Lucidchart screenshots. This pack specifies placeable diagram symbols, alongside the existing toolbar icons. It does not authorize implementation or claim feature tests have passed. Scope and sequencing below are recommendations pending product review, not a revision to the implemented R1 candidate's acceptance status.
+Carl asked to map the icons to add using eleven Lucidchart screenshots. The original pack specified placeable diagram symbols alongside toolbar icons. Carl subsequently requested their implementation and called out the missing cloud library. The current cloud subset and actual verification are linked below; broader symbol scope and sequencing remain proposals.
+
+## Current implementation
+
+The cloud subset is now implemented: 305 AWS service entries and 261 current/legacy Google Cloud entries, with search, filters and portable PNG-backed insertion. [Implementation progress](implementation-progress.md) records precise coverage and checks; [ICON-DEC-06](cloud-implementation.md) supersedes the unimplemented vector/schema approach for this increment. The historical proposed catalog and broader symbol behavior below remain planning.
 
 ## Outcome and scope
 

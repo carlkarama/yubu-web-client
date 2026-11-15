@@ -1,0 +1,28 @@
+{
+  "browser": "141.0.7390.37",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+  "elements": 1000,
+  "cloudIconInstances": 250,
+  "connectors": 1000,
+  "strokePoints": 20000,
+  "loadMs": [
+    248.89999997615814,
+    216.19999998807907,
+    256.19999998807907,
+    448.39999997615814,
+    292.30000001192093
+  ],
+  "saveMs": [
+    524.1999999880791,
+    527.1999999880791,
+    544,
+    525.3000000119209,
+    524.8999999761581
+  ],
+  "panSeconds": 15,
+  "dragSeconds": 15,
+  "panFrameP95Ms": 16.700000000000728,
+  "dragFrameP95Ms": 16.799999999999272,
+  "frameSamples": 1782,
+  "frameP95Ms": 16.799999999995634
+}
