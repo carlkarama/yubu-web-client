@@ -12,7 +12,7 @@ it('uses system as a safe fallback and respects an explicit override', () => {
 it('adapts only default unfilled artwork without changing authored styles', () => {
   const before = { ...defaultStyle };
   expect(displayStyle(defaultStyle, 'dark', false)).toEqual(before);
-  expect(displayStyle(defaultStyle, 'dark', true).textColor).toBe('#edf2fb');
+  expect(displayStyle(defaultStyle, 'dark', true).textColor).toBe('#f2f2f2');
   expect(displayTextColor('#123456', 'dark')).toBe('#123456');
   expect(displayTextColor(defaultStyle.textColor, 'light')).toBe(defaultStyle.textColor);
   expect(defaultStyle).toEqual(before);

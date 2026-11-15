@@ -69,7 +69,7 @@ test('system appearance, explicit persistence and cross-tab updates do not edit 
   await page.emulateMedia({ colorScheme: 'dark' });
   await blank(page);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByRole('application')).toHaveCSS('background-color', 'rgb(17, 23, 35)');
+  await expect(page.getByRole('application')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   const before = (await backup(page)).file.document;
   await page.getByRole('combobox', { name: 'Appearance' }).selectOption('light');
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -264,10 +264,10 @@ test('visual exports honor transparent light and dark backgrounds without changi
     const svg = await readFile(path, 'utf8');
     expect(svg).toContain('AI');
     if (background === 'dark') {
-      expect(svg).toContain('#111723');
-      expect(svg).toContain('#edf2fb');
+      expect(svg).toContain('#000000');
+      expect(svg).toContain('#f2f2f2');
     } else if (background === 'light') expect(svg).toContain('#ffffff');
-    else expect(svg).not.toContain('#111723');
+    else expect(svg).not.toContain('#000000');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
   }
   for (const background of ['transparent', 'light', 'dark']) {
@@ -291,7 +291,7 @@ test('visual exports honor transparent light and dark backgrounds without changi
       ctx.drawImage(image, 0, 0);
       return [...ctx.getImageData(0, 0, 1, 1).data];
     }, base64);
-    if (background === 'dark') expect(pixel).toEqual([17, 23, 35, 255]);
+    if (background === 'dark') expect(pixel).toEqual([0, 0, 0, 255]);
     else if (background === 'light') expect(pixel).toEqual([255, 255, 255, 255]);
     else expect(pixel[3]).toBe(0);
     await page.getByRole('button', { name: 'Close', exact: true }).click();

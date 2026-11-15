@@ -62,7 +62,7 @@ export async function visualSvg(
           y={b.y}
           width={b.width}
           height={b.height}
-          fill={background === 'dark' ? '#111723' : '#ffffff'}
+          fill={background === 'dark' ? '#000000' : '#ffffff'}
         />
       )}
       <SceneArtwork

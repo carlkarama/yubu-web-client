@@ -13,20 +13,20 @@
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --surface: #171e2c;
-  --surface-subtle: #202a3b;
-  --surface-tint: #292d48;
-  --page: #101521;
-  --ink: #edf2fb;
-  --muted: #b3bfd3;
-  --line: #3b4962;
-  --line-strong: #6f809d;
+  --surface: #000000;
+  --surface-subtle: #000000;
+  --surface-tint: #000000;
+  --page: #000000;
+  --ink: #f2f2f2;
+  --muted: #bdbdbd;
+  --line: #303030;
+  --line-strong: #777777;
   --accent-text: #bcb6ff;
   --danger-text: #ffa4b4;
   --success-text: #83dcb5;
-  --light-purple: #2d2b49;
-  --canvas: #111723;
-  --canvas-grid: #354157;
+  --light-purple: #000000;
+  --canvas: #000000;
+  --canvas-grid: #242424;
   color-scheme: dark;
 }
 html,
@@ -65,7 +65,7 @@ html,
   max-width: 52px;
 }
 :root[data-theme='dark'] .inspiration-banner {
-  background: linear-gradient(120deg, #282541, #193541);
+  background: #000000;
   border: 1px solid var(--line);
 }
 :root[data-theme='dark'] .private-chip {
@@ -81,7 +81,7 @@ html,
   color: var(--ink);
 }
 :root[data-theme='dark'] :is(input, textarea, select)::placeholder {
-  color: #a2afc5;
+  color: #a8a8a8;
   opacity: 1;
 }
 :root[data-theme='dark'] :is(button, a, input, select, textarea, summary):focus-visible {

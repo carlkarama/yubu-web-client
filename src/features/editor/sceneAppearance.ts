@@ -2,7 +2,7 @@ import type { Style } from '../documents/domain/document';
 import type { Appearance } from '../appearance/appearance';
 export function displayTextColor(color: string, appearance: Appearance) {
   return appearance === 'dark' && ['#26324b', '#25314b'].includes(color.toLowerCase())
-    ? '#edf2fb'
+    ? '#f2f2f2'
     : color;
 }
 export function displayStyle(style: Style, appearance: Appearance, unfilled: boolean): Style {
@@ -12,7 +12,7 @@ export function displayStyle(style: Style, appearance: Appearance, unfilled: boo
         textColor: displayTextColor(style.textColor, appearance),
         stroke:
           appearance === 'dark' && style.stroke.toLowerCase() === '#747c91'
-            ? '#bbc7dc'
+            ? '#c4c4c4'
             : style.stroke,
       }
     : style;
