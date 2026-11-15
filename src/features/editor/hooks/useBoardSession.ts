@@ -1,0 +1,84 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { DocumentError, validateScene, nameSchema, type BoardFile, type Scene, type Asset } from '../../documents/domain/document';
+import { loadDocument, writeDocument } from '../../documents/storage/localDocuments';
+import { initialHistory, commitHistory, undoHistory, redoHistory } from '../sceneHistory';
+
+type Draft={scene:Scene;assets:Asset[];name:string};
+const same=(a:Draft,b:Draft)=>a.scene===b.scene && a.assets===b.assets && a.name===b.name;
+export function useBoardSession(initial:BoardFile) {
+  const [history,setHistory]=useState(()=>initialHistory(initial.document.scene));
+  const [assets,setAssets]=useState(initial.assets); const [name,setName]=useState(initial.document.name);
+  const [status,setStatus]=useState('Saved locally');const [error,setError]=useState('');const [readOnly,setReadOnly]=useState(false);
+  const [retry,setRetry]=useState(0);
+  const saved=useRef<Draft>({scene:initial.document.scene,assets:initial.assets,name:initial.document.name});
+  const draft=useRef<Draft>(saved.current);draft.current={scene:history.present,assets,name};
+  const metadata=useRef(initial.document);const busy=useRef<Promise<boolean>|null>(null);const alive=useRef(true);const locked=useRef(false);
+  const channel=useRef<BroadcastChannel|null>(null);
+  const reload=useCallback(async()=>{
+    if(busy.current)await busy.current;
+    const file=await loadDocument(initial.document.id);
+    if(file.document.status!=='active')throw new DocumentError('CONFLICT','This board is in Trash. Return Home to restore it.');
+    metadata.current=file.document;saved.current={scene:file.document.scene,assets:file.assets,name:file.document.name};draft.current=saved.current;
+    setHistory(initialHistory(file.document.scene));setAssets(file.assets);setName(file.document.name);setError('');setReadOnly(false);locked.current=false;setStatus('Saved locally');
+  },[initial.document.id]);
+  const flush=useCallback(async():Promise<boolean>=>{
+    if(busy.current)return busy.current;
+    if(locked.current)return false;
+    const save=async()=>{
+      while(!same(draft.current,saved.current)) {
+        const snapshot=draft.current;
+        try {
+          nameSchema.parse(snapshot.name);validateScene(snapshot.scene,snapshot.assets);
+          if(alive.current){setStatus('Saving…');setError('');}
+          const slow=setTimeout(()=>{if(alive.current)setStatus('Saving is taking longer…');},5000);
+          let file:BoardFile;
+          try { file=await writeDocument({document:{...metadata.current,name:snapshot.name,scene:snapshot.scene},assets:snapshot.assets}); } finally {clearTimeout(slow);}
+          metadata.current=file.document;saved.current=snapshot;channel.current?.postMessage({id:file.document.id,revision:file.document.revision});
+        } catch(e) {
+          if(e instanceof DocumentError && (e.code==='CONFLICT'||e.code==='NOT_FOUND')){locked.current=true;if(alive.current)setReadOnly(true);}
+          if(alive.current){setError(e instanceof Error?e.message:'Could not save. Download a backup.');setStatus('Changes not saved');}
+          return false;
+        }
+      }
+      if(alive.current)setStatus('Saved locally');return true;
+    };
+    const task=save();busy.current=task;
+    try{return await task;}finally{busy.current=null;}
+  },[]);
+  useEffect(()=>{
+    alive.current=true;return()=>{alive.current=false;};
+  },[]);
+  useEffect(()=>{
+    if(same(draft.current,saved.current)||readOnly)return;
+    setStatus('Unsaved changes');const timer=setTimeout(()=>void flush(),350);return()=>clearTimeout(timer);
+  },[history.present,assets,name,retry,readOnly,flush]);
+  useEffect(()=>{
+    const before=(event:BeforeUnloadEvent)=>{if(!same(draft.current,saved.current)||busy.current){event.preventDefault();event.returnValue='';}};
+    window.addEventListener('beforeunload',before);
+    let bc:BroadcastChannel|null=null;
+    if(typeof BroadcastChannel!=='undefined') {
+      bc=new BroadcastChannel('yubu-document-updates');channel.current=bc;
+      bc.onmessage=(event:MessageEvent<unknown>)=>{
+        const value=event.data;
+        if(!value||typeof value!=='object'||!('id'in value)||value.id!==initial.document.id||!('revision'in value)||typeof value.revision!=='number'||value.revision<=metadata.current.revision)return;
+        if(busy.current || !same(draft.current,saved.current)){locked.current=true;setReadOnly(true);setError('Another tab saved a newer version. Download your changes, then reload.');setStatus('Changes not saved');}
+        else void reload().catch(e=>{locked.current=true;setReadOnly(true);setError(e instanceof Error?e.message:'Reload failed');});
+      };
+    }
+    return()=>{window.removeEventListener('beforeunload',before);bc?.close();channel.current=null;};
+  },[initial.document.id,reload]);
+  const commit=useCallback((scene:Scene,group:string|null=null)=>{
+    if(locked.current)return;
+    try{const valid=validateScene(scene,draft.current.assets);setHistory(h=>commitHistory(h,valid,group));setError('');}catch(e){setError(e instanceof Error?e.message:'Invalid edit');}
+  },[]);
+  const addImage=useCallback((asset:Asset,scene:Scene)=>{
+    if(locked.current)return;
+    try { const next=[...draft.current.assets,asset];validateScene(scene,next);setAssets(next);setHistory(h=>commitHistory(h,scene));setError(''); }
+    catch(e){setError(e instanceof Error?e.message:'Could not add image');}
+  },[]);
+  const rename=(value:string)=>{const parsed=nameSchema.safeParse(value);if(!parsed.success){setError('Use a board name of 1–120 characters.');return false;}setName(parsed.data);return true;};
+  return {scene:history.present,assets,name,status,error,readOnly,canUndo:history.past.length>0,canRedo:history.future.length>0,commit,addImage,rename,flush,reload,
+    undo:()=>{if(!locked.current)setHistory(undoHistory);},redo:()=>{if(!locked.current)setHistory(redoHistory);},
+    endTyping:()=>setHistory(h=>({...h,group:null})),retry:()=>{setError('');setRetry(n=>n+1);},setError,
+    file:():BoardFile=>({document:{...metadata.current,name:draft.current.name,scene:draft.current.scene},assets:draft.current.assets})};
+}
