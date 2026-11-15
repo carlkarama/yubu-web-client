@@ -73,3 +73,7 @@ Documentation links/IDs are checked separately from application behavior. Mermai
 ## Proposed icon-library handoff
 
 REQ-13's library sub-scope → ICON-OBJ-01 → ICON-REQ-01–08 → ICON-CT-01–03 → YUBU-106–112 → ICON-TEST-01–09 is maintained in the [extension traceability and registers](icon-library/delivery-and-verification.md#traceability-and-pickup). Its decisions and risks use ICON namespaces to preserve all existing IDs. First ready discovery is YUBU-106. Asset terms/normalization block affected catalog readiness; stage selection remains Carl's product decision. No icon implementation evidence is claimed.
+
+## Proposed template handoff
+
+REQ-10 expansion / relevant REQ-13 specialty → TPL-OBJ-01 → TPL-REQ-01–07 → TPL-CT-01/02 → YUBU-113–117 → TPL-TEST-01–07 is recorded in the [template traceability](template-library/delivery-and-verification.md#traceability-and-readiness). Decision/risk definitions live in template design under TPL namespaces. Begin YUBU-113 with existing seeds when implementation is requested; audit specialist capabilities/content separately and preserve icon dependencies.

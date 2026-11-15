@@ -67,3 +67,7 @@ Proposed outcome events: `document_created`, `save_committed`, `save_failed`, `b
 ## Proposed refinement of library scope
 
 The library portion of REQ-13 is now specified by [ICON-REQ-01–08 and ICON-BR-01–05](icon-library/requirements-and-experience.md). These add searchable placeable symbols and reviewed architecture containers as a proposed follow-on release, while the implemented R1 baseline remains unchanged. Other REQ-13 power tools remain discovery. ICON rules apply only when the extension is implemented; they do not retroactively claim symbols or schema 2 exist in R1. Existing BR-01–08 and NFR-01–07 continue as referenced there.
+
+## Proposed template-library refinement
+
+REQ-10 remains the implemented four-starter baseline. [TPL-REQ-01–07 and TPL-BR-01–04](template-library/design.md) propose expanded discovery/preview, independent editable creation and explicit insert-into-board behavior. Specialist templates refine the relevant REQ-13 scope without marking BPMN or other new engines implemented. Icon and template namespaces are separate; symbol-based template portability inherits ICON contracts rather than defining another symbol format.

@@ -40,3 +40,7 @@ WORK-02 must demonstrate a mixed board, not two disconnected editors. Carl's UAT
 ## Subsequent icon-library opportunity
 
 Carl identified missing placeable symbols and supplied reference libraries. [ICON-OBJ-01 and scope](icon-library/README.md#outcome-and-scope) define the proposed value, alternatives, staged catalog and unvalidated success target. This is a personal diagramming extension; no market validation, paid integration or new business model is inferred.
+
+## Template-library follow-on
+
+[TPL-OBJ-01](template-library/README.md) adds faster editable starting points, preserving diagramming and brainstorming equally. The proposal extends the current four starters with original layouts and staged specialist content. No premium marketplace, AI service or remote collaboration is inferred from screenshot controls.

@@ -122,3 +122,7 @@ Evaluate Yjs or engine-native synchronization, not both as competing authoritati
 ## Proposed symbol extension contracts
 
 The implemented schema-1 contracts above remain the R1 baseline. [ICON-CT-01–03](icon-library/technical-design.md) propose schema 2, document-local immutable definitions, bounded safe graphics, shared rendering/export and explicit v1 migration/recovery. The extension does not permit arbitrary SVG import or weaken R1 CSP. ICON-DEC-01–05 govern this proposal independently of existing DEC IDs.
+
+## Proposed expanded template contracts
+
+[TPL-CT-01/02](template-library/design.md#tpl-ct-01-catalog-and-ownership) specify immutable local metadata/seeds, preview digests, ID remapping, independent board creation and atomic asset-aware insertion. Generic template expansion adds no board schema fields. Symbol/specialist content must use its own compatible versioned domain contracts; never insert unknown fields into strict R1 records.

@@ -72,3 +72,7 @@ Read the feature index → catalog CSV → requirements → contracts → chosen
 Readiness review: lifecycle coverage, named inventory, states, contracts, dependencies, recovery and traceability are specified as proposals. Source/archive normalization and exact asset terms remain discovery; stage breadth remains unapproved. Local document links and candidate-ID uniqueness are checked separately. The original R1 implementation and its verification status are unchanged.
 
 Documentation validation executed 15 November 2026: 165 unique candidate IDs, 95 local Markdown file links resolving across the parent/extension pack, and a clean whitespace diff check. No icon implementation or browser checks were executed.
+
+## Template dependency boundary
+
+The subsequent [template epic](../template-library/delivery-and-verification.md) uses reviewed symbol definitions for selected stage-B content. YUBU-107 supplies portable definitions; YUBU-109–111 supply selected provider packs. Generic template gallery/content work is independent. Template tests extend mixed-board round trips rather than claiming icon verification alone proves templates.

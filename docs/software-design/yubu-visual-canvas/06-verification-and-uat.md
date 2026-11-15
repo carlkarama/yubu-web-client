@@ -39,3 +39,7 @@ Collect app/browser version, fixture, timestamps, screenshots/output files, elap
 ## Proposed icon-library verification
 
 [ICON-TEST-01–09](icon-library/delivery-and-verification.md#planned-verification--none-executed-for-this-extension) cover search/insertion, mixed scenes, migration/rollback, hostile definitions, portability, source fidelity, containers and accessibility. These are planned checks; existing R1 evidence does not establish symbol support. Carl's new diagram task UAT and the existing release gates both require execution before release.
+
+## Proposed expanded-template verification
+
+[TPL-TEST-01–07](template-library/delivery-and-verification.md#planned-verification--not-executed) add gallery/detail, duplicate-safe create, atomic insertion/undo, content/preview fidelity, symbol compatibility and keyboard checks. These checks are planned; existing TEST-10 evidence covers only the current starters. Carl's template UAT and existing release gates must be executed for the selected expanded set.

@@ -39,3 +39,7 @@ R2 release prerequisites: named operations/on-call ownership, agreed region/rete
 ## Proposed symbol release and recovery
 
 The [icon release plan](icon-library/delivery-and-verification.md#release-and-operations) adds source/notice review, schema migration backup, version-aware stale-tab protection, offline export checks, immutable catalog maintenance and data-aware rollback. This is follow-on design, not a performed rollout or an alteration to current R1 records.
+
+## Proposed expanded-template release
+
+The [template release plan](template-library/delivery-and-verification.md#release-migration-and-operations) preserves starter IDs, validates original seeds/previews and withholds unsupported content. Generic catalog rollback must retain instantiated boards; schema-changing symbol/specialist templates inherit their data-aware recovery plan. No automatic board replacement or template update migration is proposed.

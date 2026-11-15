@@ -27,3 +27,7 @@ Alternatives: continue importing raster images (already possible, but manual nam
 5. [Delivery, verification, release and registers](delivery-and-verification.md)
 
 The existing [R1 pack](../README.md) remains the baseline. This extension refines the library portion of REQ-13; other advanced diagramming remains discovery. Existing local-only, privacy, capacity and accessibility constraints continue unless this pack explicitly proposes an addition. First ready work: repository-local [YUBU-106](../tickets/YUBU-106.md), source/asset audit with a generic-symbol fixture. Foundation implementation follows its normalization output. No external tickets or remote publishing were requested.
+
+## Linked template scope
+
+Carl subsequently requested an expanded [template library](../template-library/README.md). Generic templates can ship independently; AI/cloud/branded seeds reuse reviewed icon definitions and schema-2 portability. Template insertion must remap references and retain definitions in undo/backup. Template-specific requirements and tickets live in that pack, without changing the 165-candidate icon inventory.

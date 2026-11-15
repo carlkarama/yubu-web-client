@@ -31,3 +31,7 @@ R1 is complete only when diagrams **and** brainstorming pass mixed-board UAT, da
 ## Proposed icon-library epic
 
 The library portion of WORK-10 / REQ-13 is refined by [YUBU-106–112](icon-library/delivery-and-verification.md#delivery). Remaining advanced diagramming stays discovery. Each icon ticket has a behavior-specific proposed feature branch; the entire epic must not use a single implementation branch. First ready discovery: YUBU-106. Source normalization and rights review precede affected provider work. No implementation or remote ticket creation occurred as part of this planning extension.
+
+## Proposed template epic
+
+[YUBU-113–117](template-library/delivery-and-verification.md#ticket-sequence) cover expanded gallery, original templates, insertion, specialist discovery and verification. Existing REQ-10/WORK-05 stay implemented; new capabilities remain proposals. YUBU-113 can start using current seeds independently of icon schema work. Detailed branch names live in each ticket; further specialist content/engine work needs separate tickets from the audit outputs.
