@@ -26,6 +26,8 @@ import {
   listDocumentIssues,
   writeDocument,
 } from './storage/localDocuments';
+import { createTemplateDocument } from '../templates/templateCreation';
+import { TemplateGallery } from '../templates/TemplateGallery';
 import { templates, templateFile, type TemplateName } from '../templates/boardTemplates';
 import { SceneArtwork } from '../editor/components/SceneArtwork';
 import { sceneBounds } from '../editor/sceneCommands';
@@ -515,28 +517,10 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
           if (file) void action(() => onImport(file));
         }}
       />
-      {chooser && (
-        <Modal title="Make room for an idea" onClose={() => setChooser(false)}>
-          <p className="muted">
-            Start fresh or borrow a little structure. Everything is yours to change.
-          </p>
-          <div className="chooser-grid">
-            {templates.map((t) => (
-              <button
-                key={t.id}
-                onClick={() => {
-                  setChooser(false);
-                  create(t.id);
-                }}
-              >
-                <TemplatePreview kind={t.id} />
-                <strong>{t.name}</strong>
-                <span>{t.description}</span>
-              </button>
-            ))}
-          </div>
-        </Modal>
-      )}
+      {chooser && <TemplateGallery onClose={() => setChooser(false)} onCreate={async (file) => {
+        const saved = await createTemplateDocument(file);
+        onOpen(saved.document.id);
+      }} />}
       {rename && (
         <Modal title="Rename board" onClose={() => setRename(null)}>
           <form
