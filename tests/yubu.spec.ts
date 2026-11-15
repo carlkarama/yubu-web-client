@@ -309,6 +309,14 @@ test('home and editor expose accessible controls, safe narrow layout and no exte
     body: JSON.stringify({ engine: browserName, version: browser.version() }),
     contentType: 'application/json',
   });
+  await page.addInitScript(() => {
+    const violations: string[] = [];
+    Object.defineProperty(window, 'yubuPolicyViolations', { value: violations });
+    document.addEventListener('securitypolicyviolation', (event) => {
+      if (event.effectiveDirective.startsWith('script-src'))
+        violations.push(`${event.effectiveDirective}: ${event.blockedURI}`);
+    });
+  });
   const external: string[] = [];
   page.on('request', (r) => {
     if (
@@ -319,11 +327,18 @@ test('home and editor expose accessible controls, safe narrow layout and no exte
       external.push(r.url());
   });
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Make space for your next idea.' })).toBeVisible();
+  expect(await page.evaluate(() => Reflect.get(window, 'yubuPolicyViolations'))).toEqual([]);
   let audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(audit.violations).toEqual([]);
   await page.screenshot({ path: 'test-results/yubu-library.png', fullPage: true });
+  await page.evaluate(() => {
+    const events: unknown = Reflect.get(window, 'yubuPolicyViolations');
+    if (Array.isArray(events)) events.length = 0;
+  });
   await page.getByRole('button', { name: /Plan something great From/ }).click();
   await expect(page.getByRole('application')).toBeVisible();
+  expect(await page.evaluate(() => Reflect.get(window, 'yubuPolicyViolations'))).toEqual([]);
   audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(audit.violations).toEqual([]);
   await page.screenshot({ path: 'test-results/yubu-editor.png' });

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './schemaValidation';
 const eventNames = [
   'document_created',
   'save_committed',
