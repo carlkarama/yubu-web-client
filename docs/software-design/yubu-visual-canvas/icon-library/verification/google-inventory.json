@@ -1,0 +1,1592 @@
+{
+  "sources": [
+    {
+      "archive": "gcp",
+      "url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+      "sha256": "6531a10f58bc599c24d9a455d81dd757c1a03c3c43da9cddf639b859c1c1eece",
+      "bytes": 318678
+    },
+    {
+      "archive": "gcp-categories",
+      "url": "https://services.google.com/fh/files/misc/category-icons.zip",
+      "sha256": "e5bc3abd3527dc2500e9bff7f15870783e2c764129c49b7cd4c1b4e105345002",
+      "bytes": 795968
+    },
+    {
+      "archive": "gcp-legacy",
+      "url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+      "sha256": "a6d9d7921758042538b462f03cf64614c2cebd96743b3ed63580a769fc7de3e9",
+      "bytes": 2268104
+    }
+  ],
+  "publishedCount": 261,
+  "publishedBytes": 2443250,
+  "items": [
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/AI Hypercomputer/PNG/AIHypercomputer-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/AlloyDB/PNG/AlloyDB-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Anthos/PNG/Anthos-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Apigee/PNG/Apigee-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/BigQuery/PNG/BigQuery-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Cloud Run/PNG/CloudRun-512-color-rgb.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Cloud SQL/PNG/CloudSQL-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Cloud Spanner/PNG/CloudSpanner-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Cloud Storage/PNG/Cloud_Storage-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Compute Engine/PNG/ComputeEngine-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Distributed Cloud/PNG/DistributedCloud-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/GKE/PNG/GKE-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Hyperdisk/PNG/Hyperdisk-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Looker/PNG/Looker-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Mandiant/PNG/Mandiant-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Security Command Center/PNG/SecurityCommandCenter-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Security Operations/PNG/SecOps-512-color-rgb.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Threat Intelligence/PNG/ThreatIntelligence-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp",
+      "path": "Unique Icons/Vertex AI/PNG/VertexAI-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/AI _ Machine Learning/PNG/AIMachineLearning-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Agents/PNG/Agents-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Business Intelligence/PNG/BusinessIntelligence-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Collaboration/PNG/Collaboration-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Compute/PNG/Compute-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Containers/PNG/Containers-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Data Analytics/PNG/DataAnalytics-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Databases/PNG/Databases-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/DevOps/PNG/DevOps-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Developer Tools/PNG/Developer_Tools-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Hybrid & Multicloud/PNG/HybridMulticloud-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Integration Services/PNG/IntegrationServices-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Management Tools/PNG/ManagementTools-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Maps & Geospatial/PNG/MapsGeospatial-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Marketplace/PNG/Marketplace-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Media Services/PNG/MediaServices-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Migration/PNG/Migration-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Mixed Reality/PNG/MixedReality-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Networking/PNG/Networking-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Observability/PNG/Observability-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Operations/PNG/Operations-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Security Identity/PNG/SecurityIdentity-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Serverless Computing/PNG/ServerlessComputing-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Storage/PNG/Storage-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Web & Mobile/PNG/WebMobile-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-categories",
+      "path": "Category Icons/Web3/PNG/Web3-512-color.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "access_context_manager/access_context_manager.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "administration/administration.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "advanced_agent_modeling/advanced_agent_modeling.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "advanced_solutions_lab/advanced_solutions_lab.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "agent_assist/agent_assist.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "ai_hub/ai_hub.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "ai_platform/ai_platform.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "ai_platform_unified/ai_platform_unified.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "analytics_hub/analytics_hub.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "anthos/anthos.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "anthos_config_management/anthos_config_management.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "anthos_service_mesh/anthos_service_mesh.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "api/api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "api_analytics/api_analytics.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "api_monetization/api_monetization.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "apigee_api_platform/apigee_api_platform.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "apigee_sense/apigee_sense.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "app_engine/app_engine.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "artifact_registry/artifact_registry.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "asset_inventory/asset_inventory.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "assured_workloads/assured_workloads.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "automl/automl.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "automl_natural_language/automl_natural_language.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "automl_tables/automl_tables.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "automl_translation/automl_translation.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "automl_video_intelligence/automl_video_intelligence.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "automl_vision/automl_vision.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "bare_metal_solutions/bare_metal_solutions.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "batch/batch.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "beyondcorp/beyondcorp.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "bigquery/bigquery.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "bigtable/bigtable.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "billing/billing.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "binary_authorization/binary_authorization.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "catalog/catalog.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "certificate_authority_service/certificate_authority_service.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "certificate_manager/certificate_manager.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_api_gateway/cloud_api_gateway.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_apis/cloud_apis.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_armor/cloud_armor.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_asset_inventory/cloud_asset_inventory.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_audit_logs/cloud_audit_logs.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_build/cloud_build.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_cdn/cloud_cdn.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_code/cloud_code.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_composer/cloud_composer.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_data_fusion/cloud_data_fusion.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_deploy/cloud_deploy.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_deployment_manager/cloud_deployment_manager.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_dns/cloud_dns.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_domains/cloud_domains.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_ekm/cloud_ekm.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_endpoints/cloud_endpoints.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_external_ip_addresses/cloud_external_ip_addresses.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_firewall_rules/cloud_firewall_rules.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_for_marketing/cloud_for_marketing.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_functions/cloud_functions.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_generic/cloud_generic.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_gpu/cloud_gpu.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_healthcare_api/cloud_healthcare_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_healthcare_marketplace/cloud_healthcare_marketplace.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_hsm/cloud_hsm.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_ids/cloud_ids.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_inference_api/cloud_inference_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_interconnect/cloud_interconnect.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_jobs_api/cloud_jobs_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_load_balancing/cloud_load_balancing.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_logging/cloud_logging.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_media_edge/cloud_media_edge.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_monitoring/cloud_monitoring.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_nat/cloud_nat.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_natural_language_api/cloud_natural_language_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_network/cloud_network.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_ops/cloud_ops.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_optimization_ai/cloud_optimization_ai.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_optimization_ai_-_fleet_routing_api/cloud_optimization_ai_-_fleet_routing_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_router/cloud_router.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_routes/cloud_routes.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_run/cloud_run.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_run_for_anthos/cloud_run_for_anthos.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_scheduler/cloud_scheduler.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_security_scanner/cloud_security_scanner.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_shell/cloud_shell.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_spanner/cloud_spanner.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_sql/cloud_sql.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_storage/cloud_storage.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_tasks/cloud_tasks.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_test_lab/cloud_test_lab.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_tpu/cloud_tpu.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_translation_api/cloud_translation_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_vision_api/cloud_vision_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "cloud_vpn/cloud_vpn.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "compute_engine/compute_engine.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "configuration_management/configuration_management.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "connectivity_test/connectivity_test.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "connectors/connectors.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "contact_center_ai/contact_center_ai.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "container_optimized_os/container_optimized_os.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "container_registry/container_registry.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "data_catalog/data_catalog.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "data_labeling/data_labeling.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "data_layers/data_layers.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "data_loss_prevention_api/data_loss_prevention_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "data_qna/data_qna.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "data_studio/data_studio.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "data_transfer/data_transfer.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "database_migration_service/database_migration_service.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "dataflow/dataflow.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "datalab/datalab.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "dataplex/dataplex.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "datapol/datapol.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "dataprep/dataprep.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "dataproc/dataproc.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "dataproc_metastore/dataproc_metastore.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "datashare/datashare.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "datastore/datastore.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "datastream/datastream.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "debugger/debugger.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "developer_portal/developer_portal.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "dialogflow/dialogflow.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "dialogflow_cx/dialogflow_cx.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "dialogflow_insights/dialogflow_insights.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "document_ai/document_ai.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "early_access_center/early_access_center.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "error_reporting/error_reporting.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "eventarc/eventarc.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "filestore/filestore.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "financial_services_marketplace/financial_services_marketplace.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "firestore/firestore.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "fleet_engine/fleet_engine.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "free_trial/free_trial.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "game_servers/game_servers.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "gce_systems_management/gce_systems_management.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "genomics/genomics.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "gke_on-prem/gke_on-prem.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "google_cloud_marketplace/google_cloud_marketplace.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "google_kubernetes_engine/google_kubernetes_engine.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "google_maps_platform/google_maps_platform.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "healthcare_nlp_api/healthcare_nlp_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "home/home.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "identity-aware_proxy/identity-aware_proxy.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "identity_and_access_management/identity_and_access_management.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "identity_platform/identity_platform.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "iot_core/iot_core.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "iot_edge/iot_edge.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "key_access_justifications/key_access_justifications.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "key_management_service/key_management_service.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "kuberun/kuberun.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "launcher/launcher.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "local_ssd/local_ssd.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "looker/looker.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "managed_service_for_microsoft_active_directory/managed_service_for_microsoft_active_directory.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "media_translation_api/media_translation_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "memorystore/memorystore.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "migrate_for_anthos/migrate_for_anthos.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "migrate_for_compute_engine/migrate_for_compute_engine.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "my_cloud/my_cloud.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "network_connectivity_center/network_connectivity_center.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "network_intelligence_center/network_intelligence_center.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "network_security/network_security.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "network_tiers/network_tiers.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "network_topology/network_topology.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "onboarding/onboarding.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "os_configuration_management/os_configuration_management.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "os_inventory_management/os_inventory_management.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "os_patch_management/os_patch_management.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "partner_interconnect/partner_interconnect.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "partner_portal/partner_portal.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "performance_dashboard/performance_dashboard.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "permissions/permissions.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "persistent_disk/persistent_disk.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "phishing_protection/phishing_protection.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "policy_analyzer/policy_analyzer.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "premium_network_tier/premium_network_tier.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "private_connectivity/private_connectivity.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "private_service_connect/private_service_connect.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "producer_portal/producer_portal.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "profiler/profiler.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "project/project.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "pubsub/pubsub.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "quantum_engine/quantum_engine.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "quotas/quotas.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "real-world_insights/real-world_insights.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "recommendations_ai/recommendations_ai.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "release_notes/release_notes.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "retail_api/retail_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "risk_manager/risk_manager.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "runtime_config/runtime_config.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "secret_manager/secret_manager.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "security/security.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "security_command_center/security_command_center.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "security_health_advisor/security_health_advisor.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "security_key_enforcement/security_key_enforcement.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "service_discovery/service_discovery.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "speech-to-text/speech-to-text.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "stackdriver/stackdriver.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "standard_network_tier/standard_network_tier.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "stream_suite/stream_suite.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "support/support.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "tensorflow_enterprise/tensorflow_enterprise.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "text-to-speech/text-to-speech.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "tools_for_powershell/tools_for_powershell.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "trace/trace.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "traffic_director/traffic_director.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "transfer/transfer.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "transfer_appliance/transfer_appliance.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "user_preferences/user_preferences.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "vertexai/vertexai.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "video_intelligence_api/video_intelligence_api.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "virtual_private_cloud/virtual_private_cloud.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "visual_inspection/visual_inspection.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "vmware_engine/vmware_engine.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "web_risk/web_risk.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "web_security_scanner/web_security_scanner.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "workflows/workflows.png",
+      "status": "published",
+      "reason": ""
+    },
+    {
+      "archive": "gcp-legacy",
+      "path": "workload_identity_pool/workload_identity_pool.png",
+      "status": "published",
+      "reason": ""
+    }
+  ]
+}
