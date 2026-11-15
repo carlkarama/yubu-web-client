@@ -1,3 +1,4 @@
+import { useAppearance } from '../appearance/useAppearance';
 import { useMemo, useState } from 'react';
 import { Minus, Plus, Maximize } from 'lucide-react';
 import { SceneArtwork } from '../editor/components/SceneArtwork';
@@ -11,6 +12,7 @@ export function TemplatePreview({
   entry: TemplateEntry;
   interactive?: boolean;
 }) {
+  const { resolved } = useAppearance();
   const file = useMemo(() => instantiateTemplate(entry.id), [entry.id]);
   const bounds = useMemo(() => sceneBounds(file.document.scene, 36), [file]);
   const [zoom, setZoom] = useState(1);
@@ -24,7 +26,7 @@ export function TemplatePreview({
         focusable="false"
       >
         {file.document.scene.elements.length ? (
-          <SceneArtwork scene={file.document.scene} assetUrls={{}} />
+          <SceneArtwork scene={file.document.scene} assetUrls={{}} appearance={resolved} />
         ) : (
           <text
             x={bounds.x + bounds.width / 2}

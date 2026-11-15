@@ -1,3 +1,4 @@
+import { AppearanceControl } from '../appearance/AppearanceControl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -209,7 +210,7 @@ export function BoardEditor({
             }}
             aria-label="Yubu home"
           >
-            y<span>•</span>
+            <span aria-hidden="true">y<span>•</span></span>
           </a>
           <i />
           <input
@@ -229,7 +230,7 @@ export function BoardEditor({
             {session.error ? <TriangleAlert size={13} /> : <Check size={13} />} {session.status}
           </span>
         </div>
-        <div className="header-actions">
+        <div className="header-actions"><AppearanceControl />
           <div className="history-buttons">
             <button
               className="icon-button"

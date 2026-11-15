@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useAppearance } from '../../appearance/useAppearance';
 import { Minus, Plus, Maximize, MousePointer2 } from 'lucide-react';
 import type { Scene, BoardElement } from '../../documents/domain/document';
 import { SceneHitAreas } from './SceneHitAreas';
@@ -63,6 +64,7 @@ export function CanvasSurface({
   onMessage,
   onViewportCenter,
 }: Props) {
+  const { resolved } = useAppearance();
   const svg = useRef<SVGSVGElement>(null);
   const [camera, setCamera] = useState<Camera>({ x: 70, y: 70, zoom: 1 });
   const [size, setSize] = useState({ width: 1000, height: 700 });
@@ -469,7 +471,7 @@ export function CanvasSurface({
         </defs>
         <rect width="100%" height="100%" fill="url(#canvas-dots)" />
         <g transform={`translate(${camera.x} ${camera.y}) scale(${camera.zoom})`}>
-          <SceneArtwork scene={shown} assetUrls={assetUrls} />
+          <SceneArtwork scene={shown} assetUrls={assetUrls} appearance={resolved} />
           <SceneHitAreas scene={shown} selected={selected} readOnly={readOnly} zoom={camera.zoom} />
           {marquee && (
             <rect

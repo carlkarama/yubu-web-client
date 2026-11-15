@@ -1,13 +1,17 @@
 import { memo, useMemo } from 'react';
 import type { Scene, BoardElement, Connector } from '../../documents/domain/document';
+import type { Appearance } from '../../appearance/appearance';
+import { displayStyle, displayTextColor } from '../sceneAppearance';
 import { connectorPath, connectorPoints, wrapText } from '../sceneCommands';
 
 export const ElementArtwork = memo(function ElementArtwork({
   element: e,
   assetUrls,
+  appearance = 'light',
 }: {
   element: BoardElement;
   assetUrls: Record<string, string>;
+  appearance?: Appearance;
 }) {
   const transform = `translate(${e.x} ${e.y}) rotate(${e.rotation} ${e.width / 2} ${e.height / 2})`;
   if (e.kind === 'image')
@@ -23,7 +27,7 @@ export const ElementArtwork = memo(function ElementArtwork({
         </image>
       </g>
     );
-  const { style: s } = e;
+  const s = displayStyle(e.style, appearance, e.kind === 'text' || e.kind === 'stroke' || e.kind === 'frame');
   const shapeProps = { fill: s.fill, stroke: s.stroke, strokeWidth: s.strokeWidth };
   if (e.kind === 'stroke')
     return (
@@ -99,9 +103,11 @@ export const ElementArtwork = memo(function ElementArtwork({
 export const SceneArtwork = memo(function SceneArtwork({
   scene,
   assetUrls,
+  appearance = 'light',
 }: {
   scene: Scene;
   assetUrls: Record<string, string>;
+  appearance?: Appearance;
 }) {
   const byId = useMemo(() => new Map(scene.elements.map((e) => [e.id, e])), [scene.elements]);
   const ordered = [...scene.elements].sort(
@@ -115,12 +121,13 @@ export const SceneArtwork = memo(function SceneArtwork({
       {ordered
         .filter((e) => e.kind === 'frame')
         .map((e) => (
-          <ElementArtwork key={e.id} element={e} assetUrls={assetUrls} />
+          <ElementArtwork key={e.id} element={e} assetUrls={assetUrls} appearance={appearance} />
         ))}
       {scene.connectors.map((c) => (
         <ConnectorArtwork
           key={c.id}
           connector={c}
+          appearance={appearance}
           source={byId.get(c.sourceId)}
           target={byId.get(c.targetId)}
         />
@@ -128,7 +135,7 @@ export const SceneArtwork = memo(function SceneArtwork({
       {ordered
         .filter((e) => e.kind !== 'frame')
         .map((e) => (
-          <ElementArtwork key={e.id} element={e} assetUrls={assetUrls} />
+          <ElementArtwork key={e.id} element={e} assetUrls={assetUrls} appearance={appearance} />
         ))}
     </>
   );
@@ -138,10 +145,12 @@ const ConnectorArtwork = memo(function ConnectorArtwork({
   connector: c,
   source,
   target,
+  appearance = 'light',
 }: {
   connector: Connector;
   source: BoardElement | undefined;
   target: BoardElement | undefined;
+  appearance?: Appearance;
 }) {
   if (!source || !target) return null;
   const scene: Scene = { elements: [source, target], connectors: [] };
@@ -176,7 +185,7 @@ const ConnectorArtwork = memo(function ConnectorArtwork({
           textAnchor="middle"
           fontFamily="Inter, sans-serif"
           fontSize={c.style.fontSize}
-          fill={c.style.textColor}
+          fill={displayTextColor(c.style.textColor, appearance)}
           stroke="white"
           strokeWidth={5}
           paintOrder="stroke"

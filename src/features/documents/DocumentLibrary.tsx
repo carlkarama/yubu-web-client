@@ -1,3 +1,5 @@
+import { AppearanceControl } from '../appearance/AppearanceControl';
+import { useAppearance } from '../appearance/useAppearance';
 import { useEffect, useRef, useState } from 'react';
 import {
   LayoutGrid,
@@ -124,7 +126,7 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
             setQuery('');
           }}
         >
-          <span className="brand-symbol">
+          <span className="brand-symbol" aria-hidden="true">
             y<span>•</span>
           </span>
           yubu<span className="brand-dot">.</span>
@@ -202,7 +204,7 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
               {view === 'trash' ? 'Trash' : view === 'recent' ? 'Recent' : 'All boards'}
             </strong>
           </div>
-          <div className="topbar-right">
+          <div className="topbar-right"><AppearanceControl />
             <span className="private-chip">
               <span />
               Private & on your device
@@ -614,6 +616,7 @@ function TemplatePreview({ kind }: { kind: TemplateName }) {
   ) : null;
 }
 function BoardThumbnail({ file }: { file: BoardFile }) {
+  const { resolved } = useAppearance();
   const [urls, setUrls] = useState<Record<string, string>>({});
   useEffect(() => {
     const next = Object.fromEntries(file.assets.map((a) => [a.id, URL.createObjectURL(a.blob)]));
@@ -633,7 +636,7 @@ function BoardThumbnail({ file }: { file: BoardFile }) {
   const b = sceneBounds(file.document.scene, 40);
   return file.document.scene.elements.length ? (
     <svg aria-hidden="true" viewBox={`${b.x} ${b.y} ${b.width} ${b.height}`}>
-      <SceneArtwork scene={file.document.scene} assetUrls={urls} />
+      <SceneArtwork scene={file.document.scene} assetUrls={urls} appearance={resolved} />
     </svg>
   ) : (
     <div className="blank-board-preview">
