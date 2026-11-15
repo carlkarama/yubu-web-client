@@ -172,6 +172,13 @@ test('native symbols are editable connectable undoable durable and portable', as
   } finally {
     await context.close();
   }
+  await page.getByLabel('Element type', { exact: true }).selectOption('ai-chip');
+  await page.getByRole('button', { name: 'Add element', exact: true }).click();
+  await page.getByLabel('Element width', { exact: true }).fill('65');
+  await page.getByLabel('Element width', { exact: true }).blur();
+  await expect(page.locator('.canvas-surface text tspan').filter({ hasText: /^AI$/ })).toHaveCount(
+    2,
+  );
   await page.getByLabel('Element type', { exact: true }).selectOption('person');
   await page.getByRole('button', { name: 'Add element', exact: true }).click();
   await page.getByRole('textbox', { name: 'Element text', exact: true }).fill('Worker');

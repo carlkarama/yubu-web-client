@@ -10,7 +10,7 @@ export function NativeSymbolArtwork({
 }) {
   const { width: w, height: h } = e;
   if (e.shape === 'ai-chip') {
-    const lines = wrapText(e.text || 'AI', w * 0.6, s.fontSize);
+    const lines = wrapText(e.text || 'AI', w * 0.6 + 28, s.fontSize);
     return (
       <>
         <rect
