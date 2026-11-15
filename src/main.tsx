@@ -12,6 +12,8 @@ const root = document.getElementById('root');
 if (!root) throw new Error('Yubu root is missing');
 createRoot(root).render(
   <StrictMode>
-    <AppearanceProvider><App /></AppearanceProvider>
+    <AppearanceProvider>
+      <App />
+    </AppearanceProvider>
   </StrictMode>,
 );

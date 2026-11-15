@@ -9,7 +9,11 @@ import {
   type Scene,
   type Asset,
 } from '../../documents/domain/document';
-import { loadDocument, writeDocument, loadOriginalDocument } from '../../documents/storage/localDocuments';
+import {
+  loadDocument,
+  writeDocument,
+  loadOriginalDocument,
+} from '../../documents/storage/localDocuments';
 import { initialHistory, commitHistory, undoHistory, redoHistory } from '../sceneHistory';
 
 type Draft = { scene: Scene; assets: Asset[]; name: string };
@@ -28,8 +32,15 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
   const [hasOriginal, setHasOriginal] = useState(false);
   useEffect(() => {
     let active = true;
-    if (!temporary) void loadOriginalDocument(initial.document.id).then(() => { if (active) setHasOriginal(true); }).catch(() => {});
-    return () => { active = false; };
+    if (!temporary)
+      void loadOriginalDocument(initial.document.id)
+        .then(() => {
+          if (active) setHasOriginal(true);
+        })
+        .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, [initial.document.id, temporary]);
   const [readOnly, setReadOnly] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -56,6 +67,8 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
         );
       if (file.document.status !== 'active')
         throw new DocumentError('CONFLICT', 'This board is in Trash. Return Home to restore it.');
+      if (metadata.current.schemaVersion === 1 && file.document.schemaVersion === 2)
+        setHasOriginal(true);
       metadata.current = file.document;
       saved.current = { scene: file.document.scene, assets: file.assets, name: file.document.name };
       draft.current = saved.current;
@@ -91,13 +104,21 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
           let file: BoardFile;
           try {
             file = await writeDocument({
-              document: { ...documentWithScene(metadata.current, snapshot.scene), name: snapshot.name },
+              document: {
+                ...documentWithScene(metadata.current, snapshot.scene),
+                name: snapshot.name,
+              },
               assets: snapshot.assets,
             });
           } finally {
             clearTimeout(slow);
           }
-          if (metadata.current.schemaVersion === 1 && file.document.schemaVersion === 2 && alive.current) setHasOriginal(true);
+          if (
+            metadata.current.schemaVersion === 1 &&
+            file.document.schemaVersion === 2 &&
+            alive.current
+          )
+            setHasOriginal(true);
           metadata.current = file.document;
           saved.current = snapshot;
           channel.current?.postMessage({ id: file.document.id, revision: file.document.revision });
@@ -184,13 +205,15 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     };
   }, [initial.document.id, reload, temporary]);
   const commit = useCallback((scene: Scene, group: string | null = null) => {
-    if (locked.current) return;
+    if (locked.current) return false;
     try {
       const valid = validateScene(scene, draft.current.assets);
       setHistory((h) => commitHistory(h, { scene: valid, assets: h.present.assets }, group));
       setError('');
+      return true;
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Invalid edit');
+      return false;
     }
   }, []);
   const addImage = useCallback((asset: Asset, scene: Scene) => {

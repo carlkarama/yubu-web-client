@@ -28,7 +28,15 @@ export const ElementArtwork = memo(function ElementArtwork({
         </image>
       </g>
     );
-  const s = displayStyle(e.style, appearance, e.kind === 'text' || e.kind === 'stroke' || e.kind === 'frame' || e.kind === 'shape' && ['person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'].includes(e.shape));
+  const s = displayStyle(
+    e.style,
+    appearance,
+    e.kind === 'text' ||
+      e.kind === 'stroke' ||
+      e.kind === 'frame' ||
+      (e.kind === 'shape' &&
+        ['person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'].includes(e.shape)),
+  );
   const shapeProps = { fill: s.fill, stroke: s.stroke, strokeWidth: s.strokeWidth };
   if (e.kind === 'stroke')
     return (
@@ -44,7 +52,11 @@ export const ElementArtwork = memo(function ElementArtwork({
       </g>
     );
   if (e.kind === 'shape' && (e.shape === 'person' || e.shape === 'ai-chip'))
-    return <g transform={transform} opacity={s.opacity}><NativeSymbolArtwork element={e} style={s} /></g>;
+    return (
+      <g transform={transform} opacity={s.opacity}>
+        <NativeSymbolArtwork element={e} style={s} />
+      </g>
+    );
   const text = e.kind === 'frame' ? e.title : e.text;
   const textWidth =
     e.kind === 'shape' && e.shape === 'diamond'
@@ -69,7 +81,32 @@ export const ElementArtwork = memo(function ElementArtwork({
           fillOpacity={0.35}
           strokeDasharray="6 5"
         />
-      ) : e.kind === 'text' ? null : e.kind === 'shape' && e.shape === 'line' ? (<line x1={0} y1={e.height/2} x2={e.width} y2={e.height/2} stroke={s.stroke} strokeWidth={s.strokeWidth} />) : e.kind === 'shape' && e.shape === 'bracket' ? (<path d={`M0 0V${e.height*.5}H${e.width}V0`} fill="none" stroke={s.stroke} strokeWidth={s.strokeWidth} />) : e.kind === 'shape' && e.shape === 'dashed-rectangle' ? (<rect width={e.width} height={e.height} fill="none" stroke={s.stroke} strokeWidth={s.strokeWidth} strokeDasharray="8 6" />) : e.kind === 'shape' && e.shape === 'ellipse' ? (
+      ) : e.kind === 'text' ? null : e.kind === 'shape' && e.shape === 'line' ? (
+        <line
+          x1={0}
+          y1={e.height / 2}
+          x2={e.width}
+          y2={e.height / 2}
+          stroke={s.stroke}
+          strokeWidth={s.strokeWidth}
+        />
+      ) : e.kind === 'shape' && e.shape === 'bracket' ? (
+        <path
+          d={`M0 0V${e.height * 0.5}H${e.width}V0`}
+          fill="none"
+          stroke={s.stroke}
+          strokeWidth={s.strokeWidth}
+        />
+      ) : e.kind === 'shape' && e.shape === 'dashed-rectangle' ? (
+        <rect
+          width={e.width}
+          height={e.height}
+          fill="none"
+          stroke={s.stroke}
+          strokeWidth={s.strokeWidth}
+          strokeDasharray="8 6"
+        />
+      ) : e.kind === 'shape' && e.shape === 'ellipse' ? (
         <ellipse
           cx={e.width / 2}
           cy={e.height / 2}

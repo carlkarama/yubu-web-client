@@ -30,7 +30,11 @@ export const backupSchema = z
     document: documentSchema,
     assets: z.array(assetSchema).max(2000),
   })
-  .strict().refine((file) => file.schemaVersion === file.document.schemaVersion, 'Backup and document versions must agree.');
+  .strict()
+  .refine(
+    (file) => file.schemaVersion === file.document.schemaVersion,
+    'Backup and document versions must agree.',
+  );
 export async function backupBlob(file: BoardFile): Promise<Blob> {
   const valid = validateFile(file.document, file.assets);
   const used = new Set(
@@ -73,7 +77,13 @@ export async function importBackup(blob: Blob): Promise<BoardFile> {
   } catch {
     throw new DocumentError('VALIDATION', 'This is not a valid JSON backup.');
   }
-  if (raw && typeof raw === 'object' && 'schemaVersion' in raw && raw.schemaVersion !== 1 && raw.schemaVersion !== 2)
+  if (
+    raw &&
+    typeof raw === 'object' &&
+    'schemaVersion' in raw &&
+    raw.schemaVersion !== 1 &&
+    raw.schemaVersion !== 2
+  )
     throw new DocumentError(
       'UNSUPPORTED_VERSION',
       'This backup needs a different version of Yubu.',

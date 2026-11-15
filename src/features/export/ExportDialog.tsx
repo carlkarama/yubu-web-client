@@ -17,6 +17,7 @@ export function ExportDialog({
 }) {
   const [format, setFormat] = useState<'json' | 'svg' | 'png'>('json');
   const [scope, setScope] = useState('all');
+  const [background, setBackground] = useState<'transparent' | 'light' | 'dark'>('transparent');
   const [scale, setScale] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -34,7 +35,7 @@ export function ExportDialog({
       let blob: Blob;
       if (format === 'json') blob = await backupBlob(file);
       else {
-        const svg = await visualSvg(file, scope === 'selected' ? selected : null);
+        const svg = await visualSvg(file, scope === 'selected' ? selected : null, background);
         blob = format === 'svg' ? svg.blob : await visualPng(svg, scale);
       }
       downloadBlob(blob, `${file.document.name}.${format === 'json' ? 'yubu.json' : format}`);
@@ -135,6 +136,28 @@ export function ExportDialog({
           ? 'Keep this file somewhere safe. Browser storage can be cleared.'
           : 'Images are visual copies. Export a Yubu backup to edit again later.'}
       </p>
+      {format !== 'json' && (
+        <label>
+          Background
+          <select
+            aria-label="Export background"
+            value={background}
+            onChange={(e) =>
+              setBackground(
+                e.target.value === 'dark'
+                  ? 'dark'
+                  : e.target.value === 'light'
+                    ? 'light'
+                    : 'transparent',
+              )
+            }
+          >
+            <option value="transparent">Transparent</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      )}
       {error && (
         <p className="error-text" role="alert">
           {error}

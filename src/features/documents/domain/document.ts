@@ -45,7 +45,14 @@ export const styleSchema = z
   })
   .strict();
 export const originalShapeNames = ['rectangle', 'ellipse', 'diamond'] as const;
-export const shapeNames = [...originalShapeNames, 'person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'] as const;
+export const shapeNames = [
+  ...originalShapeNames,
+  'person',
+  'ai-chip',
+  'line',
+  'bracket',
+  'dashed-rectangle',
+] as const;
 const base = z.object({
   id,
   x: finite,
@@ -115,9 +122,19 @@ export const documentSchema = z
     trashedAt: z.string().datetime().nullable(),
     scene: sceneSchema,
   })
-  .strict().superRefine((document, context) => {
-    if (document.schemaVersion === 1 && document.scene.elements.some((e) => e.kind === 'shape' && !originalShapeNames.some((name) => name === e.shape)))
-      context.addIssue({ code: 'custom', path: ['schemaVersion'], message: 'These shapes require document version 2.' });
+  .strict()
+  .superRefine((document, context) => {
+    if (
+      document.schemaVersion === 1 &&
+      document.scene.elements.some(
+        (e) => e.kind === 'shape' && !originalShapeNames.some((name) => name === e.shape),
+      )
+    )
+      context.addIssue({
+        code: 'custom',
+        path: ['schemaVersion'],
+        message: 'These shapes require document version 2.',
+      });
   });
 export type Style = z.infer<typeof styleSchema>;
 export type BoardElement = z.infer<typeof elementSchema>;
@@ -215,7 +232,13 @@ export function validateFile(input: unknown, rawAssets: unknown): BoardFile {
   const parsedAssets = z.array(assetSchema).max(2000).safeParse(rawAssets);
   if (!parsedAssets.success) throw new DocumentError('CORRUPT', 'Invalid image asset records');
   const assets = parsedAssets.data;
-  if (typeof input === 'object' && input && 'schemaVersion' in input && input.schemaVersion !== 1 && input.schemaVersion !== 2)
+  if (
+    typeof input === 'object' &&
+    input &&
+    'schemaVersion' in input &&
+    input.schemaVersion !== 1 &&
+    input.schemaVersion !== 2
+  )
     throw new DocumentError(
       'UNSUPPORTED_VERSION',
       'This document needs a different version of Yubu',
@@ -278,6 +301,8 @@ export function copyFile(
 }
 
 export function documentWithScene(document: BoardDocument, scene: Scene): BoardDocument {
-  const needsVersion2 = scene.elements.some((e) => e.kind === 'shape' && !originalShapeNames.some((name) => name === e.shape));
+  const needsVersion2 = scene.elements.some(
+    (e) => e.kind === 'shape' && !originalShapeNames.some((name) => name === e.shape),
+  );
   return { ...document, schemaVersion: needsVersion2 ? 2 : document.schemaVersion, scene };
 }

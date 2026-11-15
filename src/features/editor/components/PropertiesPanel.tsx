@@ -12,6 +12,7 @@ import {
   Plus,
   Shapes,
 } from 'lucide-react';
+import { shapeNames } from '../../documents/domain/document';
 import type { Scene, BoardElement, Style } from '../../documents/domain/document';
 import {
   alignSelection,
@@ -85,8 +86,12 @@ export function PropertiesPanel({
     commit(next.scene);
     setSelected(next.ids);
   };
-  const isOutline = el?.kind === 'shape' && ['person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'].includes(el.shape);
-  const styleFields: ('fill' | 'stroke' | 'textColor')[] = isOutline ? ['stroke', 'textColor'] : ['fill', 'stroke', 'textColor'];
+  const isOutline =
+    el?.kind === 'shape' &&
+    ['person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'].includes(el.shape);
+  const styleFields: ('fill' | 'stroke' | 'textColor')[] = isOutline
+    ? ['stroke', 'textColor']
+    : ['fill', 'stroke', 'textColor'];
   const editText = (text: string) =>
     update(
       (e) => {
@@ -98,7 +103,15 @@ export function PropertiesPanel({
           text,
           height: Math.max(
             e.height,
-            wrapText(text, e.kind === 'shape' && e.shape === 'ai-chip' ? e.width * .6 : e.width, e.style.fontSize).length * e.style.fontSize * 1.4 * (e.kind === 'shape' && e.shape === 'ai-chip' ? 1.7 : 1) + 24,
+            wrapText(
+              text,
+              e.kind === 'shape' && e.shape === 'ai-chip' ? e.width * 0.6 : e.width,
+              e.style.fontSize,
+            ).length *
+              e.style.fontSize *
+              1.4 *
+              (e.kind === 'shape' && e.shape === 'ai-chip' ? 1.7 : 1) +
+              24,
           ),
         };
       },
@@ -402,7 +415,11 @@ export function PropertiesPanel({
               <option value="rectangle">Rectangle</option>
               <option value="ellipse">Ellipse</option>
               <option value="diamond">Diamond</option>
-              <option value="person">Person</option><option value="ai-chip">AI chip</option><option value="line">Line</option><option value="bracket">Bracket</option><option value="dashed-rectangle">Dashed rectangle</option>
+              <option value="person">Person</option>
+              <option value="ai-chip">AI chip</option>
+              <option value="line">Line</option>
+              <option value="bracket">Bracket</option>
+              <option value="dashed-rectangle">Dashed rectangle</option>
               <option value="note">Sticky note</option>
               <option value="text">Text</option>
             </select>
@@ -412,9 +429,9 @@ export function PropertiesPanel({
               onClick={() => {
                 const value = type.current?.value;
                 const kind =
-                  value === 'ellipse' || value === 'diamond' || value === 'note' || value === 'text'
+                  value === 'note' || value === 'text'
                     ? value
-                    : 'rectangle';
+                    : (shapeNames.find((name) => name === value) ?? 'rectangle');
                 const el = makeElement(
                   kind,
                   180 + (scene.elements.length % 5) * 30,

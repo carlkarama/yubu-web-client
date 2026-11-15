@@ -129,7 +129,9 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
           <span className="brand-symbol" aria-hidden="true">
             y<span>•</span>
           </span>
-          <span aria-hidden="true">yubu<span className="brand-dot">.</span></span>
+          <span aria-hidden="true">
+            yubu<span className="brand-dot">.</span>
+          </span>
         </a>
         <div className="workspace-switch">
           <span className="workspace-avatar">Y</span>
@@ -204,7 +206,8 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
               {view === 'trash' ? 'Trash' : view === 'recent' ? 'Recent' : 'All boards'}
             </strong>
           </div>
-          <div className="topbar-right"><AppearanceControl />
+          <div className="topbar-right">
+            <AppearanceControl />
             <span className="private-chip">
               <span />
               Private & on your device

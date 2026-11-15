@@ -1,6 +1,12 @@
 import { decodeStoredFile, encodeStoredFile } from './storedDocument';
 import { recordDiagnostic } from '../../../shared/lib/localDiagnostics';
-import { DocumentError, validateFile, copyFile, documentWithScene, type BoardFile } from '../domain/document';
+import {
+  DocumentError,
+  validateFile,
+  copyFile,
+  documentWithScene,
+  type BoardFile,
+} from '../domain/document';
 
 const databaseName = 'yubu-documents-v1';
 function openDatabase(): Promise<IDBDatabase> {
@@ -82,7 +88,13 @@ export async function loadDocument(id: string): Promise<BoardFile> {
 }
 export async function writeDocument(file: BoardFile, create = false): Promise<BoardFile> {
   const started = performance.now();
-  const valid = validateFile({ ...documentWithScene(file.document, file.document.scene), ...(create ? { schemaVersion: 2 } : {}) }, file.assets);
+  const valid = validateFile(
+    {
+      ...documentWithScene(file.document, file.document.scene),
+      ...(create ? { schemaVersion: 2 } : {}),
+    },
+    file.assets,
+  );
   const encoded = await encodeStoredFile(valid);
   const db = await openDatabase();
   try {
@@ -207,7 +219,11 @@ export async function recoverDocument(id: string): Promise<BoardFile> {
   }
   const candidates = checkpoints
     .filter((c) => c.id.startsWith(`${id}:`))
-    .sort((a, b) => (b.id.endsWith(':legacy-v1') ? -1 : Number(b.id.split(':').pop())) - (a.id.endsWith(':legacy-v1') ? -1 : Number(a.id.split(':').pop())));
+    .sort(
+      (a, b) =>
+        (b.id.endsWith(':legacy-v1') ? -1 : Number(b.id.split(':').pop())) -
+        (a.id.endsWith(':legacy-v1') ? -1 : Number(a.id.split(':').pop())),
+    );
   for (const c of candidates) {
     try {
       const valid = decodeStoredFile(c.file);
@@ -277,8 +293,13 @@ export async function listDocumentIssues(): Promise<
 export async function loadOriginalDocument(id: string): Promise<BoardFile> {
   const db = await openDatabase();
   try {
-    const raw: unknown = await requestValue(db.transaction('checkpoints').objectStore('checkpoints').get(`${id}:legacy-v1`));
-    if (!raw || typeof raw !== 'object' || !('file' in raw)) throw new DocumentError('NOT_FOUND', 'This board has no retained original-format snapshot.');
+    const raw: unknown = await requestValue(
+      db.transaction('checkpoints').objectStore('checkpoints').get(`${id}:legacy-v1`),
+    );
+    if (!raw || typeof raw !== 'object' || !('file' in raw))
+      throw new DocumentError('NOT_FOUND', 'This board has no retained original-format snapshot.');
     return decodeStoredFile(raw.file);
-  } finally { db.close(); }
+  } finally {
+    db.close();
+  }
 }

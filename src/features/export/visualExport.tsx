@@ -22,6 +22,7 @@ let fontData: Promise<string> | null = null;
 export async function visualSvg(
   file: BoardFile,
   selected: string[] | null,
+  background: 'transparent' | 'light' | 'dark' = 'transparent',
 ): Promise<{ blob: Blob; width: number; height: number }> {
   const scene = exportScene(file.document.scene, selected);
   if (!scene.elements.length)
@@ -55,7 +56,20 @@ export async function visualSvg(
       viewBox={`${b.x} ${b.y} ${b.width} ${b.height}`}
     >
       <style>{`@font-face{font-family:Inter;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900;}`}</style>
-      <SceneArtwork scene={scene} assetUrls={urls} />
+      {background !== 'transparent' && (
+        <rect
+          x={b.x}
+          y={b.y}
+          width={b.width}
+          height={b.height}
+          fill={background === 'dark' ? '#111723' : '#ffffff'}
+        />
+      )}
+      <SceneArtwork
+        scene={scene}
+        assetUrls={urls}
+        appearance={background === 'dark' ? 'dark' : 'light'}
+      />
     </svg>,
   );
   return {
