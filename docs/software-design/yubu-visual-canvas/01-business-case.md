@@ -36,3 +36,7 @@ Equal diagramming and whiteboarding priority means both are R1 acceptance gates.
 ## Validation and feasibility
 
 WORK-02 must demonstrate a mixed board, not two disconnected editors. Carl's UAT uses a flowchart, brainstorm and mixed system-design board. A storage fault rehearsal must precede daily-use adoption. Validate whether R1 removes the need for Carl's existing tool on these tasks; if not, record concrete missing behaviors before expanding scope. Technical feasibility is credible for a personal browser app, but engine fit, data lifecycle and accessibility remain unproven. No external integrations, payments, market launch or stakeholder outreach is required to validate R1.
+
+## Subsequent icon-library opportunity
+
+Carl identified missing placeable symbols and supplied reference libraries. [ICON-OBJ-01 and scope](icon-library/README.md#outcome-and-scope) define the proposed value, alternatives, staged catalog and unvalidated success target. This is a personal diagramming extension; no market validation, paid integration or new business model is inferred.

@@ -35,3 +35,7 @@ Support entry guidance: note version/browser/storage origin, preserve tab, expor
 Maintenance: review engine/dependency updates regularly, rerun canonical fixtures and TEST-21 for migration-sensitive changes, retain license notices, rotate R2 secrets if applicable, and review backup guidance. Documentation and export version compatibility accompany each schema release. Decommissioning R1 requires exporting all desired documents/assets, confirming restore elsewhere and only then offering explicit local deletion. Canceling host service does not itself migrate local records.
 
 R2 release prerequisites: named operations/on-call ownership, agreed region/retention/privacy model, service availability and RPO/RTO targets, access revocation, audited operator access, encrypted transport/storage, scheduled backups and a demonstrated restore. Determine these through WORK-08; no customer-facing SLA or jurisdictional compliance promise is made here.
+
+## Proposed symbol release and recovery
+
+The [icon release plan](icon-library/delivery-and-verification.md#release-and-operations) adds source/notice review, schema migration backup, version-aware stale-tab protection, offline export checks, immutable catalog maintenance and data-aware rollback. This is follow-on design, not a performed rollout or an alteration to current R1 records.

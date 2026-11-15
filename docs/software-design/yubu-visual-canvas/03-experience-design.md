@@ -49,3 +49,7 @@ R1 desktop layout collapses properties before tools when space narrows. Below su
 ## Implemented interaction refinements
 
 Double-click/Enter focuses the selected element's text in the properties panel. With Pen selected and canvas focused, Enter starts a keyboard stroke, arrows extend it and Enter commits; Escape cancels. Hand-tool arrows pan. A temporary session requires explicit acceptance and displays that it is not saved locally. Corrupt records remain visible as recovery entries, with a new-copy recovery action and a raw-record download. Raw recovery files are diagnostic recovery artifacts, distinct from importable `.yubu.json` backups.
+
+## Proposed icon library
+
+See [library interactions and states](icon-library/requirements-and-experience.md#library-screen-and-states) for search, packs, in-use/recent/favorite symbols, keyboard/drag/click insertion, labeling and error behavior. This extends the existing editor rather than replacing its tools; it is not implemented UI.

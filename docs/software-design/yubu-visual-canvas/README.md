@@ -1,6 +1,6 @@
 # Yubu visual canvas — design and implementation pack
 
-Version 1.1 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
+Version 1.2 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
 
 Yubu combines diagrams and brainstorming on one personal canvas, with local saving first and team collaboration reserved for R2. The user authorized R1 implementation from this pack and requested feature-owned frontend code, multiple focused commits, and ticket-sized feature branches.
 
@@ -29,3 +29,7 @@ The original prototype is preserved in commit `7ca6212`. Active source now uses 
 R1 is implemented as a local candidate. Automated evidence and its limits are recorded separately from manual acceptance. Carl's task-based UAT, manual assistive-technology review, current native-browser coverage and an actual hosting/rollback rehearsal remain release gates. Do not treat the planning baseline, implemented code, automated checks and production sign-off as equivalent.
 
 The original first-ready slice WORK-01 has been implemented. The next useful work is review/UAT of the candidate and the remaining release gates. R2 requires DEC-04 (cloud identity, synchronization and operations); optional commercial work requires DEC-06. Those decisions do not block using the personal candidate locally.
+
+## Proposed icon-library extension
+
+Carl subsequently requested a planning map for placeable diagram icons, using Lucidchart screenshots. The [icon-library pack](icon-library/README.md) refines the library portion of REQ-13 into a proposed local-first feature epic: 165 starter candidates, full AWS/GCP category expansion, UX/data/export/migration contracts and seven repository-local tickets (YUBU-106–112). This extension is planning only, not implemented or accepted release scope. YUBU-106 is the first ready discovery slice; the candidate and release gates above remain unchanged.

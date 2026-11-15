@@ -69,3 +69,7 @@ Coverage: scope, UX, canonical rules, architecture/data, implementation branches
 Actual checks: clean lockfile install, TypeScript/production build, lint, 21 unit tests, 42 functional browser scenarios and the reference performance benchmark passed. Current native-browser coverage, manual assistive-technology review, Carl's UAT and hosting rehearsal remain pending. Later TEST-11–16 were not run. No remote tickets, cloud resources, external messages, push or deployment was performed.
 
 Documentation links/IDs are checked separately from application behavior. Mermaid remains source documentation and was not visually rendered. The local candidate is ready for review and personal evaluation; production acceptance has not been asserted.
+
+## Proposed icon-library handoff
+
+REQ-13's library sub-scope → ICON-OBJ-01 → ICON-REQ-01–08 → ICON-CT-01–03 → YUBU-106–112 → ICON-TEST-01–09 is maintained in the [extension traceability and registers](icon-library/delivery-and-verification.md#traceability-and-pickup). Its decisions and risks use ICON namespaces to preserve all existing IDs. First ready discovery is YUBU-106. Asset terms/normalization block affected catalog readiness; stage selection remains Carl's product decision. No icon implementation evidence is claimed.
