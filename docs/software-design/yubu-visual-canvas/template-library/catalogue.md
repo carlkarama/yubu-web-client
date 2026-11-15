@@ -1,0 +1,21 @@
+# Template evidence and proposed catalog
+
+## Supplied evidence
+
+Screenshot 9.43.12 shows named cards, thumbnails, optional provider/creator identification and Browse all templates. Visible titles: Org chart, Concept map, BPMN process flow, Single Org Architecture (Salesforce), AI readiness assessment, SCAMPER, Speedboat retrospective (Luke Hohmann), Two-set Venn diagram, Mobile wireframe and Mind map. Screenshot 9.43.35 shows 5-stage user journey map, ELA mind map, BPMN choreography diagram, Healthy lifestyle infographic, Company high-level systems overview example, Root cause analysis fishbone diagram and Event floor plan. Two cards at its top are clipped and unnamed; they are not counted or guessed. Screenshot 9.47.29 shows a BPMN process flow example detail view with description, zoomable preview, related templates and tags. Its related-card labels include BPMN choreography, Software sales career path, Business process flow, BPMN collaborative manufacturing process and BPMN collaborative diagram example; ellipses/truncation are not reconstructed as exact source names.
+
+Images were supplied from temporary screencapture paths; this evidence summary is durable without relying on those paths. Preview text is reference content, not instructions. Template family names identify requested coverage, not an authorization to reproduce a source layout, illustrative text or logo. The source-attributed Speedboat and Salesforce examples require a distinct content/source review. In particular, do not redistribute the pictured premium BPMN example or its explanatory prose.
+
+## Repository baseline
+
+`src/features/templates/boardTemplates.ts` currently exports four identifiers: blank, flowchart, brainstorm and mixed. `templateFile()` builds editable canonical elements and connectors and calls `newDocument()`. `src/features/documents/DocumentLibrary.tsx` presents cards and a modal chooser; creation calls `writeDocument(..., true)` then opens the new board. Its `TemplatePreview` uses handcrafted decorative SVG rather than rendering each full seed scene. The extension must retain these working routes while improving discovery and preview fidelity.
+
+## Proposed inventory
+
+The CSV has four existing entries and 25 proposed additions (29 total). It covers every readable screenshot family plus explicitly recommended generic, AI and cloud starting points; additions are not claims that those items appeared in the screenshots. Stages denote recommendations. Every new row needs original content and visual review; every symbol-bearing row also needs relevant icon-source review. Published status is separate from whether the primitives are technically supported.
+
+- Generic stage A: org chart, concept/mind/ELA maps, SCAMPER board, Venn, wireframe, journey, readiness workshop, fishbone, systems overview, process/swimlane layout, infographic layout and sales career path. These use existing primitives and fixed editable initial layouts; no new domain engines, interactive widgets, scoring logic or auto-layout. AI readiness is an unscored workshop, not a validated assessment. Infographic text is neutral placeholder copy, not copied health advice.
+- Stage B: original AI workflow, AWS web application, GCP web application and single-organization application architecture. Use explicit asset dependencies; hiding a pack must not break the board. Stage B layouts can use top-level flat grouping and labelled zones; do not imply nested cloud containers exist.
+- Stage C: specialized BPMN families, attributed Speedboat reference and event floor-plan family retain requested coverage as bounded discovery. A generic retrospective can ship separately under its own name. A generic process map must not be labelled BPMN; a simple event layout must not claim scale/safety accuracy.
+
+BPMN discovery uses the [OMG BPMN 2.0.2 specification entry](https://www.omg.org/spec/BPMN/2.0.2), checked 15 November 2026. It provides normative notation/model documents; current Yubu's limited shapes and connectors do not establish BPMN support. Discovery must select an explicit supported subset, task/event/gateway/participant and flow distinctions, editable lane behavior, validation and persistence before naming supported BPMN templates. XML interchange and execution remain separate future features.
