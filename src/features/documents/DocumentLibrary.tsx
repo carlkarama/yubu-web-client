@@ -27,6 +27,8 @@ import {
   writeDocument,
 } from './storage/localDocuments';
 import { createTemplateDocument } from '../templates/templateCreation';
+import { TemplatePreview as SeedPreview } from '../templates/TemplatePreview';
+import { templateCatalog } from '../templates/templateCatalog';
 import { TemplateGallery } from '../templates/TemplateGallery';
 import { templates, templateFile, type TemplateName } from '../templates/boardTemplates';
 import { SceneArtwork } from '../editor/components/SceneArtwork';
@@ -599,49 +601,8 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
   );
 }
 function TemplatePreview({ kind }: { kind: TemplateName }) {
-  return (
-    <div className={`template-preview preview-${kind}`} aria-hidden="true">
-      {kind === 'blank' ? (
-        <div className="blank-plus">
-          <Plus size={27} />
-        </div>
-      ) : kind === 'flowchart' ? (
-        <svg viewBox="0 0 240 100">
-          <path d="M48 50H193" stroke="#92b4aa" strokeWidth="1.5" />
-          <rect x="20" y="34" width="48" height="30" rx="15" fill="white" stroke="#94b9ad" />
-          <rect x="97" y="34" width="48" height="30" rx="4" fill="white" stroke="#94b9ad" />
-          <path d="M195 26l29 24-29 24-29-24z" fill="white" stroke="#94b9ad" />
-        </svg>
-      ) : kind === 'brainstorm' ? (
-        <svg viewBox="0 0 240 100">
-          <rect x="49" y="25" width="48" height="48" fill="#f0cb71" transform="rotate(-9 49 25)" />
-          <rect x="104" y="18" width="48" height="48" fill="#b7c5e7" transform="rotate(7 104 18)" />
-          <rect
-            x="155"
-            y="37"
-            width="48"
-            height="48"
-            fill="#e6b1b8"
-            transform="rotate(-6 155 37)"
-          />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 240 100">
-          <path d="M55 50h125" stroke="#bd9da8" strokeWidth="1.5" strokeDasharray="4 4" />
-          <rect x="35" y="29" width="54" height="40" rx="5" fill="white" stroke="#bca2ac" />
-          <rect
-            x="103"
-            y="42"
-            width="42"
-            height="42"
-            fill="#edd28a"
-            transform="rotate(-8 103 42)"
-          />
-          <path d="M186 20l29 24-29 24-29-24z" fill="white" stroke="#bca2ac" />
-        </svg>
-      )}
-    </div>
-  );
+  const entry = templateCatalog.find((t) => t.id === kind);
+  return entry ? <div className={`template-preview preview-${kind}`}><SeedPreview entry={entry} /></div> : null;
 }
 function BoardThumbnail({ file }: { file: BoardFile }) {
   const [urls, setUrls] = useState<Record<string, string>>({});

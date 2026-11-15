@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { instantiateTemplate, searchTemplates, templateCatalog } from './templateCatalog';
+import { instantiateTemplate, searchTemplates, templateCatalog, verifyTemplate } from './templateCatalog';
 import { createTemplateDocument } from './templateCreation';
 
 it('finds template aliases, categories, Unicode-normalized names and clear no-match states', () => {
@@ -40,4 +40,11 @@ it('ships nineteen purpose-built editable seeds with correct references and no b
   expect(prompts.elements.filter((e) => e.kind === 'frame')).toHaveLength(7);
   const chart = instantiateTemplate('org-chart').document.scene;
   expect(chart.connectors).toHaveLength(6);
+});
+
+it('verifies every published scene digest and rejects altered content', async () => {
+  for (const entry of templateCatalog) await expect(verifyTemplate(instantiateTemplate(entry.id), entry.id)).resolves.toBeUndefined();
+  const file = instantiateTemplate('org-chart');
+  file.document.scene.elements[0].x += 1;
+  await expect(verifyTemplate(file, 'org-chart')).rejects.toThrow('could not be verified');
 });

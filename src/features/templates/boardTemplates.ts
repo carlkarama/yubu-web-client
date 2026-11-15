@@ -40,6 +40,7 @@ export function templateFile(type: TemplateName): BoardFile {
     fill?: string,
   ) => {
     let el = makeElement(kind, x, y);
+    el.zIndex = scene.elements.length;
     if ('text' in el) el = { ...el, text, style: { ...el.style, ...(fill ? { fill } : {}) } };
     scene.elements.push(el);
     return el;

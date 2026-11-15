@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
 import type { BoardFile } from '../documents/domain/document';
 import { Modal } from '../../shared/ui/Modal';
-import { instantiateTemplate, searchTemplates, templateCatalog, type TemplateEntry } from './templateCatalog';
+import { instantiateTemplate, searchTemplates, templateCatalog, verifyTemplate, type TemplateEntry } from './templateCatalog';
 import { TemplatePreview } from './TemplatePreview';
 import './templates.css';
 
@@ -43,6 +43,7 @@ export function TemplateGallery({ onClose, onCreate, onInsert }: {
     locked.current = true; setBusy(true); setError('');
     try {
       const next = instantiateTemplate(detail.id, name);
+      await verifyTemplate(next, detail.id);
       // Preserve the operation identity on retry, including an uncertain durable commit.
       if (!pending.current) pending.current = next;
       else pending.current.document.name = next.document.name;
@@ -66,7 +67,7 @@ export function TemplateGallery({ onClose, onCreate, onInsert }: {
             <label>Board name<input value={name} disabled={busy} onChange={(e) => { setName(e.target.value); pending.current = null; }} /></label>
             {error && <p role="alert" className="template-error">{error}</p>}
             <button className="button primary" disabled={busy} type="submit">{busy ? 'Working…' : 'Create new board'} <ArrowUpRight size={16} /></button>
-            {onInsert && <button type="button" className="button secondary" disabled={busy} onClick={() => void act(true)}>Add to current board</button>}
+            {onInsert && <button type="button" className="button secondary" disabled={busy || detail.id === 'blank'} onClick={() => void act(true)}>Add to current board</button>}
           </form>
           <small>Editable canvas · v{detail.version} · Saved on your device</small>
         </section>

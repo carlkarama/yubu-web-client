@@ -1,4 +1,6 @@
 import { templates, type TemplateName, templateFile } from './boardTemplates';
+import { templateManifest } from './templateManifest';
+import { templateDigest } from './templateFingerprint';
 import { originalTemplates } from './originalTemplates';
 import { nameSchema, validateFile, type BoardFile } from '../documents/domain/document';
 
@@ -41,4 +43,10 @@ export function instantiateTemplate(id: TemplateName, name?: string): BoardFile 
   if (file.document.scene.elements.length > 500 || file.document.scene.connectors.length > 500)
     throw new Error('This template exceeds the supported seed size.');
   return validateFile(file.document, file.assets);
+}
+
+export async function verifyTemplate(file: BoardFile, id: TemplateName) {
+  const expected = templateManifest[id];
+  if (!expected || expected.version !== templateCatalog.find((t) => t.id === id)?.version || await templateDigest(file) !== expected.seedDigest)
+    throw new Error('This template could not be verified. Reload the app and try again.');
 }
