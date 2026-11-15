@@ -48,6 +48,7 @@ type Props = {
   assetUrls: Record<string, string>;
   onEdit: () => void;
   onMessage: (message: string) => void;
+  onViewportCenter?: (point: Point) => void;
 };
 export function CanvasSurface({
   scene,
@@ -60,10 +61,14 @@ export function CanvasSurface({
   assetUrls,
   onEdit,
   onMessage,
+  onViewportCenter,
 }: Props) {
   const svg = useRef<SVGSVGElement>(null);
   const [camera, setCamera] = useState<Camera>({ x: 70, y: 70, zoom: 1 });
   const [size, setSize] = useState({ width: 1000, height: 700 });
+  useEffect(() => {
+    onViewportCenter?.(screenToWorld({ x: size.width / 2, y: size.height / 2 }, camera));
+  }, [camera, size, onViewportCenter]);
   const [preview, setPreview] = useState<Scene | null>(null);
   const [marquee, setMarquee] = useState<{
     x: number;

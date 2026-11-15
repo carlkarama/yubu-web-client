@@ -17,6 +17,7 @@ import {
   importBackup,
   rawRecordBackup,
 } from '../features/export/portableBackup';
+import { createTemplateDocument } from '../features/templates/templateCreation';
 import { templateFile } from '../features/templates/boardTemplates';
 import { DocumentError } from '../features/documents/domain/document';
 import type { BoardFile } from '../features/documents/domain/document';
@@ -97,6 +98,7 @@ export function YubuApp() {
           file={temporary}
           onHome={home}
           onBackup={backup}
+          onCreateTemplate={async (next) => { setTemporary(next); }}
           onDiagnostics={() => downloadBlob(diagnosticsBlob(), 'yubu-diagnostics.json')}
           onExport={(file, selected) => setExporting({ file, selected })}
         />
@@ -150,6 +152,7 @@ export function YubuApp() {
             file={file}
             onHome={home}
             onBackup={backup}
+            onCreateTemplate={async (next) => { const created = await createTemplateDocument(next); open(created.document.id); }}
             onDiagnostics={() => downloadBlob(diagnosticsBlob(), 'yubu-diagnostics.json')}
             onExport={(file, selected) => setExporting({ file, selected })}
           />

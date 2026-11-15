@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   DocumentError,
   validateScene,
+  validateFile,
   nameSchema,
   type BoardFile,
   type Scene,
@@ -14,8 +15,8 @@ type Draft = { scene: Scene; assets: Asset[]; name: string };
 const same = (a: Draft, b: Draft) =>
   a.scene === b.scene && a.assets === b.assets && a.name === b.name;
 export function useBoardSession(initial: BoardFile, temporary = false) {
-  const [history, setHistory] = useState(() => initialHistory(initial.document.scene));
-  const [assets, setAssets] = useState(initial.assets);
+  const [history, setHistory] = useState(() => initialHistory({ scene: initial.document.scene, assets: initial.assets }));
+  const assets = history.present.assets;
   const [name, setName] = useState(initial.document.name);
   const [status, setStatus] = useState(
     temporary ? 'Temporary — export to keep changes' : 'Saved locally',
@@ -29,7 +30,7 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     name: initial.document.name,
   });
   const draft = useRef<Draft>(saved.current);
-  draft.current = { scene: history.present, assets, name };
+  draft.current = { scene: history.present.scene, assets, name };
   const metadata = useRef(initial.document);
   const busy = useRef<Promise<boolean> | null>(null);
   const alive = useRef(true);
@@ -49,8 +50,7 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
       metadata.current = file.document;
       saved.current = { scene: file.document.scene, assets: file.assets, name: file.document.name };
       draft.current = saved.current;
-      setHistory(initialHistory(file.document.scene));
-      setAssets(file.assets);
+      setHistory(initialHistory({ scene: file.document.scene, assets: file.assets }));
       setName(file.document.name);
       setError('');
       setReadOnly(false);
@@ -129,7 +129,7 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     setStatus('Unsaved changes');
     const timer = setTimeout(() => void flush(), 350);
     return () => clearTimeout(timer);
-  }, [history.present, assets, name, retry, readOnly, flush, temporary]);
+  }, [history.present.scene, assets, name, retry, readOnly, flush, temporary]);
   useEffect(() => {
     const before = (event: BeforeUnloadEvent) => {
       if (temporary || !same(draft.current, saved.current) || busy.current) {
@@ -177,7 +177,7 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     if (locked.current) return;
     try {
       const valid = validateScene(scene, draft.current.assets);
-      setHistory((h) => commitHistory(h, valid, group));
+      setHistory((h) => commitHistory(h, { scene: valid, assets: h.present.assets }, group));
       setError('');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Invalid edit');
@@ -188,13 +188,18 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     try {
       const next = [...draft.current.assets, asset];
       validateScene(scene, next);
-      setAssets(next);
-      setHistory((h) => commitHistory(h, scene));
+      setHistory((h) => commitHistory(h, { scene, assets: next }));
       setError('');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not add image');
     }
   }, []);
+  const commitFile = (file: BoardFile) => {
+    if (locked.current) throw new DocumentError('CONFLICT', 'This board is read-only. Reload before inserting.');
+    const valid = validateFile(file.document, file.assets);
+    setHistory((h) => commitHistory(h, { scene: valid.document.scene, assets: valid.assets }));
+    setError('');
+  };
   const rename = (value: string) => {
     const parsed = nameSchema.safeParse(value);
     if (!parsed.success) {
@@ -205,16 +210,17 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     return true;
   };
   return {
-    scene: history.present,
+    scene: history.present.scene,
     assets,
     name,
-    status,
+    status: !temporary && status === 'Saved locally' && !same(draft.current, saved.current) ? 'Unsaved changes' : status,
     error,
     readOnly,
     canUndo: history.past.length > 0,
     canRedo: history.future.length > 0,
     commit,
     addImage,
+    commitFile,
     rename,
     flush,
     reload,
