@@ -2,7 +2,7 @@
 
 ## Execution status
 
-All TEST-* cases below are **planned / not run**. Baseline build passed; existing lint failed as recorded in [evidence](00-evidence.md). No new feature code exists and no browser or production verification is claimed.
+The table below is the planned case catalog, not an assertion that every subcase has run. R1 now has implemented code and executed automated evidence in [verification results](verification-results.md), including explicit coverage limits. The earlier build/lint baseline remains historical; no production verification or manual UAT is claimed.
 
 Use synthetic fixtures: empty scene; mixed board with all kinds; 1,000-element benchmark; limit-boundary scene; malformed/newer backup; two tabs on the same document. Preserve expected semantic snapshots excluding remapped IDs and generated timestamps. Test storage behavior in a real browser IndexedDB as well as isolated validators. Use separate browser profiles to prove portability, not just in-memory serializer equality.
 

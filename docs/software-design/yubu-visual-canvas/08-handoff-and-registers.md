@@ -26,9 +26,9 @@ Confirmed decisions and options are in [architecture decision register](04-techn
 
 | Item | Status / owner | Recommendation and effect |
 |---|---|---|
-| DEC-01 engine | Open; technical owner unassigned, Carl owns license/budget preference | Run WORK-02 before integration. Excalidraw first evaluation candidate, no engine installed/selected. Blocks WORK-03 and subsequent editor slices. |
-| DEC-02 code strategy | Proposed; Carl | Reuse repository/toolchain, replace editor incrementally; no destructive reset. |
-| DEC-03 local storage/model | Proposed; technical owner unassigned | Adopt canonical IndexedDB repository and portable backup; sufficient concrete contract to start WORK-01. Engine must adapt or explicitly revise contract before integration. |
+| DEC-01 engine | Selected and implemented | Native SVG/React; see engine-evaluation.md and the mixed qualification/performance evidence. No paid SDK commitment. |
+| DEC-02 code strategy | Implemented | Repository/toolchain retained, prototype preserved in Git, active editor replaced incrementally. |
+| DEC-03 local storage/model | Implemented | Canonical IndexedDB records with binary image bytes/checkpoints and portable JSON; earlier Blob records remain readable. |
 | DEC-04 cloud model | Open/deferred; owner unassigned | Resolve identity/sync/hosting/region/retention/operating cost at WORK-08. Blocks R2 implementation, not R1. |
 | DEC-05 release direction | Combined + personal/local-first confirmed by user; detailed R1 contents proposed | No diagram-only MVP. Teams deferred. |
 | DEC-06 commercial product | Unresolved; Carl | Defer subscriptions/admin until intended audience/business model is chosen; blocks optional WORK-13 only. |
@@ -56,16 +56,16 @@ Likelihood is qualitative judgment from inspected scope, not incident statistics
 
 ## Developer pickup
 
-Read README → evidence → requirements/rules → technical contracts → UX → delivery/tests → release. Begin with WORK-01 using proposed domain/local modules, independent of existing Canvas and engine internals. Inputs are BR-01–08, CT-01/02 and TEST-01 / TEST-08 / TEST-09; first deliverable is a tested canonical record and local save/load/backup path with corruption, quota and stale revision cases. Do not overwrite the four modified source files as incidental cleanup. No source changes were made by this pack.
+The current local candidate is on `feat/yubu-105-portable-backups-and-verification`, which includes all five stacked ticket branches. Read the pack index → implementation-progress.md → verification-results.md → technical contracts/requirements before extending it. Source paths and historical evidence are in 00-evidence.md; setup is in the project README.
 
-Then run WORK-02, recording exact dependencies/licenses, mixed-scene fidelity and adapter contract changes. Only start WORK-03 after resolving DEC-01 and any incompatible model assumptions. R2 requires DEC-04 and WORK-08; optional SaaS needs DEC-06. Ready foundation work does not require answers to these later questions.
+WORK-01–06 are implemented and covered by the executed evidence. The next action is Carl's UAT and the remaining manual/current-native-browser release gates, not a new implementation of the foundations. Keep the reference fixture, storage compatibility and failure recovery tests when changing the model or renderer. Do not reset the browser database as a troubleshooting shortcut.
 
-Proposed setup starts from existing package/lockfile; current build works but lint has three failures. Toolchain correction and test runner choice are implementation work, not completed setup. Existing verified paths are linked from evidence; proposed paths are explicitly labeled in technical design. No Jira tickets, live cloud resources, stakeholders or deployments were created.
+R2 implementation still needs DEC-04 (identity/sync provider, exact API contracts, migration and operations); optional commercial work needs DEC-06. Neither is a blocker to evaluating the local personal candidate. Future work should preserve canonical IDs, origin/backup behavior and revision compare-and-set.
 
 ## Readiness review
 
-- Coverage: business value/alternatives, full capability inventory and release boundaries, actor permissions, canonical rules, measurable proposed NFRs, UX states, architecture/data/contracts, dependency backlog, verification/UAT, release/migration/recovery/support and traceability are documented.
-- Scope status: user confirmed combined canvas and personal/local-first; detailed feature set and numerical targets remain proposed. Carl has not approved a purchased engine or cloud provider.
-- Implementation status: WORK-01 ready; WORK-02 / WORK-08 / WORK-10–12 discovery; WORK-03–07/09/13 blocked as explicitly recorded. This pack is complete as a connected proposal, not a tested product.
-- Consistency: R1 is one scene, one local user, one browser-origin storage boundary, no cloud sharing. Rule definitions are canonical. Tests map to all requirement families; later cases are discovery acceptance outlines. R1 autosave is not a backup and offline editing after load is not offline app launch.
-- Verification: baseline commands and limitations are in evidence. Local Markdown links and ID coverage are mechanically checked during pack delivery; Mermaid diagrams are source specifications and have not been visually rendered. No product test execution is represented by those documentation checks.
+Coverage: scope, UX, canonical rules, architecture/data, implementation branches, verification/UAT, release/recovery/support and traceability are connected. R1 code is implemented; the detailed evidence is separated from plans. The canonical scene has one durable owner; UI/camera/gesture/history state is transient. Raster bytes are stored transactionally and reconstructed as Blob assets; checkpoints retain the latest two complete revisions.
+
+Actual checks: clean lockfile install, TypeScript/production build, lint, 20 unit tests, 42 functional browser scenarios and the reference performance benchmark passed. Current native-browser coverage, manual assistive-technology review, Carl's UAT and hosting rehearsal remain pending. Later TEST-11–16 were not run. No remote tickets, cloud resources, external messages, push or deployment was performed.
+
+Documentation links/IDs are checked separately from application behavior. Mermaid remains source documentation and was not visually rendered. The local candidate is ready for review and personal evaluation; production acceptance has not been asserted.

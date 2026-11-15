@@ -1,33 +1,31 @@
-# Yubu visual canvas — design and SDLC pack
+# Yubu visual canvas — design and implementation pack
 
-Version 1.0 · 15 November 2026 (Australia/Melbourne) · Completed proposal; implementation has not started.
+Version 1.1 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
 
-Yubu will be a personal visual workspace combining structured diagrams and freeform brainstorming on one canvas. The user confirmed **both equally** and **personal use with local saving first, team collaboration later**. The request is to map what is needed; willingness to restart is permission to consider a restart, not a reason to erase existing work.
+Yubu combines diagrams and brainstorming on one personal canvas, with local saving first and team collaboration reserved for R2. The user authorized R1 implementation from this pack and requested feature-owned frontend code, multiple focused commits, and ticket-sized feature branches.
 
-## Recommendation
+## Working candidate
 
-Keep this React/TypeScript/Vite repository and replace the prototype editor incrementally behind a single editor boundary. Build a useful local product before accounts or servers. Evaluate a shared canvas engine against both diagramming and whiteboarding before choosing it. Keep Yubu's identity and produce original interface assets; Lucid is the functional reference.
+The application includes a local board library, editable templates, shapes/connectors, notes/text, freehand drawing, raster images, selection/grouping/alignment, undo/redo, autosave with stale-writer protection, recovery copies, portable editable backups and SVG/PNG export. Native SVG/React was selected after the [engine evaluation](engine-evaluation.md). No cloud service, account system, paid SDK or deployment was introduced.
 
-R1 must include shapes, attached connectors, sticky notes, freehand strokes, text, basic images, selection/grouping, undo/redo, multiple local documents, reliable autosave, portable backups, templates, and PNG/SVG export. Cloud accounts, sharing and concurrent editing are R2. Advanced diagram automation, facilitation, AI, integrations and optional commercial administration remain visible in R3+.
+The original prototype is preserved in commit `7ca6212`. Active source now uses feature ownership described in [frontend conventions](../../../FRONTEND_CONVENTIONS.md). Run instructions are in the [project README](../../../README.md).
 
 ## Reading order
 
-1. [Business case and scope](01-business-case.md)
-2. [Evidence and restart assessment](00-evidence.md)
+1. [Product scope and business case](01-business-case.md)
+2. [Historical evidence and current source map](00-evidence.md)
 3. [Requirements and canonical rules](02-requirements.md)
 4. [Experience design](03-experience-design.md)
-5. [Architecture, data and contracts](04-technical-design.md)
-6. [Implementation slices](05-delivery-plan.md)
-7. [Verification and UAT](06-verification-and-uat.md)
-8. [Release and operations](07-release-and-operations.md)
-9. [Traceability, decisions, risks and pickup](08-handoff-and-registers.md)
+5. [Architecture and contracts](04-technical-design.md)
+6. [Delivery slices](05-delivery-plan.md)
+7. [Verification strategy and UAT](06-verification-and-uat.md)
+8. [Release and recovery](07-release-and-operations.md)
+9. [Traceability, decisions and developer pickup](08-handoff-and-registers.md)
+10. [Actual implementation progress and ticket branches](implementation-progress.md)
+11. [Executed verification and remaining gates](verification-results.md)
 
-## Status and first work
+## Scope and readiness
 
-Active build: [implementation progress and ticket branches](implementation-progress.md). The proposal below is the original planning baseline; use the progress record for actual execution status.
+R1 is implemented as a local candidate. Automated evidence and its limits are recorded separately from manual acceptance. Carl's task-based UAT, manual assistive-technology review, current native-browser coverage and an actual hosting/rollback rehearsal remain release gates. Do not treat the planning baseline, implemented code, automated checks and production sign-off as equivalent.
 
-Confirmed: combined canvas, personal local-first release, later team collaboration, existing project as candidate foundation. All detailed feature boundaries and numerical targets below are proposals. Carl is the product decision owner; engineering, testing and operational owners are unassigned.
-
-**First ready implementation slice: WORK-01**, a versioned document model, validation and local storage repository, independent of the canvas library. **First discovery slice: WORK-02**, a bounded engine comparison. Editor integration waits for DEC-01. No full-project readiness or production readiness is claimed.
-
-Only documentation was authored. Existing build and lint were run as baseline checks: build passed; lint failed on three conditional React Hook calls. Product/UAT cases are planned, not executed. No code was reset, committed, published or deployed. See [evidence](00-evidence.md) and [readiness review](08-handoff-and-registers.md#readiness-review).
+The original first-ready slice WORK-01 has been implemented. The next useful work is review/UAT of the candidate and the remaining release gates. R2 requires DEC-04 (cloud identity, synchronization and operations); optional commercial work requires DEC-06. Those decisions do not block using the personal candidate locally.

@@ -2,7 +2,7 @@
 
 ## Current setup versus proposed setup
 
-Existing package scripts are `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`. Build and lint were executed only as baseline; see [evidence](00-evidence.md). No test/CI/deploy commands currently exist. Pin a mutually supported Node/npm pair and use lockfile installation in WORK-07; do not claim today's warning-free reproducibility. Candidate development steps are install from lockfile, run dev, then build/lint and newly introduced tests. These future procedures require verification after code changes.
+Package scripts now include dev/build/lint/preview, unit tests and browser tests. Use Node 22.12+ on a supported Node release; `.nvmrc` selects 22. The verified local runtime is Node 22.23.5 with npm 11.2.0. A fresh lockfile install, build/lint and actual test results are recorded in verification-results.md. No remote CI or deployment has been configured. Dev and production preview use the stable local origin http://127.0.0.1:5173 with strict port selection; isolated browser tests use 4173.
 
 R1 proposed environments: local development with synthetic records; test origin/profile isolated from real personal boards; optional static production HTTPS origin. No backend/secrets needed for R1 content. Hosting account/domain/CSP and a release owner are unassigned. Select a stable origin before daily use: IndexedDB is origin-scoped, so changing protocol/domain/port can make existing records inaccessible from the new URL. Backup/export from old origin before moving.
 
@@ -28,7 +28,7 @@ Data recovery: retain failed record, load last validated checkpoint as a **new**
 
 ## Monitoring, support and maintenance
 
-R1: visible pending/save failure/conflict status, local error counters and deliberate content-free diagnostics export. Alert user immediately for failed writes and unsupported/corrupt records. No hosted incident alert channel or content telemetry exists. Proposed diagnostics contain app/schema/browser versions, error code and timestamp; never board name, text, asset or content path. User inspects diagnostics before sharing.
+R1: visible pending/save failure/conflict status, local error counters and deliberate content-free diagnostics export. Alert user immediately for failed writes and unsupported/corrupt records. No hosted incident alert channel or content telemetry exists. Local diagnostics are available from editor keyboard help and download only on user action. Proposed diagnostics contain app/schema/browser versions, error code and timestamp; never board name, text, asset or content path. User inspects diagnostics before sharing.
 
 Support entry guidance: note version/browser/storage origin, preserve tab, export unsaved snapshot, check space/permissions, retry or recover copy. Named support owner and contact channel must be assigned before distributing beyond personal use. For a suspected data bug, suspend risky writes, reproduce with synthetic fixture, protect raw records, fix and restore before deleting anything. Do not collect real board contents by default.
 

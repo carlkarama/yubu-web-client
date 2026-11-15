@@ -6,6 +6,8 @@ Components use PascalCase.tsx, hooks use usePascalCase.ts, pure rules/storage mo
 
 Keep relative imports, React 19, Vite and Tailwind. Feature styles use the existing Tailwind pipeline with scoped component classes where large interaction surfaces benefit from consistent styling. Inter is bundled locally. No content telemetry, remote fonts or third-party canvas service is introduced.
 
-Original prototype files are preserved by commit `7ca6212`; they may be removed from the active source tree only after their replacement is runnable. Add new features inside their owner instead of extending global component/type/store buckets.
+Original prototype files are preserved by commit `7ca6212`; they were removed from the active source tree after their replacement was runnable. Add new features inside their owner instead of extending global component/type/store buckets.
 
 Tests assert geometry, identity/reference integrity, transactional saving, recovery and visible workflows. Use Node 22 (`.nvmrc`), `npm test`, `npm run build`, `npm run lint`, and `npm run test:e2e`. Browser tests and fixtures live in `tests` because they cross feature boundaries.
+
+Storage serializes raster bytes before opening an IndexedDB transaction and reconstructs Blob assets at its boundary. Earlier Blob-backed records remain readable. SVG artwork and hit regions memoize by element/endpoint identity so a single drag does not rerender every object.

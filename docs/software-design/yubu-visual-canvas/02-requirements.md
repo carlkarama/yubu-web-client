@@ -1,6 +1,6 @@
 # Requirements and canonical rules
 
-Status: user confirmed the combined/local-first direction; all detailed requirements below are proposed for implementation planning. Priority P0 is release-critical; P1 is required for the named release but follows foundations. R3+ items are discovery briefs, not build-ready specifications.
+Status: the user authorized implementation of the R1 combined/local-first baseline below. R1 behavior is implemented; executed checks and remaining acceptance gaps are in verification-results.md. Later releases remain proposals. Priority P0 is release-critical; P1 is required for the named release but follows foundations. R3+ items are discovery briefs, not build-ready specifications.
 
 ## Actors, terms and access
 

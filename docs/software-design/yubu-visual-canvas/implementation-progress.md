@@ -1,15 +1,33 @@
 # R1 implementation progress
 
-Target: the personal combined-canvas R1, including supporting foundations. Local implementation only. Started 15 November 2026, Australia/Melbourne.
+Target: personal combined-canvas R1 plus supporting foundations. Implemented locally on 15 November 2026, Australia/Melbourne. Formal release acceptance remains pending the gates in [verification results](verification-results.md).
 
-The epic is split into repository-local [tickets](tickets/YUBU-101.md) YUBU-101 through YUBU-105, with stacked feature branches named for the actual behavior. No remote issues were created. The preserved prototype is commit `7ca6212`; the initial pack is `f91c999`.
+## Tickets and branch stack
 
-| Ticket | Branch | Status |
-|---|---|---|
-| [YUBU-101](tickets/YUBU-101.md) | feat/yubu-101-document-foundations | Implemented; 11 domain/storage tests passed using fake IndexedDB; real-browser durability verification follows in YUBU-105. |
-| [YUBU-102](tickets/YUBU-102.md) | feat/yubu-102-svg-canvas-engine | In progress: decision and mixed-scene renderer/geometry. |
-| [YUBU-103](tickets/YUBU-103.md) | feat/yubu-103-mixed-canvas-editor | Planned |
-| [YUBU-104](tickets/YUBU-104.md) | feat/yubu-104-local-document-library | Planned |
-| [YUBU-105](tickets/YUBU-105.md) | feat/yubu-105-portable-backups-and-verification | Planned |
+| Local ticket | Feature branch | Initial implementation commit | Current cumulative result |
+|---|---|---|---|
+| [YUBU-101](tickets/YUBU-101.md) | `feat/yubu-101-document-foundations` | `0b2d6b7` | Canonical validation, revisions, transactions, checkpoints and lifecycle implemented and tested. |
+| [YUBU-102](tickets/YUBU-102.md) | `feat/yubu-102-svg-canvas-engine` | `f74fd3a` | Native SVG selected; scene geometry/artwork/history and mixed qualification implemented. |
+| [YUBU-103](tickets/YUBU-103.md) | `feat/yubu-103-mixed-canvas-editor` | `3f9d8e4` | Combined tools, media, selection, groups, properties, keyboard controls and history implemented. |
+| [YUBU-104](tickets/YUBU-104.md) | `feat/yubu-104-local-document-library` | `ef4d31d` | Home, search, templates, duplication, trash and restore implemented. |
+| [YUBU-105](tickets/YUBU-105.md) | `feat/yubu-105-portable-backups-and-verification` | `cba7103` | App assembly, editable/visual exports, recovery, browser compatibility, performance and release evidence implemented. Manual/native-browser acceptance gates remain. |
 
-Numerical performance, accessibility conformance, cross-browser gates and Carl's UAT are pending until evidence is collected. See per-ticket and later verification results for actual coverage, rather than treating code existence as acceptance.
+Branches are stacked in that order. Compare each to its immediate predecessor for the initial ticket diff; the last branch includes the full candidate and integration fixes. Earlier branch pointers retain the original review slices. Completion/verification statements apply to the cumulative latest branch, not an isolated historical branch before subsequent fixes. These are repository-local tickets; no remote tracker or PR was created.
+
+## Preserved work and integration fixes
+
+Original dirty prototype work was preserved as `7ca6212`; the planning pack as `f91c999`. Active prototype files were retired only after replacement. No existing database was cleared.
+
+- `4f9fcc2`: retire the volatile prototype and update affected dependencies/tooling.
+- `e172a80`: storage/tab failure recovery, binary asset records, temporary sessions and content-free local diagnostics.
+- `d6b804e`: endpoint/element rendering caches, responsive/accessibility improvements and consistent frontend code.
+
+Changes follow [frontend conventions](../../../FRONTEND_CONVENTIONS.md): app composition → feature ownership → shared UI/diagnostics; pure scene rules remain separate from React input and storage. Blob ↔ byte conversion is confined to the local storage boundary. No API/server/authentication layer was invented for R1.
+
+## Evidence and next action
+
+Fresh lockfile install, TypeScript/build, lint, 20 unit tests and 42 browser scenarios passed. A separate reference performance run passed. Full details and numerical limits are in [verification results](verification-results.md). Browser source uses synthetic data in isolated profiles at port 4173; normal local use is port 5173.
+
+WORK-01–06 are implemented. WORK-07 has automated evidence, notices/CSP defaults and recovery guidance; formal manual/native-browser/hosting gates remain. WORK-08/09 await DEC-04 before R2 implementation; later capabilities remain deferred.
+
+Next: review the candidate against UAT-A/B/C and resolve the documented release gates. Do not restart WORK-01 or treat this record as a production deployment/sign-off.

@@ -19,7 +19,7 @@ No monetary return, adoption forecast or schedule is supported. For R1 the value
 
 ## Alternatives
 
-Use Lucid directly: mature functionality, but does not create an owned Yubu product. Embed an existing editor: fastest route to core mechanics, with customization and license constraints. Extend the current renderer: full control but significant interaction and correctness burden. A new framework is possible but not justified by the small existing app. Proposed route is an embedded engine behind Yubu's domain/storage boundary, chosen by spike.
+Use Lucid directly: mature functionality, but does not create an owned Yubu product. Embed an existing editor: fastest route to core mechanics, with customization and license constraints. Extend the current renderer: full control but significant interaction and correctness burden. A new framework is possible but not justified by the small existing app. The initial embedded-engine proposal was superseded by DEC-01: a native SVG/React engine over the canonical scene, with Yubu owning interaction maintenance. See engine-evaluation.md for the comparison and qualification evidence.
 
 ## Release boundaries
 

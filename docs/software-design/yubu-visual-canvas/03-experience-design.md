@@ -1,6 +1,6 @@
 # Experience and interaction design
 
-Proposed original Yubu interface. No authenticated Lucid editor inspection or pixel-perfect reproduction is claimed.
+Original Yubu interface implemented for R1. This specification describes its intended behavior; verification-results.md records executed coverage and remaining review. No authenticated Lucid editor inspection or pixel-perfect reproduction is claimed.
 
 ## Navigation and journeys
 
@@ -45,3 +45,7 @@ Saving status: “Unsaved changes” → “Saving…” → “Saved locally”
 An accessible element list names each element by type/label and supports selection, text editing, numeric position/size and deletion. Creation announces success without moving focus unexpectedly. Dialog focus is trapped and restored; error messages are associated with fields and announced. Color is never the only indication of selection or save status.
 
 R1 desktop layout collapses properties before tools when space narrows. Below supported editor width, offer Home/export and a clear limitation instead of unusably small controls. No polished mockups were produced because architecture and scope can be settled with these behavioral specifications; engine spike must resolve input feasibility before detailed visual design.
+
+## Implemented interaction refinements
+
+Double-click/Enter focuses the selected element's text in the properties panel. With Pen selected and canvas focused, Enter starts a keyboard stroke, arrows extend it and Enter commits; Escape cancels. Hand-tool arrows pan. A temporary session requires explicit acceptance and displays that it is not saved locally. Corrupt records remain visible as recovery entries, with a new-copy recovery action and a raw-record download. Raw recovery files are diagnostic recovery artifacts, distinct from importable `.yubu.json` backups.

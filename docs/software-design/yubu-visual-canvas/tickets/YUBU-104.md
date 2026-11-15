@@ -2,7 +2,7 @@
 
 Branch: `feat/yubu-104-local-document-library`
 
-Maps to: WORK-05. Release: R1. Status: planned; see implementation-progress.md for current evidence.
+Maps to: WORK-05. Release: R1. Status: implemented in the cumulative candidate; see implementation-progress.md and verification-results.md for actual evidence and release gates.
 
 Home, templates, naming, trash, autosave status and cross-tab recovery.
 

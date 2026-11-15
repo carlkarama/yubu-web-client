@@ -2,7 +2,7 @@
 
 Branch: `feat/yubu-105-portable-backups-and-verification`
 
-Maps to: WORK-06 / WORK-07. Release: R1. Status: planned; see implementation-progress.md for current evidence.
+Maps to: WORK-06 / WORK-07. Release: R1. Status: implemented in the cumulative candidate; see implementation-progress.md and verification-results.md for actual evidence and release gates.
 
 Validated editable backups, raster/SVG output, browser checks, release and evidence.
 

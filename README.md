@@ -1,54 +1,44 @@
-# React + TypeScript + Vite
+# Yubu
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal canvas for diagrams, brainstorming and a little clarity. Built with React, TypeScript and a native SVG editor. Boards stay in your browser; accounts and team collaboration belong to a later release.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node 22.12 or newer on a supported Node release (`.nvmrc` selects Node 22).
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```sh
+npm ci --cache .npm-cache
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [Yubu](http://127.0.0.1:5173). The development command uses a fixed port because browser data belongs to an origin. Switching between localhost, 127.0.0.1, ports or browser profiles does not move your boards. Export a Yubu backup before changing your usual address or clearing browser storage.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## What you can do
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+- Create blank, flowchart, brainstorm or mixed planning boards; rename, search, duplicate, trash and restore them.
+- Mix shapes, attached connectors, sticky notes, plain text, freehand strokes and local raster images on one canvas.
+- Select, group, align, distribute, resize, duplicate and undo/redo; use the element list and properties with your keyboard.
+- Autosave locally, recover a checkpoint copy, download unsaved work after a storage failure, and protect against stale tabs.
+- Export editable `.yubu.json` backups or SVG/PNG images. Import always makes an independent copy.
+
+Press the help button in the editor for shortcuts. With Pen selected and the canvas focused, Enter starts a stroke, arrows extend it and Enter finishes; Escape cancels. Pan supports space-drag and keyboard arrows. Full editing needs a window at least 1024 pixels wide; the library and export remain available on narrow screens.
+
+Local storage and recovery checkpoints share your browser's failure domain. Keep downloaded backups after important sessions. Offline editing works after the app is loaded; a fresh offline app launch is not included. If storage is blocked, an explicitly accepted temporary session offers editing and export without claiming to save locally.
+
+## Verify and build
+
+```sh
+npm test
+npm run lint
+npm run build
+npx playwright install chromium firefox webkit
+npm run test:e2e
 ```
+
+Browser tests use isolated profiles at port 4173 with synthetic data, separate from normal use at port 5173. Playwright 1.56.1 is pinned because newer browser bundles do not support this macOS 13 host; its WebKit build is frozen. See the verification report for exact versions and remaining native-browser release gates. Production header defaults are supplied in `public/_headers`; a host must support that format or configure equivalent headers. No deployment has been performed.
+
+## Development and delivery
+
+Read [frontend conventions](FRONTEND_CONVENTIONS.md), the [SDLC pack](docs/software-design/yubu-visual-canvas/README.md), and [implementation progress](docs/software-design/yubu-visual-canvas/implementation-progress.md). Work is split into local tickets and stacked feature branches; each branch's focused diff is against its predecessor. The final branch includes the complete local candidate.
+
+Original prototype work was preserved in commit `7ca6212` before replacement. No user documents were reset or migrated from an invented legacy format.

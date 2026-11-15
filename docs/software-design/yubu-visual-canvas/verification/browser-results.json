@@ -1,0 +1,271 @@
+{
+  "date": "2026-11-15",
+  "environments": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37"
+    },
+    {
+      "engine": "firefox",
+      "version": "142.0.1"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0"
+    }
+  ],
+  "cases": [
+    {
+      "title": "personal board lifecycle, independent documents and editable templates",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1952
+    },
+    {
+      "title": "mixed canvas keyboard operations, grouping and persistent undo",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1319
+    },
+    {
+      "title": "pointer drawing, gesture cancellation and actual SVG/PNG downloads",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1393
+    },
+    {
+      "title": "editable backup survives a separate browser profile and rejects future files atomically",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1338
+    },
+    {
+      "title": "raster images remain self-contained after reload and backup import",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1551
+    },
+    {
+      "title": "real IndexedDB denies stale tab writes and preserves an unsaved backup",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 2546
+    },
+    {
+      "title": "quota failure keeps edits, offers backup and retries without data loss",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1948
+    },
+    {
+      "title": "home and editor expose accessible controls, safe narrow layout and no external content requests",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1152
+    },
+    {
+      "title": "a damaged record is visible and recovers from an intact checkpoint",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1177
+    },
+    {
+      "title": "storage unavailable requires an explicit temporary session and never claims saved",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 522
+    },
+    {
+      "title": "editing after loading works offline and keeps content on device",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1044
+    },
+    {
+      "title": "keyboard-only pen creates one undoable stroke",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 481
+    },
+    {
+      "title": "local diagnostics contain no document names, text or image content",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 918
+    },
+    {
+      "title": "engine qualification retains diagrams, notes, drawings and images on one canvas",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 946
+    },
+    {
+      "title": "personal board lifecycle, independent documents and editable templates",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2866
+    },
+    {
+      "title": "mixed canvas keyboard operations, grouping and persistent undo",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2078
+    },
+    {
+      "title": "pointer drawing, gesture cancellation and actual SVG/PNG downloads",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 1346
+    },
+    {
+      "title": "editable backup survives a separate browser profile and rejects future files atomically",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 1396
+    },
+    {
+      "title": "raster images remain self-contained after reload and backup import",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2387
+    },
+    {
+      "title": "real IndexedDB denies stale tab writes and preserves an unsaved backup",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2905
+    },
+    {
+      "title": "quota failure keeps edits, offers backup and retries without data loss",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 1704
+    },
+    {
+      "title": "home and editor expose accessible controls, safe narrow layout and no external content requests",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 1411
+    },
+    {
+      "title": "a damaged record is visible and recovers from an intact checkpoint",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 1145
+    },
+    {
+      "title": "storage unavailable requires an explicit temporary session and never claims saved",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 637
+    },
+    {
+      "title": "editing after loading works offline and keeps content on device",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 1359
+    },
+    {
+      "title": "keyboard-only pen creates one undoable stroke",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 960
+    },
+    {
+      "title": "local diagnostics contain no document names, text or image content",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 947
+    },
+    {
+      "title": "engine qualification retains diagrams, notes, drawings and images on one canvas",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 1382
+    },
+    {
+      "title": "personal board lifecycle, independent documents and editable templates",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2081
+    },
+    {
+      "title": "mixed canvas keyboard operations, grouping and persistent undo",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1772
+    },
+    {
+      "title": "pointer drawing, gesture cancellation and actual SVG/PNG downloads",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1217
+    },
+    {
+      "title": "editable backup survives a separate browser profile and rejects future files atomically",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1586
+    },
+    {
+      "title": "raster images remain self-contained after reload and backup import",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1732
+    },
+    {
+      "title": "real IndexedDB denies stale tab writes and preserves an unsaved backup",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2453
+    },
+    {
+      "title": "quota failure keeps edits, offers backup and retries without data loss",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1669
+    },
+    {
+      "title": "home and editor expose accessible controls, safe narrow layout and no external content requests",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1387
+    },
+    {
+      "title": "a damaged record is visible and recovers from an intact checkpoint",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1263
+    },
+    {
+      "title": "storage unavailable requires an explicit temporary session and never claims saved",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 681
+    },
+    {
+      "title": "editing after loading works offline and keeps content on device",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1211
+    },
+    {
+      "title": "keyboard-only pen creates one undoable stroke",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1073
+    },
+    {
+      "title": "local diagnostics contain no document names, text or image content",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1082
+    },
+    {
+      "title": "engine qualification retains diagrams, notes, drawings and images on one canvas",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 1262
+    }
+  ]
+}

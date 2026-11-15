@@ -27,7 +27,8 @@ flowchart TB
 
 The host serves app bundles only in R1. User content is not sent to it. Import parser and raster decoder are trust boundaries. Browser-origin storage is durable working storage subject to browser eviction/user clearing, not backup. Do not use a third-party image/font fetch path for document content.
 
-Proposed code ownership: `src/features/documents/` for Home/lifecycle; `src/features/editor/` for tools/properties/engine adapter; `src/domain/document/` for types, validators, commands and migrations; `src/infrastructure/local/` for IndexedDB/assets/checkpoints; `src/features/templates/` for versioned seeds; `src/features/export/` for portable and visual serializers. These paths do not exist yet. Existing entry points are App.tsx/main.tsx; replacement touchpoints are Canvas.tsx/Section.tsx/Toolkit.tsx/store.ts/types/index.ts (EV-02–06).
+Implemented ownership follows [frontend conventions](../../../FRONTEND_CONVENTIONS.md): documents/domain owns canonical data and validation; documents/storage owns IndexedDB and binary conversion; editor owns scene commands/history, input, artwork and properties; templates and export own their respective workflows; app owns composition/recovery routing. Old Canvas/Section/Toolkit/store/types are preserved in Git and replaced in the active source.
+
 
 Keep transient selection/tool/viewport state separate from authoritative document state. Zustand may hold UI state; it must not mirror a second mutable copy of engine scene data. Use validated transactions as the persistence boundary. If an engine owns its scene internally, adapter must translate a complete committed transaction to/from the canonical model without loss. A failed engine round-trip disqualifies that adapter or requires revising this decision before build.
 
@@ -36,8 +37,8 @@ Keep transient selection/tool/viewport state separate from authoritative documen
 | ID | Status | Options and proposed choice | Consequences / revisit |
 |---|---|---|---|
 | DEC-01 | Selected native SVG/React for R1; see engine-evaluation.md for evidence and contract adjustments | Compare Excalidraw, tldraw and React Flow with the exact mixed-board fixture. Start evaluation with Excalidraw for permissive project license and broad tools; tldraw for combined-canvas fit subject to licensing; React Flow if structured diagram needs dominate results. No final engine selected. | WORK-02 must prove clean geometry, sticky notes, bound labels, freehand, custom UI, accessible controls, storage/export fidelity, current React compatibility, license and future sync path. Engine integration blocked until recorded. |
-| DEC-02 | Recommendation | Incrementally replace editor in existing repository; alternatives extend cards or new project | Preserve all dirty work; engine branch should be reviewable. Revisit only for demonstrated stack incompatibility. |
-| DEC-03 | Proposal sufficient for WORK-01 | IndexedDB canonical scene + raster blobs, versioned JSON backup; alternative localStorage insufficient for planned asset model | One transaction per save, revision compare-and-set. Do not store only engine JSON with no escape path. Revisit if spike cannot make lossless adapter. |
+| DEC-02 | Implemented | Incrementally replace editor in existing repository; alternatives extend cards or new project | Preserve all dirty work; engine branch should be reviewable. Revisit only for demonstrated stack incompatibility. |
+| DEC-03 | Implemented; see CT-01 and engine-evaluation.md | IndexedDB scene + binary raster bytes, versioned JSON backup; Blobs are reconstructed at the storage boundary | One transaction per save, revision compare-and-set. Do not store only engine JSON with no escape path. Revisit if spike cannot make lossless adapter. |
 | DEC-04 | Deferred until R2 | Managed collaboration versus owned WebSocket/CRDT service; identity/hosting/region/retention/recovery budget unchosen | No provider schema pretended final. R2 cloud work blocked by this decision; local work unaffected. |
 | DEC-05 | User-confirmed direction; detailed boundaries proposed | Personal combined canvas first, teams later | Both modes gate R1; additions to R1 must update requirements, tests and release gates. |
 | DEC-06 | Deferred optional track | Public SaaS, private team tool or personal product | No billing/account administration in R1; commercial feature design waits for product choice. |
@@ -60,54 +61,31 @@ R1 uses one scene per document. No workspace/account IDs until R2. UUIDs are sta
 | Frame | kind `frame`, `title: string`, `style: Style`; parentFrameId must be null; membership derived from other elements, not duplicated children arrays |
 | Style | `fill/stroke/textColor: #RRGGBB`, `strokeWidth: 0..16`, `fontSize: 8..96`, `opacity: 0..1`; values finite; R1 fixed bundled sans-serif, left aligned, no arbitrary font URL |
 | Connector | `id`, `sourceId/targetId: UUID`, `sourceAnchor/targetAnchor: [u,v]` where u,v in [0,1] and at least one coordinate 0 or 1; `route: straight|elbow`, `label: string`, `arrowEnd: none|target|both`, `style: Style`, `zIndex` |
-| Asset | `id`, `mime: image/png|image/jpeg|image/webp`, `byteLength`, `pixelWidth/pixelHeight`, `blob` in DB; file base64 in backup; immutable, replaced by new ID |
-| Checkpoint | `documentId`, `revision`, `schemaVersion`, `createdAt`, complete scene/document copy and referenced asset IDs; keep latest two successful versions, with asset GC respecting both |
+| Asset | `id`, `mime: image/png|image/jpeg|image/webp`, `byteLength`, `pixelWidth/pixelHeight`, `blob` in memory; `bytes: ArrayBuffer` in DB; base64 in backup; immutable, replaced by new ID |
+| Checkpoint | `documentId`, `revision`, `schemaVersion`, `createdAt`, complete scene/document copy and referenced asset IDs; keep latest two successful versions with complete document-local binary assets |
 | UI session | `documentId`, viewport `{x,y,zoom}`, selected IDs, active tool, local undo state; only viewport may persist separately, never increments document revision |
 
-Rotation on notes/text/images is allowed only if chosen adapter supports it losslessly; until proven the R1 control is fixed at zero (data validator accepts normalized rotations for shapes/strokes and rejects nonzero unsupported type rotations). Engine spike must resolve this capability and update contract/tests before WORK-03.
+Rotation is supported on shapes, notes, text, strokes and images. Frame rotation controls remain fixed at zero because children use world coordinates. No frame nesting, cross-document connectors or missing asset references are accepted. Empty scenes are valid. Checkpoints and each document contain their own referenced image bytes, so deleting those records releases their asset ownership; no separate asset GC service exists. Downloaded backups remain outside app deletion control.
 
-No frame nesting/cycles, no cross-document connectors and no asset reference without a valid asset. Empty scene is valid; do not auto-create a card on load. Orphan asset collection occurs after a successful transaction and retains anything referenced by documents or retained checkpoints. Permanent document deletion removes its checkpoints and then collects orphan assets. Backups downloaded by the user are outside app deletion control. Retain original raw records when a schema migration fails; do not partially upgrade a document.
+## CT-01 Implemented local repository contract
 
-## CT-01 Local repository contract (ready to implement)
+The public in-process API is [localDocuments.ts](../../../src/features/documents/storage/localDocuments.ts). It replaces the proposed separate lifecycle methods with one revision-aware write operation:
 
-Asynchronous methods return typed results; unexpected storage errors are wrapped, not swallowed. No HTTP status codes apply to these in-process operations.
+- `listDocuments()` returns validated complete files sorted by updated time descending, ID ascending. Home filters status and name locally; personal-library cursor paging was not introduced. `listDocumentIssues()` separately reports unreadable records so they are not silently hidden.
+- `loadDocument(id)` returns a validated document plus Blob assets, including trashed records for lifecycle/recovery. The writable editor requires active status. Missing, corrupt and unsupported data are never replaced with a blank board.
+- `writeDocument(file, create=false)` validates the complete input, encodes referenced raster bytes before starting the transaction, and compares `file.document.revision` inside a read-write transaction. Creation rejects an existing ID and starts revision 1; updates reject a missing ID or stale revision. Scene/assets/current checkpoint commit atomically. Metadata changes, trash and restore use this same protocol. Trashed contents cannot be edited through a metadata change.
+- `deleteDocument(id, expectedRevision)` requires the current trashed record and deletes its document/checkpoints. Repeating a deletion of an already missing ID succeeds; a stale revision or active record fails.
+- `recoverDocument(id)` reads the latest two checkpoints, chooses a valid one and creates an independently identified recovery copy. It never overwrites the damaged source. `loadRawRecord(id)` supports explicit raw diagnostic recovery download.
 
-- `list({query='', status='active', cursor=null, limit=50})` → `{items: Summary[], nextCursor: string|null}`; limit 1–100. Sort updatedAt descending, ID ascending as tie-breaker. Cursor encodes last pair; list is weakly consistent under concurrent changes. Summary includes id/name/revision/status/timestamps only.
-- `load(id)` → document + complete asset map; includes trashed documents only for explicit recovery/lifecycle calls. Writable editor requires active status. Missing = `NOT_FOUND`; invalid schema = `CORRUPT` or `UNSUPPORTED_VERSION`, never a blank writable document.
-- `create({id, name, scene, assets})` → revision 1. Validate whole input; timestamps assigned by repository. Existing id = `ALREADY_EXISTS`. App generates id once per user action; on uncertain retry load that ID and compare, not a second random create.
-- `save({id, expectedRevision, scene, assets})` → `{revision: expectedRevision+1, updatedAt}`. Compare revision and validate references inside a single read-write transaction; write scene/assets/checkpoint and commit atomically. Serialize writes per document, merge pending edits by scheduling next save after acknowledgment. Newer edits remain dirty if an older save finishes. Metadata change uses the same revision protocol.
-- `rename/trash/restore({id, expectedRevision, ...})` → next revision using the same transaction semantics; trash sets trashedAt; restore clears it. Trashed records reject normal scene saves.
-- `permanentlyDelete({id, expectedRevision})` requires trashed state; deletes document/checkpoints atomically, then asset GC. Missing on repeated delete is success; stale revision is conflict. UI confirmation is above this method.
-- `readCheckpoint(id, revision)` → validated recovery copy; `recover` creates a new active document ID with suffix “Recovered”, preserving damaged source for inspection/export.
+[storedDocument.ts](../../../src/features/documents/storage/storedDocument.ts) serializes assets as ArrayBuffer bytes and reconstructs Blobs on reads. It also accepts earlier Blob-backed records. This was required by an observed WebKit `UnknownError` while preparing Blob/File data for IndexedDB. The canonical model and portable schema remain version 1; no data-destroying migration is required.
 
-Errors: `VALIDATION` with field paths; `NOT_FOUND`; `ALREADY_EXISTS`; `CONFLICT` with actual revision; `QUOTA`; `UNAVAILABLE`; `CORRUPT`; `UNSUPPORTED_VERSION`. Validation is no-write; conflict never retries by overwriting. Storage unavailable at launch offers temporary memory mode only after an explicit warning; it cannot display “Saved locally”. Quota retries are user-triggered after exporting/freeing space. A storage operation taking >5 s changes UI to “Saving is taking longer”; retain pending state until transaction settles. Never start a second write assuming timeout canceled the first.
+DocumentError codes include VALIDATION, NOT_FOUND, ALREADY_EXISTS, CONFLICT, QUOTA, UNAVAILABLE, CORRUPT and UNSUPPORTED_VERSION. Saves are serialized; later edits remain dirty until their own acknowledged commit. The pending operation gets a slow-save message after five seconds and is not assumed canceled. Failed writes retain the draft and allow backup/retry. BroadcastChannel refreshes clean tabs or makes dirty tabs read-only; the revision comparison remains authoritative without notifications. Automatic refresh rechecks cleanliness after loading so a newly started edit is not overwritten.
 
-Cross-tab notifications use BroadcastChannel where supported; revision compare-and-set is authoritative even without it. On notification, clean tabs reload; dirty tabs export/reload through conflict UI. Last-writer-wins is prohibited for persisted R1 content.
-
-```mermaid
-sequenceDiagram
-  participant U as User
-  participant C as Commands
-  participant R as Repository
-  participant D as IndexedDB
-  U->>C: Complete gesture
-  C->>C: Validate and append undo step
-  C->>R: Save expected revision
-  R->>D: Compare and write transaction
-  alt Current revision matches
-    D-->>R: Commit document, assets, checkpoint
-    R-->>C: New revision
-    C-->>U: Saved locally if no newer changes
-  else Stale revision or storage failure
-    D-->>R: Abort
-    R-->>C: Typed error
-    C-->>U: Keep edits, export or recover
-  end
-```
+Session history is not persisted. A return to the saved scene via undo restores the saved status. Raw record recovery files preserve bytes but are not normal editable imports. Local diagnostics contain event names, counts, timestamps, timings and app/browser versions; they exclude document content. Optional diagnostics failure never affects the content transaction.
 
 ## CT-02 Portable backup contract
 
-Proposed filename `.yubu.json`, MIME `application/json`. Envelope: `format: "yubu"`, `schemaVersion: 1`, `exportedAt`, `document` (canonical model), `assets: [{id,mime,byteLength,pixelWidth,pixelHeight,dataBase64}]`. No URLs, scripts or engine callbacks. Validate file bytes before JSON parse, decoded asset sizes, object schema, uniqueness and all references before any write. Invalid base64/decoded image fails the entire import. Export uses one consistent document revision; include all referenced assets and no orphan assets. Import always creates an independent active document, resets revision to 1 through create, generates new element/connector/asset IDs and remaps bindings. Unsupported future schema is rejected with version explanation. Existing portable schema migrations require fixtures before release; no partial import or unknown-field round-trip promise.
+Proposed filename `.yubu.json`, MIME `application/json`. Envelope: `format: "yubu"`, `schemaVersion: 1`, `exportedAt`, `document` (canonical model), `assets: [{id,mime,byteLength,pixelWidth,pixelHeight,dataBase64}]`. No URLs, scripts or engine callbacks. Validate file bytes before JSON parse, decoded asset sizes, object schema, uniqueness and all references before any write. Invalid base64/decoded image fails the entire import. Export captures one consistent scene snapshot, including all referenced assets and no orphans. Unsaved recovery snapshots use document revision 0 to avoid presenting draft contents as an acknowledged saved revision. Import always creates an independent active document, resets revision to 1 through create, generates new element/connector/asset IDs and remaps bindings. Unsupported future schema is rejected with version explanation. Existing portable schema migrations require fixtures before release; no partial import or unknown-field round-trip promise.
 
 Small fixture example (no assets; omitted scene content is deliberately empty):
 
@@ -133,7 +111,7 @@ Small fixture example (no assets; omitted scene content is deliberately empty):
 
 ## CT-03 Editor adapter boundary
 
-`mount(container, validatedScene)`, `applyCommand(command)`, `subscribeCommittedChanges(listener)`, `getScene()`, `exportVisual({format, selection, scale})`, `setReadOnly(boolean)`, `dispose()`. Exact engine calls are intentionally not invented. Transient pointer updates must not become independent persisted/history steps. Adapter declares supported kinds and style capabilities; unsupported elements cannot silently disappear. Engine native fields may be cached privately, but canonical content must round-trip without them. WORK-02 must revise this boundary if the engine cannot honor it.
+The original imperative adapter proposal is implemented declaratively: BoardEditor/useBoardSession own committed commands and history, CanvasSurface owns transient gestures/camera, SceneArtwork renders the canonical scene, SceneHitAreas memoizes selection geometry, and visualExport shares the artwork. There is no separate engine-native durable store or imperative mount wrapper. Transient pointer updates must not become independent persisted/history steps. Adapter declares supported kinds and style capabilities; unsupported elements cannot silently disappear. Engine native fields may be cached privately, but canonical content must round-trip without them. WORK-02 must revise this boundary if the engine cannot honor it.
 
 ## CT-04 R2 cloud boundary — discovery contract only
 

@@ -2,7 +2,7 @@
 
 Branch: `feat/yubu-102-svg-canvas-engine`
 
-Maps to: WORK-02 / WORK-03. Release: R1. Status: planned; see implementation-progress.md for current evidence.
+Maps to: WORK-02 / WORK-03. Release: R1. Status: implemented in the cumulative candidate; see implementation-progress.md and verification-results.md for actual evidence and release gates.
 
 Evaluate engine options; implement direct canonical SVG rendering and shared geometry.
 
