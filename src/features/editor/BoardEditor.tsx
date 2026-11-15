@@ -1,3 +1,5 @@
+import { CloudIconLibrary } from '../cloud-icons/CloudIconLibrary';
+import { insertCloudIcon } from '../cloud-icons/insertCloudIcon';
 import { AppearanceControl } from '../appearance/AppearanceControl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -24,6 +26,7 @@ import {
   HelpCircle,
   LayoutTemplate,
   Shapes,
+  Cloud,
 } from 'lucide-react';
 import { ShapeLibrary } from './components/ShapeLibrary';
 import { TemplateGallery } from '../templates/TemplateGallery';
@@ -72,6 +75,7 @@ export function BoardEditor({
   const [help, setHelp] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [shapesOpen, setShapesOpen] = useState(false);
+  const [cloudIconsOpen, setCloudIconsOpen] = useState(false);
   const center = useRef<Point>({ x: 500, y: 350 });
   const onViewportCenter = useCallback((point: Point) => {
     center.current = point;
@@ -80,6 +84,7 @@ export function BoardEditor({
   const [assetUrls, setAssetUrls] = useState<Record<string, string>>({});
   const textRef = useRef<HTMLTextAreaElement>(null);
   const imageInput = useRef<HTMLInputElement>(null);
+  const cloudButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const urls = Object.fromEntries(session.assets.map((a) => [a.id, URL.createObjectURL(a.blob)]));
     setAssetUrls(urls);
@@ -297,6 +302,15 @@ export function BoardEditor({
       </div>
       <div className="editor-body">
         <nav className="tool-rail" aria-label="Drawing tools">
+          <button
+            ref={cloudButton}
+            title="Cloud icons"
+            aria-label="Cloud icons"
+            disabled={session.readOnly}
+            onClick={() => setCloudIconsOpen(true)}
+          >
+            <Cloud size={19} />
+          </button>
           {tools.map((t, i) => (
             <button
               key={t.id}
@@ -378,6 +392,29 @@ export function BoardEditor({
           <Check size={16} />
           {message}
         </div>
+      )}
+      {cloudIconsOpen && (
+        <CloudIconLibrary
+          onClose={() => {
+            setCloudIconsOpen(false);
+            requestAnimationFrame(() => cloudButton.current?.focus());
+          }}
+          onInsert={async (icon) => {
+            const before = session.file();
+            const next = await insertCloudIcon(before, icon, center.current);
+            const current = session.file();
+            if (
+              before.document.scene !== current.document.scene ||
+              before.assets !== current.assets ||
+              before.document.revision !== current.document.revision ||
+              before.document.name !== current.document.name
+            )
+              throw new Error('The board changed while adding this icon. Try inserting it again.');
+            session.commitFile(next.file);
+            setSelected([next.element.id]);
+            setTool('select');
+          }}
+        />
       )}
       {shapesOpen && (
         <ShapeLibrary

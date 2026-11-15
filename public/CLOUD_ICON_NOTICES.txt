@@ -1,0 +1,23 @@
+Yubu cloud architecture icon sources
+Retrieved 15 November 2026. For identifying provider services in diagrams.
+Provider names, marks and artwork remain the property of their respective owners.
+Yubu is not affiliated with or endorsed by Amazon Web Services or Google Cloud.
+
+AWS: https://aws.amazon.com/architecture/icons/
+Pinned architecture service icon edition: 31 July 2026.
+Original 64@5x PNG bytes, unchanged colors and intrinsic whitespace.
+The source page permits use of toolkit assets to create architecture diagrams.
+These assets are not licensed as Yubu's original artwork or under its dependencies' licenses.
+
+Google Cloud: https://cloud.google.com/icons
+Original PNGs from core-products-icons.zip, category-icons.zip and
+separately labeled google-cloud-legacy-icons.zip, retrieved 15 November 2026.
+Current and legacy artwork are distinct catalog entries, never silently substituted.
+Product system overview: https://services.google.com/fh/files/misc/google-cloud-product-icons.pdf
+The official library supplies icons for diagrams and technical documentation.
+No claim that older names represent currently offered services is made.
+
+The local source audit, exact archive hashes, per-icon SHA-256, paths and dimensions
+are retained under docs/software-design/yubu-visual-canvas/icon-library and
+src/features/cloud-icons. Saving/backup/visual export embeds the selected PNG bytes.
+Public redistribution is subject to the providers' applicable terms.
