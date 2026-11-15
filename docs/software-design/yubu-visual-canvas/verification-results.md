@@ -52,3 +52,8 @@ The local candidate is available for review and personal evaluation. R2 collabor
 ## Template first-usable-release follow-on
 
 The integrated candidate now includes 19 editable templates, gallery/detail previews and atomic insertion/undo. [Template implementation evidence](template-library/implementation-progress.md) records 30 unit passes, 42 existing browser regressions, 21 expanded template checks across three engines and the reference benchmark. Counts combine separate runs without counting overlapping template tests twice. Manual/native-browser/UAT/hosting gates remain; no new icon catalog, schema migration, push or deployment is claimed.
+
+
+## Noir appearance and native infographic follow-on
+
+The current candidate adds System/Light/Dark appearance, pure #000000 site/panels/canvas and Dark SVG/PNG paper; original Person/AI chip/Line/Bracket/Dashed rectangle presets; and safe v1-to-v2 native-shape promotion with retained original download. [Execution evidence](dark-mode/implementation-progress.md) records 36 unit and 85 browser passes (2 deliberate benchmark skips), performance and visual results. This supersedes earlier schema-1-only statements for the integrated candidate; template seeds remain v1 and provider symbol packs remain planned. Manual/native-browser/UAT/hosting gates remain pending.

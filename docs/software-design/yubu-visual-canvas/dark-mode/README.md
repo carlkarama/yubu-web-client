@@ -36,9 +36,9 @@ Theme selector is available without leaving current work; keyboard-accessible na
 
 | Ticket / branch | Result / readiness | Outcome → requirement → test |
 |---|---|---|
-| YUBU-127 / `feat/yubu-127-dark-site-and-canvas` | Ready: theme preference/bootstrap, UI tokens, selector and canvas appearance | DARK-OBJ-01 → DARK-REQ-01/02 → DARK-TEST-01/02 |
-| YUBU-128 / `feat/yubu-128-editable-infographic-symbols` | Ready after domain/recovery edits: native symbols and safe version transition | DARK-OBJ-01 → DARK-REQ-03/05 → DARK-TEST-03/04/06 |
-| YUBU-129 / `feat/yubu-129-themed-exports-and-verification` | Depends on 127/128: explicit export backgrounds, integrated checks/evidence | DARK-OBJ-01 → DARK-REQ-04 and regression → DARK-TEST-01–06 |
+| YUBU-127 / `feat/yubu-127-dark-site-and-canvas` | Implemented; automated checks pass: theme preference/bootstrap, Noir UI/canvas | DARK-OBJ-01 → DARK-REQ-01/02 → DARK-TEST-01/02 |
+| YUBU-128 / `feat/yubu-128-editable-infographic-symbols` | Implemented; automated checks pass: native symbols and safe version transition | DARK-OBJ-01 → DARK-REQ-03/05 → DARK-TEST-03/04/06 |
+| YUBU-129 / `feat/yubu-129-themed-exports-and-verification` | Implemented on 127/128 stack; export/background, integrated evidence; manual gates pending | DARK-OBJ-01 → DARK-REQ-04 and regression → DARK-TEST-01–06 |
 
 Each ticket is local, with focused lowercase feat:/fix: commits. No remote tickets/push/deploy. This is one requested feature release, not a reason to stop after the planning or theme foundation. Routine defaults above are selected for implementation; exact display contrast and storage semantics require evidence, not assumed passes.
 

@@ -1,6 +1,6 @@
 # Yubu visual canvas — design and implementation pack
 
-Version 1.4 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
+Version 1.5 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
 
 Yubu combines diagrams and brainstorming on one personal canvas, with local saving first and team collaboration reserved for R2. The user authorized R1 implementation from this pack and requested feature-owned frontend code, multiple focused commits, and ticket-sized feature branches.
 
@@ -40,4 +40,4 @@ Carl also requested templates using three additional reference screenshots. The 
 
 ## Dark mode and infographic shapes
 
-The user requested planning followed by implementation for site/canvas dark mode and missing person/AI-chip/annotation shapes. [Connected scope and contracts](dark-mode/README.md) define DARK-REQ-01–05 and YUBU-127–129, including explicit export backgrounds and backward-compatible storage recovery. [Execution status](dark-mode/implementation-progress.md) records results separately from the plan.
+The user requested planning followed by implementation for site/canvas dark mode and missing person/AI-chip/annotation shapes. [Connected scope and contracts](dark-mode/README.md) define DARK-REQ-01–05 and YUBU-127–129, including explicit export backgrounds and backward-compatible storage recovery. [Execution status](dark-mode/implementation-progress.md) records completed local implementation and automated evidence separately from formal release acceptance. Dark is Noir #000000 across site surfaces, panels, canvas and Dark export paper; five original native infographic shapes are available.

@@ -1,5 +1,7 @@
 # Technical contracts — proposed, not implemented
 
+> Version allocation update, 15 November 2026: current schema 2 implements only the finite native infographic shapes in [the dark-mode release](../dark-mode/README.md). All symbol-definition/schema-2 proposals below are unimplemented historical proposals; their eventual implementation must allocate a new schema version and support current v1/v2 recovery. Native Person/AI chip/Line/Bracket/Dashed rectangle are available; provider packs and symbolDefinitions are not.
+
 ## Evidence and ownership
 
 Inspected current touchpoints: `src/features/documents/domain/document.ts` (strict schema and integrity), `documents/storage/storedDocument.ts` (raster serialization), `documents/storage/localDocuments.ts` (revisions/checkpoints), `editor/sceneCommands.ts` (geometry/edit rules), `editor/components/SceneArtwork.tsx` (shared artwork), `SceneHitAreas.tsx`, `editor/BoardEditor.tsx`, `editor/components/PropertiesPanel.tsx`, `export/portableBackup.ts`, `export/visualExport.tsx`, and `tests/yubu.spec.ts`. File paths in this section are relative to the repository root. Review all discriminated-union branches before extending: a new renderer alone is insufficient.

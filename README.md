@@ -48,3 +48,9 @@ Original prototype work was preserved in commit `7ca6212` before replacement. No
 Choose **Explore templates** from Home or **Templates** in the editor. Preview/search 19 local templates, create an independent board, or add a template to the current board as one undo step. Cloud/BPMN/attributed/floor-plan templates remain follow-on design; included scenes are original and fully editable.
 
 Template content is versioned in `src/features/templates`. After an intentional seed update, run `npm run templates:manifest` using the project Node version and review the regenerated SHA-256 manifest alongside the scene changes. Run unit and browser checks before shipping. See [template implementation evidence](docs/software-design/yubu-visual-canvas/template-library/implementation-progress.md).
+
+### Noir appearance and infographic shapes
+
+Use **Appearance → Dark** on Home or in the editor for pure-black site panels and canvas. **System** follows your device, and your choice persists locally. Shape and image colors remain authored. In **Export**, SVG/PNG offer Transparent, Light or Dark paper; Dark is exactly #000000.
+
+Open **Shapes and symbols** in the editor to add original Person, AI chip, Line, Bracket, Dashed rectangle or Colored bar presets. They remain editable in backups. Existing v1 boards remain readable; first native-shape promotion retains the original atomically. **Help → Download original-format backup** retrieves that snapshot, which excludes later edits. Current v2 backups require compatible Yubu versions. See [Noir implementation evidence](docs/software-design/yubu-visual-canvas/dark-mode/implementation-progress.md).

@@ -1,0 +1,27 @@
+{
+  "browser": "141.0.7390.37",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+  "elements": 1000,
+  "connectors": 1000,
+  "strokePoints": 20000,
+  "loadMs": [
+    249.2000000178814,
+    470.30000001192093,
+    309.59999999403954,
+    167.69999998807907,
+    248
+  ],
+  "saveMs": [
+    535.9000000059605,
+    529.3999999761581,
+    517.7999999821186,
+    530.0999999940395,
+    527
+  ],
+  "panSeconds": 15,
+  "dragSeconds": 15,
+  "panFrameP95Ms": 16.700000000000728,
+  "dragFrameP95Ms": 16.799999999995634,
+  "frameSamples": 1782,
+  "frameP95Ms": 16.799999999995634
+}

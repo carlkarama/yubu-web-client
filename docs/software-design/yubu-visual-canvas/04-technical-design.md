@@ -51,7 +51,7 @@ R1 uses one scene per document. No workspace/account IDs until R2. UUIDs are sta
 
 | Entity | Required fields and semantics |
 |---|---|
-| Document | `id: UUID`, `schemaVersion: 1`, `name: string`, `revision: integer >=0`, `createdAt/updatedAt: UTC string`, `status: active|trashed`, `scene: Scene`; `trashedAt: UTC string|null` |
+| Document | `id: UUID`, `schemaVersion: 1|2`, `name: string`, `revision: integer >=0`, `createdAt/updatedAt: UTC string`, `status: active|trashed`, `scene: Scene`; `trashedAt: UTC string|null` |
 | Scene | `elements: Element[]`, `connectors: Connector[]`; arrays ordered by stable ID for serialization; visual stacking uses zIndex then ID |
 | Element common | `id`, `kind`, `x/y/width/height: finite number`, `rotation: number`, `zIndex: integer`, `parentFrameId: UUID|null`; constraints BR-01/02 |
 | Shape | kind `shape`, shape `rectangle|ellipse|diamond`, `text: string`, `style: Style` |
@@ -77,7 +77,7 @@ The public in-process API is [localDocuments.ts](../../../src/features/documents
 - `deleteDocument(id, expectedRevision)` requires the current trashed record and deletes its document/checkpoints. Repeating a deletion of an already missing ID succeeds; a stale revision or active record fails.
 - `recoverDocument(id)` reads the latest two checkpoints, chooses a valid one and creates an independently identified recovery copy. It never overwrites the damaged source. `loadRawRecord(id)` supports explicit raw diagnostic recovery download.
 
-[storedDocument.ts](../../../src/features/documents/storage/storedDocument.ts) serializes assets as ArrayBuffer bytes and reconstructs Blobs on reads. It also accepts earlier Blob-backed records. This was required by an observed WebKit `UnknownError` while preparing Blob/File data for IndexedDB. The canonical model and portable schema remain version 1; no data-destroying migration is required.
+[storedDocument.ts](../../../src/features/documents/storage/storedDocument.ts) serializes assets as ArrayBuffer bytes and reconstructs Blobs on reads. It also accepts earlier Blob-backed records. This was required by an observed WebKit `UnknownError` while preparing Blob/File data for IndexedDB. The byte-storage change did not require migration. The subsequent [dark/native-shape extension](dark-mode/README.md) reads schema 1/2, creates new boards as 2, and retains an atomic original v1 checkpoint on promotion.
 
 DocumentError codes include VALIDATION, NOT_FOUND, ALREADY_EXISTS, CONFLICT, QUOTA, UNAVAILABLE, CORRUPT and UNSUPPORTED_VERSION. Saves are serialized; later edits remain dirty until their own acknowledged commit. The pending operation gets a slow-save message after five seconds and is not assumed canceled. Failed writes retain the draft and allow backup/retry. BroadcastChannel refreshes clean tabs or makes dirty tabs read-only; the revision comparison remains authoritative without notifications. Automatic refresh rechecks cleanliness after loading so a newly started edit is not overwritten.
 
@@ -85,7 +85,7 @@ Session history is not persisted. A return to the saved scene via undo restores 
 
 ## CT-02 Portable backup contract
 
-Proposed filename `.yubu.json`, MIME `application/json`. Envelope: `format: "yubu"`, `schemaVersion: 1`, `exportedAt`, `document` (canonical model), `assets: [{id,mime,byteLength,pixelWidth,pixelHeight,dataBase64}]`. No URLs, scripts or engine callbacks. Validate file bytes before JSON parse, decoded asset sizes, object schema, uniqueness and all references before any write. Invalid base64/decoded image fails the entire import. Export captures one consistent scene snapshot, including all referenced assets and no orphans. Unsaved recovery snapshots use document revision 0 to avoid presenting draft contents as an acknowledged saved revision. Import always creates an independent active document, resets revision to 1 through create, generates new element/connector/asset IDs and remaps bindings. Unsupported future schema is rejected with version explanation. Existing portable schema migrations require fixtures before release; no partial import or unknown-field round-trip promise.
+Proposed filename `.yubu.json`, MIME `application/json`. Envelope: `format: "yubu"`, `schemaVersion: 1|2` (must match document), `exportedAt`, `document` (canonical model), `assets: [{id,mime,byteLength,pixelWidth,pixelHeight,dataBase64}]`. No URLs, scripts or engine callbacks. Validate file bytes before JSON parse, decoded asset sizes, object schema, uniqueness and all references before any write. Invalid base64/decoded image fails the entire import. Export captures one consistent scene snapshot, including all referenced assets and no orphans. Unsaved recovery snapshots use document revision 0 to avoid presenting draft contents as an acknowledged saved revision. Import always creates an independent active document, resets revision to 1 through create, generates new element/connector/asset IDs and remaps bindings. Unsupported future schema is rejected with version explanation. Existing portable schema migrations require fixtures before release; no partial import or unknown-field round-trip promise.
 
 Small fixture example (no assets; omitted scene content is deliberately empty):
 
@@ -121,7 +121,7 @@ Evaluate Yjs or engine-native synchronization, not both as competing authoritati
 
 ## Proposed symbol extension contracts
 
-The implemented schema-1 contracts above remain the R1 baseline. [ICON-CT-01–03](icon-library/technical-design.md) propose schema 2, document-local immutable definitions, bounded safe graphics, shared rendering/export and explicit v1 migration/recovery. The extension does not permit arbitrary SVG import or weaken R1 CSP. ICON-DEC-01–05 govern this proposal independently of existing DEC IDs.
+The original schema-1 contracts remain a historical R1 baseline; current native-shape schema 2 is defined in the [dark-mode extension](dark-mode/README.md). [ICON-CT-01–03](icon-library/technical-design.md) propose a future version (the original schema-2 allocation is superseded by the native-shape release), document-local immutable definitions, bounded safe graphics, shared rendering/export and explicit v1 migration/recovery. The extension does not permit arbitrary SVG import or weaken R1 CSP. ICON-DEC-01–05 govern this proposal independently of existing DEC IDs.
 
 ## Expanded template contracts — stage A implemented
 
