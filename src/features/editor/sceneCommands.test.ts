@@ -10,6 +10,7 @@ import {
   screenToWorld,
   connectorPoints,
   fitCamera,
+  wrapText,
 } from './sceneCommands';
 import { initialHistory, commitHistory, undoHistory, redoHistory } from './sceneHistory';
 import { validateScene } from '../documents/domain/document';
@@ -81,4 +82,9 @@ describe('canonical scene engine', () => {
     for (let i = 0; i < 130; i++) h = undoHistory(h);
     expect(h.present).toEqual(s);
   });
+});
+
+it('keeps fitting words whole while wrapping narrow diagram labels', () => {
+  expect(wrapText('Ready to build?', 100, 16)).toEqual(['Ready', 'to', 'build?']);
+  expect(wrapText('abcdefghij', 60, 16)).toEqual(['abc', 'def', 'ghi', 'j']);
 });

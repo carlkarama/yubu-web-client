@@ -309,7 +309,7 @@ export function wrapText(text: string, width: number, fontSize: number): string[
     let pending = line;
     while (pending.length > length) {
       let split = pending.lastIndexOf(' ', length);
-      if (split < length / 3) split = length;
+      if (split <= 0) split = length;
       result.push(pending.slice(0, split));
       pending = pending.slice(split).trimStart();
     }
