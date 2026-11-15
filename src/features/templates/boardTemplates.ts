@@ -30,7 +30,10 @@ export const templates: { id: TemplateName; name: string; description: string; c
 ];
 export function templateFile(type: TemplateName): BoardFile {
   if (!['blank', 'flowchart', 'brainstorm', 'mixed'].includes(type))
-    return { document: newDocument('Untitled board', originalTemplateScene(type as OriginalTemplateId)), assets: [] };
+    return {
+      document: newDocument('Untitled board', originalTemplateScene(type as OriginalTemplateId)),
+      assets: [],
+    };
   const scene: Scene = { elements: [], connectors: [] };
   const add = (
     kind: Parameters<typeof makeElement>[0],

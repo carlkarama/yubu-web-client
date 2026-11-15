@@ -15,7 +15,9 @@ type Draft = { scene: Scene; assets: Asset[]; name: string };
 const same = (a: Draft, b: Draft) =>
   a.scene === b.scene && a.assets === b.assets && a.name === b.name;
 export function useBoardSession(initial: BoardFile, temporary = false) {
-  const [history, setHistory] = useState(() => initialHistory({ scene: initial.document.scene, assets: initial.assets }));
+  const [history, setHistory] = useState(() =>
+    initialHistory({ scene: initial.document.scene, assets: initial.assets }),
+  );
   const assets = history.present.assets;
   const [name, setName] = useState(initial.document.name);
   const [status, setStatus] = useState(
@@ -195,7 +197,8 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     }
   }, []);
   const commitFile = (file: BoardFile) => {
-    if (locked.current) throw new DocumentError('CONFLICT', 'This board is read-only. Reload before inserting.');
+    if (locked.current)
+      throw new DocumentError('CONFLICT', 'This board is read-only. Reload before inserting.');
     const valid = validateFile(file.document, file.assets);
     setHistory((h) => commitHistory(h, { scene: valid.document.scene, assets: valid.assets }));
     setError('');
@@ -213,7 +216,10 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     scene: history.present.scene,
     assets,
     name,
-    status: !temporary && status === 'Saved locally' && !same(draft.current, saved.current) ? 'Unsaved changes' : status,
+    status:
+      !temporary && status === 'Saved locally' && !same(draft.current, saved.current)
+        ? 'Unsaved changes'
+        : status,
     error,
     readOnly,
     canUndo: history.past.length > 0,

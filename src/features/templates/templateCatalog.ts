@@ -14,14 +14,22 @@ export type TemplateEntry = {
   version: string;
   summary: string;
 };
-export const templateCatalog: TemplateEntry[] = [...templates.map((t) => ({
-  ...t,
-  category: t.id === 'blank' ? 'General' : t.id === 'flowchart' ? 'Process' : 'Brainstorming',
-  tags: t.id === 'flowchart' ? ['workflow', 'process'] : ['ideas', 'planning'],
-  aliases: t.id === 'flowchart' ? ['flowchart'] : [],
-  version: '1.0.0',
-  summary: t.description,
-})), ...originalTemplates.map((t) => ({ ...t, tags: [...t.tags], aliases: t.id === 'org-chart' ? ['organization chart', 'organisation chart'] : [], version: '1.0.0' }))];
+export const templateCatalog: TemplateEntry[] = [
+  ...templates.map((t) => ({
+    ...t,
+    category: t.id === 'blank' ? 'General' : t.id === 'flowchart' ? 'Process' : 'Brainstorming',
+    tags: t.id === 'flowchart' ? ['workflow', 'process'] : ['ideas', 'planning'],
+    aliases: t.id === 'flowchart' ? ['flowchart'] : [],
+    version: '1.0.0',
+    summary: t.description,
+  })),
+  ...originalTemplates.map((t) => ({
+    ...t,
+    tags: [...t.tags],
+    aliases: t.id === 'org-chart' ? ['organization chart', 'organisation chart'] : [],
+    version: '1.0.0',
+  })),
+];
 const normalized = (s: string) => s.normalize('NFKC').trim().toLocaleLowerCase();
 export function searchTemplates(query: string, category = 'All', entries = templateCatalog) {
   const q = normalized(query);
@@ -30,10 +38,17 @@ export function searchTemplates(query: string, category = 'All', entries = templ
     if (!q || name === q) return 0;
     if (name.startsWith(q)) return 1;
     if ([...t.aliases, ...t.tags].some((s) => normalized(s).includes(q))) return 2;
-    return q.split(/\s+/).every((s) => normalized(`${t.name} ${t.description} ${t.tags.join(' ')}`).includes(s)) ? 3 : 4;
+    return q
+      .split(/\s+/)
+      .every((s) => normalized(`${t.name} ${t.description} ${t.tags.join(' ')}`).includes(s))
+      ? 3
+      : 4;
   };
-  return entries.filter((t) => (category === 'All' || t.category === category) && score(t) < 4)
-    .sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  return entries
+    .filter((t) => (category === 'All' || t.category === category) && score(t) < 4)
+    .sort(
+      (a, b) => score(a) - score(b) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id),
+    );
 }
 export function instantiateTemplate(id: TemplateName, name?: string): BoardFile {
   const entry = templateCatalog.find((t) => t.id === id);
@@ -47,6 +62,10 @@ export function instantiateTemplate(id: TemplateName, name?: string): BoardFile 
 
 export async function verifyTemplate(file: BoardFile, id: TemplateName) {
   const expected = templateManifest[id];
-  if (!expected || expected.version !== templateCatalog.find((t) => t.id === id)?.version || await templateDigest(file) !== expected.seedDigest)
+  if (
+    !expected ||
+    expected.version !== templateCatalog.find((t) => t.id === id)?.version ||
+    (await templateDigest(file)) !== expected.seedDigest
+  )
     throw new Error('This template could not be verified. Reload the app and try again.');
 }

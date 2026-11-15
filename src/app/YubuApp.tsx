@@ -98,7 +98,9 @@ export function YubuApp() {
           file={temporary}
           onHome={home}
           onBackup={backup}
-          onCreateTemplate={async (next) => { setTemporary(next); }}
+          onCreateTemplate={async (next) => {
+            setTemporary(next);
+          }}
           onDiagnostics={() => downloadBlob(diagnosticsBlob(), 'yubu-diagnostics.json')}
           onExport={(file, selected) => setExporting({ file, selected })}
         />
@@ -152,7 +154,10 @@ export function YubuApp() {
             file={file}
             onHome={home}
             onBackup={backup}
-            onCreateTemplate={async (next) => { const created = await createTemplateDocument(next); open(created.document.id); }}
+            onCreateTemplate={async (next) => {
+              const created = await createTemplateDocument(next);
+              open(created.document.id);
+            }}
             onDiagnostics={() => downloadBlob(diagnosticsBlob(), 'yubu-diagnostics.json')}
             onExport={(file, selected) => setExporting({ file, selected })}
           />

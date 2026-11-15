@@ -1,5 +1,10 @@
 import { expect, it } from 'vitest';
-import { instantiateTemplate, searchTemplates, templateCatalog, verifyTemplate } from './templateCatalog';
+import {
+  instantiateTemplate,
+  searchTemplates,
+  templateCatalog,
+  verifyTemplate,
+} from './templateCatalog';
 import { createTemplateDocument } from './templateCreation';
 
 it('finds template aliases, categories, Unicode-normalized names and clear no-match states', () => {
@@ -10,10 +15,12 @@ it('finds template aliases, categories, Unicode-normalized names and clear no-ma
 });
 it('instantiates independent validated seeds and rejects invalid board names', () => {
   for (const t of templateCatalog) {
-    const a = instantiateTemplate(t.id), b = instantiateTemplate(t.id);
+    const a = instantiateTemplate(t.id),
+      b = instantiateTemplate(t.id);
     expect(a.document.id).not.toBe(b.document.id);
     expect(a.document.scene.elements.map((e) => e.id)).not.toEqual(
-      a.document.scene.elements.length ? b.document.scene.elements.map((e) => e.id) : ['blank']);
+      a.document.scene.elements.length ? b.document.scene.elements.map((e) => e.id) : ['blank'],
+    );
   }
   expect(() => instantiateTemplate('blank', ' ')).toThrow();
 });
@@ -32,7 +39,9 @@ it('ships nineteen purpose-built editable seeds with correct references and no b
     const seed = instantiateTemplate(t.id);
     expect(seed.document.scene.elements.length).toBeGreaterThan(2);
     if (!['flowchart', 'brainstorm', 'mixed'].includes(t.id))
-      expect(seed.document.scene.elements.some((e) => 'text' in e && e.text.includes(t.name))).toBe(true);
+      expect(seed.document.scene.elements.some((e) => 'text' in e && e.text.includes(t.name))).toBe(
+        true,
+      );
     expect(seed.assets).toHaveLength(0);
     expect(seed.document.scene.elements.some((e) => e.kind === 'image')).toBe(false);
   }
@@ -43,7 +52,8 @@ it('ships nineteen purpose-built editable seeds with correct references and no b
 });
 
 it('verifies every published scene digest and rejects altered content', async () => {
-  for (const entry of templateCatalog) await expect(verifyTemplate(instantiateTemplate(entry.id), entry.id)).resolves.toBeUndefined();
+  for (const entry of templateCatalog)
+    await expect(verifyTemplate(instantiateTemplate(entry.id), entry.id)).resolves.toBeUndefined();
   const file = instantiateTemplate('org-chart');
   file.document.scene.elements[0].x += 1;
   await expect(verifyTemplate(file, 'org-chart')).rejects.toThrow('could not be verified');

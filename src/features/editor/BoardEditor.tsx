@@ -69,7 +69,9 @@ export function BoardEditor({
   const [help, setHelp] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const center = useRef<Point>({ x: 500, y: 350 });
-  const onViewportCenter = useCallback((point: Point) => { center.current = point; }, []);
+  const onViewportCenter = useCallback((point: Point) => {
+    center.current = point;
+  }, []);
   const [message, setMessage] = useState('');
   const [assetUrls, setAssetUrls] = useState<Record<string, string>>({});
   const textRef = useRef<HTMLTextAreaElement>(null);
@@ -320,7 +322,9 @@ export function BoardEditor({
               if (file) void addImage(file);
             }}
           />
-          <button title="Templates" aria-label="Templates" onClick={() => setTemplatesOpen(true)}><LayoutTemplate size={20} /></button>
+          <button title="Templates" aria-label="Templates" onClick={() => setTemplatesOpen(true)}>
+            <LayoutTemplate size={20} />
+          </button>
           <div className="rail-bottom">
             <span className="avatar">Y</span>
           </div>
@@ -360,18 +364,42 @@ export function BoardEditor({
           {message}
         </div>
       )}
-      {templatesOpen && <TemplateGallery onClose={() => setTemplatesOpen(false)} onCreate={async (next) => {
-        if (temporary) {
-          if (!confirm('This temporary board is not saved. Download a backup before leaving. Start a new temporary board anyway?'))
-            throw new Error('Your current board is still open. Export it before starting another.');
-        } else if (!(await session.flush())) throw new Error('Your current changes are not saved. Close this window and retry saving or download a backup first.');
-        await onCreateTemplate(next);
-      }} onInsert={session.readOnly ? undefined : (seed) => {
-        const bounds = sceneBounds(seed.document.scene, 0);
-        const next = insertTemplate(session.file(), seed, { x: center.current.x - bounds.width / 2, y: center.current.y - bounds.height / 2 });
-        session.commitFile(next.file);
-        setSelected(next.ids); setTool('select'); setMessage('Template added. Everything is yours to edit.');
-      }} />}
+      {templatesOpen && (
+        <TemplateGallery
+          onClose={() => setTemplatesOpen(false)}
+          onCreate={async (next) => {
+            if (temporary) {
+              if (
+                !confirm(
+                  'This temporary board is not saved. Download a backup before leaving. Start a new temporary board anyway?',
+                )
+              )
+                throw new Error(
+                  'Your current board is still open. Export it before starting another.',
+                );
+            } else if (!(await session.flush()))
+              throw new Error(
+                'Your current changes are not saved. Close this window and retry saving or download a backup first.',
+              );
+            await onCreateTemplate(next);
+          }}
+          onInsert={
+            session.readOnly
+              ? undefined
+              : (seed) => {
+                  const bounds = sceneBounds(seed.document.scene, 0);
+                  const next = insertTemplate(session.file(), seed, {
+                    x: center.current.x - bounds.width / 2,
+                    y: center.current.y - bounds.height / 2,
+                  });
+                  session.commitFile(next.file);
+                  setSelected(next.ids);
+                  setTool('select');
+                  setMessage('Template added. Everything is yours to edit.');
+                }
+          }
+        />
+      )}
       {help && (
         <Modal title="A few useful shortcuts" onClose={() => setHelp(false)}>
           <button className="button secondary" onClick={onDiagnostics}>

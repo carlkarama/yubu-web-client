@@ -519,10 +519,15 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
           if (file) void action(() => onImport(file));
         }}
       />
-      {chooser && <TemplateGallery onClose={() => setChooser(false)} onCreate={async (file) => {
-        const saved = await createTemplateDocument(file);
-        onOpen(saved.document.id);
-      }} />}
+      {chooser && (
+        <TemplateGallery
+          onClose={() => setChooser(false)}
+          onCreate={async (file) => {
+            const saved = await createTemplateDocument(file);
+            onOpen(saved.document.id);
+          }}
+        />
+      )}
       {rename && (
         <Modal title="Rename board" onClose={() => setRename(null)}>
           <form
@@ -602,7 +607,11 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
 }
 function TemplatePreview({ kind }: { kind: TemplateName }) {
   const entry = templateCatalog.find((t) => t.id === kind);
-  return entry ? <div className={`template-preview preview-${kind}`}><SeedPreview entry={entry} /></div> : null;
+  return entry ? (
+    <div className={`template-preview preview-${kind}`}>
+      <SeedPreview entry={entry} />
+    </div>
+  ) : null;
 }
 function BoardThumbnail({ file }: { file: BoardFile }) {
   const [urls, setUrls] = useState<Record<string, string>>({});
