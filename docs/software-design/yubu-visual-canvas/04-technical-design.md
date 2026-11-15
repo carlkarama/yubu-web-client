@@ -1,6 +1,6 @@
 # Architecture, data and interface design
 
-All components/contracts in this document are proposals unless explicitly linked as existing evidence. No new dependency was installed. R1 is a static web application with browser persistence, not a frontend backed by a hidden service.
+This is the original proposed design. Implementation decisions and contract adjustments are recorded in [engine evaluation](engine-evaluation.md) and [implementation progress](implementation-progress.md); those records supersede the affected proposals below. R1 is a static web application with browser persistence, not a frontend backed by a hidden service.
 
 ## Boundaries and ownership
 
@@ -35,7 +35,7 @@ Keep transient selection/tool/viewport state separate from authoritative documen
 
 | ID | Status | Options and proposed choice | Consequences / revisit |
 |---|---|---|---|
-| DEC-01 | Open; engineering owner unassigned, Carl chooses commercial constraints | Compare Excalidraw, tldraw and React Flow with the exact mixed-board fixture. Start evaluation with Excalidraw for permissive project license and broad tools; tldraw for combined-canvas fit subject to licensing; React Flow if structured diagram needs dominate results. No final engine selected. | WORK-02 must prove clean geometry, sticky notes, bound labels, freehand, custom UI, accessible controls, storage/export fidelity, current React compatibility, license and future sync path. Engine integration blocked until recorded. |
+| DEC-01 | Selected native SVG/React for R1; see engine-evaluation.md for evidence and contract adjustments | Compare Excalidraw, tldraw and React Flow with the exact mixed-board fixture. Start evaluation with Excalidraw for permissive project license and broad tools; tldraw for combined-canvas fit subject to licensing; React Flow if structured diagram needs dominate results. No final engine selected. | WORK-02 must prove clean geometry, sticky notes, bound labels, freehand, custom UI, accessible controls, storage/export fidelity, current React compatibility, license and future sync path. Engine integration blocked until recorded. |
 | DEC-02 | Recommendation | Incrementally replace editor in existing repository; alternatives extend cards or new project | Preserve all dirty work; engine branch should be reviewable. Revisit only for demonstrated stack incompatibility. |
 | DEC-03 | Proposal sufficient for WORK-01 | IndexedDB canonical scene + raster blobs, versioned JSON backup; alternative localStorage insufficient for planned asset model | One transaction per save, revision compare-and-set. Do not store only engine JSON with no escape path. Revisit if spike cannot make lossless adapter. |
 | DEC-04 | Deferred until R2 | Managed collaboration versus owned WebSocket/CRDT service; identity/hosting/region/retention/recovery budget unchosen | No provider schema pretended final. R2 cloud work blocked by this decision; local work unaffected. |
