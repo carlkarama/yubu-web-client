@@ -1,6 +1,7 @@
 import { newDocument, type Scene, type BoardFile } from '../documents/domain/document';
 import { makeElement, makeConnector } from '../editor/sceneCommands';
-export type TemplateName = 'blank' | 'flowchart' | 'brainstorm' | 'mixed';
+import { originalTemplateScene, type OriginalTemplateId } from './originalTemplates';
+export type TemplateName = 'blank' | 'flowchart' | 'brainstorm' | 'mixed' | OriginalTemplateId;
 export const templates: { id: TemplateName; name: string; description: string; color: string }[] = [
   {
     id: 'blank',
@@ -28,6 +29,8 @@ export const templates: { id: TemplateName; name: string; description: string; c
   },
 ];
 export function templateFile(type: TemplateName): BoardFile {
+  if (!['blank', 'flowchart', 'brainstorm', 'mixed'].includes(type))
+    return { document: newDocument('Untitled board', originalTemplateScene(type as OriginalTemplateId)), assets: [] };
   const scene: Scene = { elements: [], connectors: [] };
   const add = (
     kind: Parameters<typeof makeElement>[0],

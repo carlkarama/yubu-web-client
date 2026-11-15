@@ -26,3 +26,18 @@ it('reconciles retried creation without duplicating or overwriting a committed b
   const changed = { ...file, document: { ...file.document, name: 'Different content' } };
   await expect(createTemplateDocument(changed)).rejects.toThrow('changed after creation');
 });
+it('ships nineteen purpose-built editable seeds with correct references and no baked images', () => {
+  expect(templateCatalog).toHaveLength(19);
+  for (const t of templateCatalog.filter((t) => t.id !== 'blank')) {
+    const seed = instantiateTemplate(t.id);
+    expect(seed.document.scene.elements.length).toBeGreaterThan(2);
+    if (!['flowchart', 'brainstorm', 'mixed'].includes(t.id))
+      expect(seed.document.scene.elements.some((e) => 'text' in e && e.text.includes(t.name))).toBe(true);
+    expect(seed.assets).toHaveLength(0);
+    expect(seed.document.scene.elements.some((e) => e.kind === 'image')).toBe(false);
+  }
+  const prompts = instantiateTemplate('scamper').document.scene;
+  expect(prompts.elements.filter((e) => e.kind === 'frame')).toHaveLength(7);
+  const chart = instantiateTemplate('org-chart').document.scene;
+  expect(chart.connectors).toHaveLength(6);
+});

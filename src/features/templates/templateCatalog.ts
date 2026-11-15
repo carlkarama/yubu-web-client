@@ -1,4 +1,5 @@
 import { templates, type TemplateName, templateFile } from './boardTemplates';
+import { originalTemplates } from './originalTemplates';
 import { nameSchema, validateFile, type BoardFile } from '../documents/domain/document';
 
 export type TemplateEntry = {
@@ -11,14 +12,14 @@ export type TemplateEntry = {
   version: string;
   summary: string;
 };
-export const templateCatalog: TemplateEntry[] = templates.map((t) => ({
+export const templateCatalog: TemplateEntry[] = [...templates.map((t) => ({
   ...t,
   category: t.id === 'blank' ? 'General' : t.id === 'flowchart' ? 'Process' : 'Brainstorming',
   tags: t.id === 'flowchart' ? ['workflow', 'process'] : ['ideas', 'planning'],
   aliases: t.id === 'flowchart' ? ['flowchart'] : [],
   version: '1.0.0',
   summary: t.description,
-}));
+})), ...originalTemplates.map((t) => ({ ...t, tags: [...t.tags], aliases: t.id === 'org-chart' ? ['organization chart', 'organisation chart'] : [], version: '1.0.0' }))];
 const normalized = (s: string) => s.normalize('NFKC').trim().toLocaleLowerCase();
 export function searchTemplates(query: string, category = 'All', entries = templateCatalog) {
   const q = normalized(query);
