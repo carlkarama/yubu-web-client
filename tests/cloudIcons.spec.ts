@@ -149,7 +149,18 @@ test('loaded cloud packs insert offline and remain accessible in light and noir'
   await dialog.getByRole('textbox', { name: 'Search icons', exact: true }).fill('BigQuery');
   await dialog.getByRole('button', { name: 'Insert Google Cloud BigQuery', exact: true }).click();
   await expect(page.getByRole('listitem')).toHaveCount(1);
-  await expect(page.locator('.canvas-surface image')).toHaveAttribute('href', /^blob:/);
+  await expect(page.locator('.canvas-surface image')).toHaveAttribute(
+    'href',
+    /^data:image\/png;base64,/,
+  );
+  const decoded = await page.locator('.canvas-surface image').evaluate(async (element) => {
+    const image = new Image();
+    image.src = element.getAttribute('href') || '';
+    await image.decode();
+    return image.naturalWidth;
+  });
+  expect(decoded).toBeGreaterThan(0);
+  await expect(page.getByRole('status').filter({ hasText: 'Saved locally' })).toBeVisible();
   await context.setOffline(false);
   expect(external).toEqual([]);
 });

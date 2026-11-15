@@ -1,3 +1,4 @@
+import { rasterBlob, rasterBuffer, bytesBase64 } from './rasterBytes';
 import { DocumentError, limits, type Asset } from '../domain/document';
 
 function dimensions(data: Uint8Array): [number, number] | null {
@@ -48,18 +49,19 @@ export async function readRaster(
 ): Promise<Asset> {
   if (!['image/png', 'image/jpeg', 'image/webp'].includes(blob.type) || blob.size > limits.assets)
     throw new DocumentError('VALIDATION', 'Choose a PNG, JPEG or WebP image within 10 MiB.');
-  const data = new Uint8Array(await blob.arrayBuffer());
+  const data = new Uint8Array(await rasterBuffer(blob));
   const size = dimensions(data);
   if (!size || size[0] < 1 || size[1] < 1 || size[0] * size[1] > limits.pixels)
     throw new DocumentError('VALIDATION', 'Image is invalid or exceeds 16 megapixels.');
-  let bitmap: ImageBitmap;
+  const image = new Image();
   try {
-    bitmap = await createImageBitmap(blob);
+    image.src = `data:${blob.type};base64,${bytesBase64(data)}`;
+    await image.decode();
   } catch {
     throw new DocumentError('VALIDATION', 'This image could not be decoded.');
   }
-  const { width, height } = bitmap;
-  bitmap.close();
+  const width = image.naturalWidth,
+    height = image.naturalHeight;
   if (
     width * height > limits.pixels ||
     ((width !== size[0] || height !== size[1]) && (width !== size[1] || height !== size[0]))
@@ -77,13 +79,9 @@ export async function readRaster(
     byteLength: blob.size,
     pixelWidth: width,
     pixelHeight: height,
-    blob: new Blob([data], { type: mime }),
+    blob: rasterBlob(data, mime),
   };
 }
 export async function blobBase64(blob: Blob): Promise<string> {
-  const bytes = new Uint8Array(await blob.arrayBuffer());
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += 8192)
-    binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  return btoa(binary);
+  return bytesBase64(new Uint8Array(await rasterBuffer(blob)));
 }

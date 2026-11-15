@@ -1,3 +1,4 @@
+import { rasterBlob } from '../documents/storage/rasterBytes';
 import { z } from '../../shared/lib/schemaValidation';
 import {
   copyFile,
@@ -101,7 +102,7 @@ export async function importBackup(blob: Blob): Promise<BoardFile> {
     const bytes = Uint8Array.from(atob(a.dataBase64), (c) => c.charCodeAt(0));
     if (bytes.length !== a.byteLength)
       throw new DocumentError('VALIDATION', 'Invalid image byte length.');
-    const asset = await readRaster(new Blob([bytes], { type: a.mime }), a.id);
+    const asset = await readRaster(rasterBlob(bytes, a.mime), a.id);
     if (asset.pixelWidth !== a.pixelWidth || asset.pixelHeight !== a.pixelHeight)
       throw new DocumentError('VALIDATION', 'Invalid image dimensions.');
     assets.push(asset);

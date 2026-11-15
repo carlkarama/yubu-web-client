@@ -1,3 +1,4 @@
+import { rasterBlob, rasterBuffer } from './rasterBytes';
 import { z } from '../../../shared/lib/schemaValidation';
 import {
   DocumentError,
@@ -41,7 +42,7 @@ export async function encodeStoredFile(file: BoardFile): Promise<StoredFile> {
         byteLength: a.byteLength,
         pixelWidth: a.pixelWidth,
         pixelHeight: a.pixelHeight,
-        bytes: await a.blob.arrayBuffer(),
+        bytes: await rasterBuffer(a.blob),
       })),
   );
   return { document: file.document, assets };
@@ -56,7 +57,7 @@ export function decodeStoredFile(value: unknown): BoardFile {
   const assets = parsed.data.assets.map((a) => {
     if ('blob' in a) return a;
     const { bytes, ...metadata } = a;
-    return { ...metadata, blob: new Blob([bytes], { type: a.mime }) };
+    return { ...metadata, blob: rasterBlob(new Uint8Array(bytes), a.mime) };
   });
   return validateFile(parsed.data.document, assets);
 }

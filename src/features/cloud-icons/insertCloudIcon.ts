@@ -1,3 +1,4 @@
+import { rasterBlob, rasterBuffer } from '../documents/storage/rasterBytes';
 import {
   DocumentError,
   limits,
@@ -9,7 +10,7 @@ import { readRaster } from '../documents/storage/rasterAssets';
 import type { CloudIcon } from './cloudCatalog';
 import type { Point } from '../editor/sceneCommands';
 export async function imageDigest(blob: Blob): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+  const digest = await crypto.subtle.digest('SHA-256', await rasterBuffer(blob));
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 export async function insertCloudIcon(target: BoardFile, icon: CloudIcon, origin: Point) {
@@ -25,7 +26,7 @@ export async function insertCloudIcon(target: BoardFile, icon: CloudIcon, origin
   const bytes = Uint8Array.from(atob(icon.image.slice(prefix.length)), (char) =>
     char.charCodeAt(0),
   );
-  const blob = new Blob([bytes], { type: 'image/png' });
+  const blob = rasterBlob(bytes, 'image/png');
   if (blob.size !== icon.byteLength || (await imageDigest(blob)) !== icon.sha256)
     throw new DocumentError('VALIDATION', 'This cloud icon failed its integrity check.');
   let asset: Asset | undefined;

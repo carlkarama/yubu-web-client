@@ -1,3 +1,4 @@
+import { cachedRasterDataUrl } from '../documents/storage/rasterBytes';
 import { CloudIconLibrary } from '../cloud-icons/CloudIconLibrary';
 import { insertCloudIcon } from '../cloud-icons/insertCloudIcon';
 import { AppearanceControl } from '../appearance/AppearanceControl';
@@ -86,9 +87,14 @@ export function BoardEditor({
   const imageInput = useRef<HTMLInputElement>(null);
   const cloudButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const urls = Object.fromEntries(session.assets.map((a) => [a.id, URL.createObjectURL(a.blob)]));
+    const urls = Object.fromEntries(
+      session.assets.map((a) => [a.id, cachedRasterDataUrl(a.blob) ?? URL.createObjectURL(a.blob)]),
+    );
     setAssetUrls(urls);
-    return () => Object.values(urls).forEach(URL.revokeObjectURL);
+    return () =>
+      Object.values(urls)
+        .filter((url) => url.startsWith('blob:'))
+        .forEach(URL.revokeObjectURL);
   }, [session.assets]);
   useEffect(() => {
     if (!message) return;
