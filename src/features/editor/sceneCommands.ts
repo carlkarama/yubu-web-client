@@ -1,5 +1,6 @@
 import {
   defaultStyle,
+  shapeNames,
   type BoardElement,
   type Connector,
   type Scene,
@@ -8,7 +9,7 @@ export type Point = { x: number; y: number };
 export type Camera = Point & { zoom: number };
 export const emptyScene = (): Scene => ({ elements: [], connectors: [] });
 export function makeElement(
-  kind: BoardElement['kind'] | 'rectangle' | 'ellipse' | 'diamond',
+  kind: BoardElement['kind'] | typeof shapeNames[number],
   x: number,
   y: number,
 ): BoardElement {
@@ -56,11 +57,16 @@ export function makeElement(
       style: { ...defaultStyle, stroke: '#4556b8', strokeWidth: 3 },
     };
   if (kind === 'image') throw new Error('Create images with a validated raster asset');
+  const shape = shapeNames.find((name) => name === kind) ?? 'rectangle';
+  const glyph = shape === 'person' || shape === 'ai-chip';
+  const annotation = shape === 'line' || shape === 'bracket';
   return {
     ...base,
+    width: glyph ? 120 : annotation ? 260 : base.width,
+    height: glyph ? 120 : annotation ? 48 : base.height,
     kind: 'shape',
-    shape: kind === 'ellipse' || kind === 'diamond' ? kind : 'rectangle',
-    text: 'New step',
+    shape,
+    text: shape === 'ai-chip' ? 'AI' : glyph || annotation || shape === 'dashed-rectangle' ? '' : 'New step',
     style: { ...defaultStyle },
   };
 }
@@ -85,7 +91,7 @@ export function labelOf(el: BoardElement): string {
       ? el.altText
       : el.kind === 'stroke'
         ? 'Freehand stroke'
-        : el.text;
+        : el.text || (el.kind === 'shape' ? el.shape === 'ai-chip' ? 'AI chip' : el.shape : 'Text');
 }
 export function expandSelection(scene: Scene, ids: string[]): Set<string> {
   return new Set([

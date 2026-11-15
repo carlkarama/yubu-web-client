@@ -61,7 +61,7 @@ describe('document integrity', () => {
     const a = shape();
     const f = { ...a, kind: 'frame', title: 'Group', text: undefined };
     expect(() => validateScene({ elements: [f], connectors: [] }, [])).toThrow();
-    expect(() => validateFile({ ...newDocument(), schemaVersion: 2 }, [])).toThrow(
+    expect(() => validateFile({ ...newDocument(), schemaVersion: 3 }, [])).toThrow(
       'different version',
     );
   });

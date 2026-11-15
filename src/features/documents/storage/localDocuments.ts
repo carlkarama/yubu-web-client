@@ -1,6 +1,6 @@
 import { decodeStoredFile, encodeStoredFile } from './storedDocument';
 import { recordDiagnostic } from '../../../shared/lib/localDiagnostics';
-import { DocumentError, validateFile, copyFile, type BoardFile } from '../domain/document';
+import { DocumentError, validateFile, copyFile, documentWithScene, type BoardFile } from '../domain/document';
 
 const databaseName = 'yubu-documents-v1';
 function openDatabase(): Promise<IDBDatabase> {
@@ -82,7 +82,7 @@ export async function loadDocument(id: string): Promise<BoardFile> {
 }
 export async function writeDocument(file: BoardFile, create = false): Promise<BoardFile> {
   const started = performance.now();
-  const valid = validateFile(file.document, file.assets);
+  const valid = validateFile({ ...documentWithScene(file.document, file.document.scene), ...(create ? { schemaVersion: 2 } : {}) }, file.assets);
   const encoded = await encodeStoredFile(valid);
   const db = await openDatabase();
   try {
@@ -144,6 +144,8 @@ export async function writeDocument(file: BoardFile, create = false): Promise<Bo
             assets: valid.assets.filter((a) => referenced.has(a.id)),
           };
           const stored = { document: saved.document, assets: encoded.assets };
+          if (previous?.document.schemaVersion === 1 && saved.document.schemaVersion === 2)
+            checkpoints.put({ id: `${saved.document.id}:legacy-v1`, file: read.result });
           docs.put(stored);
           checkpoints.put({ id: `${saved.document.id}:${saved.document.revision}`, file: stored });
           if (previous && previous.document.revision > 1)
@@ -186,6 +188,7 @@ export async function deleteDocument(id: string, expectedRevision: number): Prom
         const checkpoints = tx.objectStore('checkpoints');
         checkpoints.delete(`${id}:${file.document.revision}`);
         checkpoints.delete(`${id}:${file.document.revision - 1}`);
+        checkpoints.delete(`${id}:legacy-v1`);
       };
     });
   } finally {
@@ -204,7 +207,7 @@ export async function recoverDocument(id: string): Promise<BoardFile> {
   }
   const candidates = checkpoints
     .filter((c) => c.id.startsWith(`${id}:`))
-    .sort((a, b) => Number(b.id.split(':').pop()) - Number(a.id.split(':').pop()));
+    .sort((a, b) => (b.id.endsWith(':legacy-v1') ? -1 : Number(b.id.split(':').pop())) - (a.id.endsWith(':legacy-v1') ? -1 : Number(a.id.split(':').pop())));
   for (const c of candidates) {
     try {
       const valid = decodeStoredFile(c.file);
@@ -269,4 +272,13 @@ export async function listDocumentIssues(): Promise<
   } finally {
     db.close();
   }
+}
+
+export async function loadOriginalDocument(id: string): Promise<BoardFile> {
+  const db = await openDatabase();
+  try {
+    const raw: unknown = await requestValue(db.transaction('checkpoints').objectStore('checkpoints').get(`${id}:legacy-v1`));
+    if (!raw || typeof raw !== 'object' || !('file' in raw)) throw new DocumentError('NOT_FOUND', 'This board has no retained original-format snapshot.');
+    return decodeStoredFile(raw.file);
+  } finally { db.close(); }
 }

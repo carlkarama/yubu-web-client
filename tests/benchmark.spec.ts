@@ -42,7 +42,7 @@ test('large mixed scene opens, saves and pans within the recorded budget', async
   const payload = Buffer.from(
     JSON.stringify({
       format: 'yubu',
-      schemaVersion: 1,
+      schemaVersion: 2,
       exportedAt: new Date().toISOString(),
       document,
       assets: [],

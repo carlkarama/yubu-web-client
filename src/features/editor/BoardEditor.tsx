@@ -23,7 +23,9 @@ import {
   TriangleAlert,
   HelpCircle,
   LayoutTemplate,
+  Shapes,
 } from 'lucide-react';
+import { ShapeLibrary } from './components/ShapeLibrary';
 import { TemplateGallery } from '../templates/TemplateGallery';
 import { insertTemplate } from '../templates/insertTemplate';
 import { sceneBounds, type Point } from './sceneCommands';
@@ -69,6 +71,7 @@ export function BoardEditor({
   const [panel, setPanel] = useState(true);
   const [help, setHelp] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const [shapesOpen, setShapesOpen] = useState(false);
   const center = useRef<Point>({ x: 500, y: 350 });
   const onViewportCenter = useCallback((point: Point) => {
     center.current = point;
@@ -326,6 +329,7 @@ export function BoardEditor({
           <button title="Templates" aria-label="Templates" onClick={() => setTemplatesOpen(true)}>
             <LayoutTemplate size={20} />
           </button>
+          <button title="Shapes and symbols" aria-label="Shapes and symbols" disabled={session.readOnly} onClick={() => setShapesOpen(true)}><Shapes size={20} /></button>
           <div className="rail-bottom">
             <span className="avatar">Y</span>
           </div>
@@ -365,6 +369,11 @@ export function BoardEditor({
           {message}
         </div>
       )}
+      {shapesOpen && <ShapeLibrary onClose={() => setShapesOpen(false)} onInsert={(element) => {
+        const next = { ...element, x: center.current.x-element.width/2, y: center.current.y-element.height/2, zIndex: Date.now() };
+        session.commit({ ...session.scene, elements: [...session.scene.elements, next] });
+        setSelected([next.id]); setTool('select'); setShapesOpen(false);
+      }} />}
       {templatesOpen && (
         <TemplateGallery
           onClose={() => setTemplatesOpen(false)}
@@ -406,6 +415,7 @@ export function BoardEditor({
           <button className="button secondary" onClick={onDiagnostics}>
             Download local diagnostics
           </button>
+          {session.hasOriginal && <><button className="button secondary" onClick={() => void session.originalFile().then(onBackup).catch((e) => session.setError(e.message))}>Download original-format backup</button><p className="muted">Your board before the new shapes were added. Later edits are in your current board.</p></>}
           <p className="muted">
             Contains only app/browser version, event counts and timings. No board names, text or
             images.

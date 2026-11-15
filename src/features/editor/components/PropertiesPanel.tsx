@@ -85,6 +85,8 @@ export function PropertiesPanel({
     commit(next.scene);
     setSelected(next.ids);
   };
+  const isOutline = el?.kind === 'shape' && ['person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'].includes(el.shape);
+  const styleFields: ('fill' | 'stroke' | 'textColor')[] = isOutline ? ['stroke', 'textColor'] : ['fill', 'stroke', 'textColor'];
   const editText = (text: string) =>
     update(
       (e) => {
@@ -96,7 +98,7 @@ export function PropertiesPanel({
           text,
           height: Math.max(
             e.height,
-            wrapText(text, e.width, e.style.fontSize).length * e.style.fontSize * 1.4 + 24,
+            wrapText(text, e.kind === 'shape' && e.shape === 'ai-chip' ? e.width * .6 : e.width, e.style.fontSize).length * e.style.fontSize * 1.4 * (e.kind === 'shape' && e.shape === 'ai-chip' ? 1.7 : 1) + 24,
           ),
         };
       },
@@ -137,7 +139,7 @@ export function PropertiesPanel({
               <textarea
                 ref={focusTextRef}
                 aria-label="Element text"
-                value={labelOf(el)}
+                value={el.kind === 'shape' ? el.text : labelOf(el)}
                 onChange={(e) => editText(e.target.value)}
                 onBlur={endTyping}
                 rows={3}
@@ -270,7 +272,7 @@ export function PropertiesPanel({
           {s && (
             <>
               <div className="color-fields">
-                {(['fill', 'stroke', 'textColor'] as const).map((field) => (
+                {styleFields.map((field) => (
                   <label key={field}>
                     {field === 'textColor' ? 'Text' : field === 'stroke' ? 'Border' : 'Fill'}
                     {mixed(field) ? <span className="mixed-value">Mixed</span> : null}
@@ -400,6 +402,7 @@ export function PropertiesPanel({
               <option value="rectangle">Rectangle</option>
               <option value="ellipse">Ellipse</option>
               <option value="diamond">Diamond</option>
+              <option value="person">Person</option><option value="ai-chip">AI chip</option><option value="line">Line</option><option value="bracket">Bracket</option><option value="dashed-rectangle">Dashed rectangle</option>
               <option value="note">Sticky note</option>
               <option value="text">Text</option>
             </select>

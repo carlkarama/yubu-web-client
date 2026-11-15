@@ -511,7 +511,7 @@ test('engine qualification retains diagrams, notes, drawings and images on one c
   };
   const source = {
     format: 'yubu',
-    schemaVersion: 1,
+    schemaVersion: 2,
     exportedAt: new Date().toISOString(),
     document: newDocument('Mixed engine qualification', scene),
     assets,

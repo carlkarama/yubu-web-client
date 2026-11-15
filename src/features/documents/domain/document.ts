@@ -44,6 +44,8 @@ export const styleSchema = z
     opacity: finite.min(0).max(1),
   })
   .strict();
+export const originalShapeNames = ['rectangle', 'ellipse', 'diamond'] as const;
+export const shapeNames = [...originalShapeNames, 'person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'] as const;
 const base = z.object({
   id,
   x: finite,
@@ -58,7 +60,7 @@ export const elementSchema = z.discriminatedUnion('kind', [
   base
     .extend({
       kind: z.literal('shape'),
-      shape: z.enum(['rectangle', 'ellipse', 'diamond']),
+      shape: z.enum(shapeNames),
       text: label,
       style: styleSchema,
     })
@@ -104,7 +106,7 @@ export const sceneSchema = z
 export const documentSchema = z
   .object({
     id,
-    schemaVersion: z.literal(1),
+    schemaVersion: z.union([z.literal(1), z.literal(2)]),
     name: nameSchema,
     revision: z.number().int().nonnegative(),
     createdAt: z.string().datetime(),
@@ -113,7 +115,10 @@ export const documentSchema = z
     trashedAt: z.string().datetime().nullable(),
     scene: sceneSchema,
   })
-  .strict();
+  .strict().superRefine((document, context) => {
+    if (document.schemaVersion === 1 && document.scene.elements.some((e) => e.kind === 'shape' && !originalShapeNames.some((name) => name === e.shape)))
+      context.addIssue({ code: 'custom', path: ['schemaVersion'], message: 'These shapes require document version 2.' });
+  });
 export type Style = z.infer<typeof styleSchema>;
 export type BoardElement = z.infer<typeof elementSchema>;
 export type Connector = z.infer<typeof connectorSchema>;
@@ -210,7 +215,7 @@ export function validateFile(input: unknown, rawAssets: unknown): BoardFile {
   const parsedAssets = z.array(assetSchema).max(2000).safeParse(rawAssets);
   if (!parsedAssets.success) throw new DocumentError('CORRUPT', 'Invalid image asset records');
   const assets = parsedAssets.data;
-  if (typeof input === 'object' && input && 'schemaVersion' in input && input.schemaVersion !== 1)
+  if (typeof input === 'object' && input && 'schemaVersion' in input && input.schemaVersion !== 1 && input.schemaVersion !== 2)
     throw new DocumentError(
       'UNSUPPORTED_VERSION',
       'This document needs a different version of Yubu',
@@ -224,11 +229,12 @@ export function validateFile(input: unknown, rawAssets: unknown): BoardFile {
 export function newDocument(
   name = 'Untitled board',
   scene: Scene = { elements: [], connectors: [] },
+  schemaVersion: 1 | 2 = 2,
 ): BoardDocument {
   const now = new Date().toISOString();
   return {
     id: crypto.randomUUID(),
-    schemaVersion: 1,
+    schemaVersion,
     name: nameSchema.parse(name),
     revision: 0,
     createdAt: now,
@@ -269,4 +275,9 @@ export function copyFile(
     }),
     assets: file.assets.map((a) => ({ ...a, id: map(a.id) })),
   };
+}
+
+export function documentWithScene(document: BoardDocument, scene: Scene): BoardDocument {
+  const needsVersion2 = scene.elements.some((e) => e.kind === 'shape' && !originalShapeNames.some((name) => name === e.shape));
+  return { ...document, schemaVersion: needsVersion2 ? 2 : document.schemaVersion, scene };
 }

@@ -3,12 +3,13 @@ import {
   DocumentError,
   validateScene,
   validateFile,
+  documentWithScene,
   nameSchema,
   type BoardFile,
   type Scene,
   type Asset,
 } from '../../documents/domain/document';
-import { loadDocument, writeDocument } from '../../documents/storage/localDocuments';
+import { loadDocument, writeDocument, loadOriginalDocument } from '../../documents/storage/localDocuments';
 import { initialHistory, commitHistory, undoHistory, redoHistory } from '../sceneHistory';
 
 type Draft = { scene: Scene; assets: Asset[]; name: string };
@@ -24,6 +25,12 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     temporary ? 'Temporary — export to keep changes' : 'Saved locally',
   );
   const [error, setError] = useState('');
+  const [hasOriginal, setHasOriginal] = useState(false);
+  useEffect(() => {
+    let active = true;
+    if (!temporary) void loadOriginalDocument(initial.document.id).then(() => { if (active) setHasOriginal(true); }).catch(() => {});
+    return () => { active = false; };
+  }, [initial.document.id, temporary]);
   const [readOnly, setReadOnly] = useState(false);
   const [retry, setRetry] = useState(0);
   const saved = useRef<Draft>({
@@ -84,12 +91,13 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
           let file: BoardFile;
           try {
             file = await writeDocument({
-              document: { ...metadata.current, name: snapshot.name, scene: snapshot.scene },
+              document: { ...documentWithScene(metadata.current, snapshot.scene), name: snapshot.name },
               assets: snapshot.assets,
             });
           } finally {
             clearTimeout(slow);
           }
+          if (metadata.current.schemaVersion === 1 && file.document.schemaVersion === 2 && alive.current) setHasOriginal(true);
           metadata.current = file.document;
           saved.current = snapshot;
           channel.current?.postMessage({ id: file.document.id, revision: file.document.revision });
@@ -222,6 +230,8 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
         : status,
     error,
     readOnly,
+    hasOriginal,
+    originalFile: () => loadOriginalDocument(initial.document.id),
     canUndo: history.past.length > 0,
     canRedo: history.future.length > 0,
     commit,
@@ -244,7 +254,7 @@ export function useBoardSession(initial: BoardFile, temporary = false) {
     setError,
     file: (): BoardFile => ({
       document: {
-        ...metadata.current,
+        ...documentWithScene(metadata.current, draft.current.scene),
         name: draft.current.name,
         scene: draft.current.scene,
         ...(!same(draft.current, saved.current)

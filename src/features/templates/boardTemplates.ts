@@ -31,7 +31,7 @@ export const templates: { id: TemplateName; name: string; description: string; c
 export function templateFile(type: TemplateName): BoardFile {
   if (!['blank', 'flowchart', 'brainstorm', 'mixed'].includes(type))
     return {
-      document: newDocument('Untitled board', originalTemplateScene(type as OriginalTemplateId)),
+      document: newDocument('Untitled board', originalTemplateScene(type as OriginalTemplateId), 1),
       assets: [],
     };
   const scene: Scene = { elements: [], connectors: [] };
@@ -87,5 +87,5 @@ export function templateFile(type: TemplateName): BoardFile {
         : type === 'brainstorm'
           ? 'A space for ideas'
           : 'The next big thing';
-  return { document: newDocument(title, scene), assets: [] };
+  return { document: newDocument(title, scene, 1), assets: [] };
 }
