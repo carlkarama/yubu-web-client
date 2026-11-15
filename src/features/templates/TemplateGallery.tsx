@@ -69,7 +69,7 @@ export function TemplateGallery({ onClose, onCreate, onInsert }: {
             <button className="button primary" disabled={busy} type="submit">{busy ? 'Working…' : 'Create new board'} <ArrowUpRight size={16} /></button>
             {onInsert && <button type="button" className="button secondary" disabled={busy || detail.id === 'blank'} onClick={() => void act(true)}>Add to current board</button>}
           </form>
-          <small>Editable canvas · v{detail.version} · Saved on your device</small>
+          <small>An editable starting point. Yours to change.</small>
         </section>
         <TemplatePreview key={detail.id} entry={detail} interactive />
       </div>

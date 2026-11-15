@@ -16,7 +16,7 @@
 .gallery-card > div > span { color: #5e6680; font-size: 10px; text-transform: uppercase; letter-spacing: .09em; }
 .card-preview-link { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; padding: 17px 18px; color: #53559a; }
 .seed-preview { position: relative; height: 180px; background: #f5f5fa; padding: 16px; border-bottom: 1px solid #ebebf3; }
-.seed-preview svg { width: 100%; height: 100%; pointer-events: none; }
+.seed-preview > svg { width: 100%; height: 100%; pointer-events: none; }
 .seed-preview-detail { height: 420px; border: 1px solid #e4e4ed; border-radius: 12px; padding: 30px 24px 60px; }
 .preview-zoom { display: flex; gap: 6px; align-items: center; position: absolute; bottom: 14px; right: 14px; background: white; border: 1px solid #dddfea; border-radius: 8px; padding: 4px; box-shadow: 0 3px 10px #25293d0c; }
 .preview-zoom span { width: 44px; font-size: 12px; text-align: center; }
