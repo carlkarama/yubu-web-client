@@ -11,3 +11,5 @@ Original prototype files are preserved by commit `7ca6212`; they were removed fr
 Tests assert geometry, identity/reference integrity, transactional saving, recovery and visible workflows. Use Node 22 (`.nvmrc`), `npm test`, `npm run build`, `npm run lint`, and `npm run test:e2e`. Browser tests and fixtures live in `tests` because they cross feature boundaries.
 
 Storage serializes raster bytes before opening an IndexedDB transaction and reconstructs Blob assets at its boundary. Earlier Blob-backed records remain readable. SVG artwork and hit regions memoize by element/endpoint identity so a single drag does not rerender every object.
+
+Construct Zod schemas through `shared/lib/schemaValidation.ts`. It configures interpreted validation before schema creation so the app does not probe dynamic evaluation under its strict content policy.

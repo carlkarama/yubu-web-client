@@ -9,7 +9,7 @@
 | Fresh lockfile install | Passed | `npm ci` with a task-local cache after moving the old generated dependency directory aside; no source/data reset. |
 | TypeScript + production build | Passed | Vite 6.4.6, React 19.0.0; production output generated in ignored `dist`. |
 | ESLint | Passed | Entire repository, no errors or warnings. The historical conditional Hook errors were removed with the retired prototype. |
-| Domain/storage unit tests | 20 passed, 4 files | Validation, references, duplication, grouping/movement, geometry, history, stale revisions/concurrent writes, trash/delete/recovery and legacy/binary asset records. |
+| Domain/storage unit tests | 21 passed, 4 files | Validation, references, duplication, grouping/movement, geometry, history, stale revisions/concurrent writes, trash/delete/recovery and legacy/binary asset records. |
 | Functional browser scenarios | 42 passed | 14 scenarios each on Chromium 141.0.7390.37, Firefox 142.0.1 and Playwright WebKit 26.0; [machine-readable cases](verification/browser-results.json). |
 | Engine qualification | Passed on all three engines | One board with 20 shapes, 10 attached arrows, 20 notes, 10 strokes and 2 raster images; fit/zoom, group/undo, reload and semantic portable round-trip. Included in the 42 scenarios. |
 | Large-board benchmark | Passed on reference Chromium | 1,000 elements, 1,000 connectors, 20,000 stroke points; five opens and saves plus 15 seconds pan and 15 seconds drag. [Raw measurements](verification/benchmark.json). The same reference benchmark is intentionally skipped on the other two engine projects. |
@@ -19,9 +19,13 @@
 
 The build emits non-failing third-party annotation notices and a chunk-size warning: main JS is approximately 555 kB uncompressed / 169 kB gzip. No WAN startup SLA was measured. The original thresholds were retained.
 
+The final combined browser run completed with **43 passed and two intentionally skipped reference benchmark cases** (the benchmark runs only on reference Chromium; all 42 functional cases ran). An earlier repeat encountered three Firefox driver timeouts; a clean Firefox rerun and the final combined run passed without relaxed timeouts. The validator's independent eval capability probe was also disabled before schema construction, and explicit script-policy violation checks now pass on all three engines. No policy was weakened.
+
+The final visual review corrected whole-word wrapping in narrow diagram labels and added its regression test. Screenshots and case data above are refreshed from the final run at code commit `5b740d6`.
+
 ## Performance measurements
 
-Maximum of five local opens: **383.4 ms** (target ≤2,000 ms). Maximum of five save acknowledgments, including debounce: **538.1 ms** (target ≤1,000 ms). Pan p95: **16.7 ms**; drag p95: **16.7 ms** (each target ≤32 ms).
+Maximum of five local opens: **410.3 ms** (target ≤2,000 ms). Maximum of five save acknowledgments, including debounce: **520.8 ms** (target ≤1,000 ms). Pan p95: **16.7 ms**; drag p95: **16.8 ms** (each target ≤32 ms).
 
 Timing uses the browser clock from actual UI action to rendered hit regions or acknowledged save status. The app is already loaded; this is local-document performance, not cold browser/network boot. Benchmark tracing is disabled to avoid measuring trace collection overhead. Pointer samples drive real React/SVG input and rendering; this is a synthetic desktop workload, not a physical stylus or mobile-device measurement. Five save samples are a small reference sample, not a service guarantee.
 

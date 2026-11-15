@@ -21,12 +21,14 @@ Original dirty prototype work was preserved as `7ca6212`; the planning pack as `
 - `4f9fcc2`: retire the volatile prototype and update affected dependencies/tooling.
 - `e172a80`: storage/tab failure recovery, binary asset records, temporary sessions and content-free local diagnostics.
 - `d6b804e`: endpoint/element rendering caches, responsive/accessibility improvements and consistent frontend code.
+- `1a9b2f7`: preserve whole words in diagram labels.
+- `5b740d6`: configure validation without dynamic evaluation and assert strict-policy compatibility.
 
 Changes follow [frontend conventions](../../../FRONTEND_CONVENTIONS.md): app composition → feature ownership → shared UI/diagnostics; pure scene rules remain separate from React input and storage. Blob ↔ byte conversion is confined to the local storage boundary. No API/server/authentication layer was invented for R1.
 
 ## Evidence and next action
 
-Fresh lockfile install, TypeScript/build, lint, 20 unit tests and 42 browser scenarios passed. A separate reference performance run passed. Full details and numerical limits are in [verification results](verification-results.md). Browser source uses synthetic data in isolated profiles at port 4173; normal local use is port 5173.
+Fresh lockfile install, TypeScript/build, lint, 21 unit tests and 42 browser scenarios passed. A separate reference performance run passed. Full details and numerical limits are in [verification results](verification-results.md). Browser source uses synthetic data in isolated profiles at port 4173; normal local use is port 5173.
 
 WORK-01–06 are implemented. WORK-07 has automated evidence, notices/CSP defaults and recovery guidance; formal manual/native-browser/hosting gates remain. WORK-08/09 await DEC-04 before R2 implementation; later capabilities remain deferred.
 

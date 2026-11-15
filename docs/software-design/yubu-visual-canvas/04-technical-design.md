@@ -81,7 +81,7 @@ The public in-process API is [localDocuments.ts](../../../src/features/documents
 
 DocumentError codes include VALIDATION, NOT_FOUND, ALREADY_EXISTS, CONFLICT, QUOTA, UNAVAILABLE, CORRUPT and UNSUPPORTED_VERSION. Saves are serialized; later edits remain dirty until their own acknowledged commit. The pending operation gets a slow-save message after five seconds and is not assumed canceled. Failed writes retain the draft and allow backup/retry. BroadcastChannel refreshes clean tabs or makes dirty tabs read-only; the revision comparison remains authoritative without notifications. Automatic refresh rechecks cleanliness after loading so a newly started edit is not overwritten.
 
-Session history is not persisted. A return to the saved scene via undo restores the saved status. Raw record recovery files preserve bytes but are not normal editable imports. Local diagnostics contain event names, counts, timestamps, timings and app/browser versions; they exclude document content. Optional diagnostics failure never affects the content transaction.
+Session history is not persisted. A return to the saved scene via undo restores the saved status. Raw record recovery files preserve bytes but are not normal editable imports. All schemas use shared/lib/schemaValidation.ts, which disables JIT/eval probing before construction for strict CSP compatibility. Local diagnostics contain event names, counts, timestamps, timings and app/browser versions; they exclude document content. Optional diagnostics failure never affects the content transaction.
 
 ## CT-02 Portable backup contract
 
