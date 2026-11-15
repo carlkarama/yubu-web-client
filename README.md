@@ -42,3 +42,9 @@ Browser tests use isolated profiles at port 4173 with synthetic data, separate f
 Read [frontend conventions](FRONTEND_CONVENTIONS.md), the [SDLC pack](docs/software-design/yubu-visual-canvas/README.md), and [implementation progress](docs/software-design/yubu-visual-canvas/implementation-progress.md). Work is split into local tickets and stacked feature branches; each branch's focused diff is against its predecessor. The final branch includes the complete local candidate.
 
 Original prototype work was preserved in commit `7ca6212` before replacement. No user documents were reset or migrated from an invented legacy format.
+
+### Editable template library
+
+Choose **Explore templates** from Home or **Templates** in the editor. Preview/search 19 local templates, create an independent board, or add a template to the current board as one undo step. Cloud/BPMN/attributed/floor-plan templates remain follow-on design; included scenes are original and fully editable.
+
+Template content is versioned in `src/features/templates`. After an intentional seed update, run `npm run templates:manifest` using the project Node version and review the regenerated SHA-256 manifest alongside the scene changes. Run unit and browser checks before shipping. See [template implementation evidence](docs/software-design/yubu-visual-canvas/template-library/implementation-progress.md).

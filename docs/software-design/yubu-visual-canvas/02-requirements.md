@@ -70,4 +70,4 @@ The library portion of REQ-13 is now specified by [ICON-REQ-01–08 and ICON-BR-
 
 ## Proposed template-library refinement
 
-REQ-10 remains the implemented four-starter baseline. [TPL-REQ-01–07 and TPL-BR-01–04](template-library/design.md) propose expanded discovery/preview, independent editable creation and explicit insert-into-board behavior. Specialist templates refine the relevant REQ-13 scope without marking BPMN or other new engines implemented. Icon and template namespaces are separate; symbol-based template portability inherits ICON contracts rather than defining another symbol format.
+REQ-10 remains the implemented four-starter baseline. [TPL-REQ-01–07 and TPL-BR-01–04](template-library/design.md) now specify implemented stage-A discovery/preview, independent editable creation and explicit insert-into-board behavior; symbol/specialist stages remain proposals. Specialist templates refine the relevant REQ-13 scope without marking BPMN or other new engines implemented. Icon and template namespaces are separate; symbol-based template portability inherits ICON contracts rather than defining another symbol format.

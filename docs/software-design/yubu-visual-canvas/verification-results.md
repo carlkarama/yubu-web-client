@@ -48,3 +48,7 @@ The local candidate is available for review and personal evaluation. R2 collabor
 ## Visual evidence
 
 [Home](verification/yubu-library.png) · [Mixed canvas editor](verification/yubu-editor.png) · [Built local preview](verification/yubu-live-preview.png)
+
+## Template first-usable-release follow-on
+
+The integrated candidate now includes 19 editable templates, gallery/detail previews and atomic insertion/undo. [Template implementation evidence](template-library/implementation-progress.md) records 30 unit passes, 42 existing browser regressions, 21 expanded template checks across three engines and the reference benchmark. Counts combine separate runs without counting overlapping template tests twice. Manual/native-browser/UAT/hosting gates remain; no new icon catalog, schema migration, push or deployment is claimed.

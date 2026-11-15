@@ -76,4 +76,4 @@ REQ-13's library sub-scope → ICON-OBJ-01 → ICON-REQ-01–08 → ICON-CT-01�
 
 ## Proposed template handoff
 
-REQ-10 expansion / relevant REQ-13 specialty → TPL-OBJ-01 → TPL-REQ-01–07 → TPL-CT-01/02 → YUBU-113–117 → TPL-TEST-01–07 is recorded in the [template traceability](template-library/delivery-and-verification.md#traceability-and-readiness). Decision/risk definitions live in template design under TPL namespaces. Begin YUBU-113 with existing seeds when implementation is requested; audit specialist capabilities/content separately and preserve icon dependencies.
+REQ-10 expansion / relevant REQ-13 specialty → TPL-OBJ-01 → TPL-REQ-01–07 → TPL-CT-01/02 → YUBU-113–117 → TPL-TEST-01–07 is recorded in the [template traceability](template-library/delivery-and-verification.md#traceability-and-readiness). Decision/risk definitions live in template design under TPL namespaces. YUBU-113/114/115 are implemented; read template-library/implementation-progress.md for evidence and remaining release gates. Continue specialist discovery separately and preserve icon dependencies.

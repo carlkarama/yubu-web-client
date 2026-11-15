@@ -13,3 +13,5 @@ Tests assert geometry, identity/reference integrity, transactional saving, recov
 Storage serializes raster bytes before opening an IndexedDB transaction and reconstructs Blob assets at its boundary. Earlier Blob-backed records remain readable. SVG artwork and hit regions memoize by element/endpoint identity so a single drag does not rerender every object.
 
 Construct Zod schemas through `shared/lib/schemaValidation.ts`. It configures interpreted validation before schema creation so the app does not probe dynamic evaluation under its strict content policy.
+
+Templates own the searchable catalog, original seed layouts, SHA-256 content manifest, previews and gallery. Board creation uses the existing document repository; editor insertion uses a pure merge command. Previews share SceneArtwork. Session history retains scene plus assets so insertion/image undo does not leave an unrelated asset subset.

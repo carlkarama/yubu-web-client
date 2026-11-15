@@ -33,3 +33,7 @@ Fresh lockfile install, TypeScript/build, lint, 21 unit tests and 42 browser sce
 WORK-01–06 are implemented. WORK-07 has automated evidence, notices/CSP defaults and recovery guidance; formal manual/native-browser/hosting gates remain. WORK-08/09 await DEC-04 before R2 implementation; later capabilities remain deferred.
 
 Next: review the candidate against UAT-A/B/C and resolve the documented release gates. Do not restart WORK-01 or treat this record as a production deployment/sign-off.
+
+## Template first-usable-release follow-on
+
+The integrated candidate now includes 19 editable templates, gallery/detail previews and atomic insertion/undo. [Template implementation evidence](template-library/implementation-progress.md) records 30 unit passes, 42 existing browser regressions, 21 expanded template checks across three engines and the reference benchmark. Counts combine separate runs without counting overlapping template tests twice. Manual/native-browser/UAT/hosting gates remain; no new icon catalog, schema migration, push or deployment is claimed.

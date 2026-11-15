@@ -54,6 +54,6 @@ Double-click/Enter focuses the selected element's text in the properties panel. 
 
 See [library interactions and states](icon-library/requirements-and-experience.md#library-screen-and-states) for search, packs, in-use/recent/favorite symbols, keyboard/drag/click insertion, labeling and error behavior. This extends the existing editor rather than replacing its tools; it is not implemented UI.
 
-## Proposed template discovery and use
+## Implemented stage-A template discovery and use
 
 [Template screen flow](template-library/design.md#screen-flow-and-states) extends Home and the editor resources panel with a gallery, detail preview, tags and related templates. New board is primary; Add to current board is explicit and undoable. Cancel/error preserves existing work. Reference paywalls/AI shortcuts are not feature requirements.

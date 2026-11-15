@@ -42,4 +42,4 @@ Collect app/browser version, fixture, timestamps, screenshots/output files, elap
 
 ## Proposed expanded-template verification
 
-[TPL-TEST-01–07](template-library/delivery-and-verification.md#planned-verification--not-executed) add gallery/detail, duplicate-safe create, atomic insertion/undo, content/preview fidelity, symbol compatibility and keyboard checks. These checks are planned; existing TEST-10 evidence covers only the current starters. Carl's template UAT and existing release gates must be executed for the selected expanded set.
+[TPL-TEST-01–07](template-library/delivery-and-verification.md#planned-verification--not-executed) add gallery/detail, duplicate-safe create, atomic insertion/undo, content/preview fidelity, symbol compatibility and keyboard checks. Execution status is now in template-library/implementation-progress.md; existing TEST-10 evidence alone covers only the original starters. Carl's template UAT and existing release gates must be executed for the selected expanded set.

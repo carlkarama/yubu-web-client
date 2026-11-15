@@ -34,4 +34,4 @@ The library portion of WORK-10 / REQ-13 is refined by [YUBU-106–112](icon-libr
 
 ## Proposed template epic
 
-[YUBU-113–117](template-library/delivery-and-verification.md#ticket-sequence) cover expanded gallery, original templates, insertion, specialist discovery and verification. Existing REQ-10/WORK-05 stay implemented; new capabilities remain proposals. YUBU-113 can start using current seeds independently of icon schema work. Detailed branch names live in each ticket; further specialist content/engine work needs separate tickets from the audit outputs.
+[YUBU-113–117](template-library/delivery-and-verification.md#ticket-sequence) cover expanded gallery, original templates, insertion, specialist discovery and verification. Existing REQ-10/WORK-05 stay implemented; stage-A gallery, original content and insertion are now implemented independently of icon schema work. See template-library/implementation-progress.md for status/evidence; provider/specialist content remains discovery. Detailed branch names live in each ticket; further specialist content/engine work needs separate tickets from the audit outputs.

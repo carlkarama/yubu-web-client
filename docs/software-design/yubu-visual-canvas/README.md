@@ -1,6 +1,6 @@
 # Yubu visual canvas — design and implementation pack
 
-Version 1.3 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
+Version 1.4 · 15 November 2026 (Australia/Melbourne) · Local R1 candidate implemented; formal release acceptance remains pending.
 
 Yubu combines diagrams and brainstorming on one personal canvas, with local saving first and team collaboration reserved for R2. The user authorized R1 implementation from this pack and requested feature-owned frontend code, multiple focused commits, and ticket-sized feature branches.
 
@@ -36,4 +36,4 @@ Carl subsequently requested a planning map for placeable diagram icons, using Lu
 
 ## Proposed template-library extension
 
-Carl also requested templates using three additional reference screenshots. The [template-library pack](template-library/README.md) specifies an expanded gallery/detail preview, editable new-board creation and explicit insertion into an existing board. Its [inventory](template-library/catalogue.csv) retains the four implemented starters and proposes 25 additions. YUBU-113–117 separate gallery, original content, insertion, specialist discovery and verification; YUBU-113 is ready on current starters once implementation is requested. Symbol-based scenes depend on the icon extension; generic scenes do not. No expanded template behavior is implemented by this documentation.
+Carl also requested templates using three additional reference screenshots. The [template-library pack](template-library/README.md) specifies an expanded gallery/detail preview, editable new-board creation and explicit insertion into an existing board. Its [inventory](template-library/catalogue.csv) retains the four implemented starters and proposes 25 additions. YUBU-113–117 separate gallery, original content, insertion, specialist discovery and verification; YUBU-113/114/115 now deliver 19 editable stage-A templates; YUBU-116 retains specialist discovery and YUBU-117 records verification/manual gates. Symbol-based scenes depend on the icon extension; generic scenes do not. The [implementation record](template-library/implementation-progress.md) distinguishes delivered behavior, executed checks and later specialist scope.

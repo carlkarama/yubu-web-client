@@ -1,30 +1,30 @@
-template_id,proposed_name,category,evidence,proposed_stage,dependency_or_limitation
-blank,Blank canvas,general,existing,A,none
-flowchart,Map a process,process,existing,A,none
-brainstorm,Gather your ideas,brainstorming,existing,A,none
-mixed,Plan something great,planning,existing,A,none
-org-chart,Org chart,diagramming,screenshot,A,fixed editable layout; no automatic org engine
-concept-map,Concept map,diagramming,screenshot,A,generic nodes/connectors
-mind-map,Mind map,brainstorming,screenshot,A,fixed layout; no auto-layout
-ela-mind-map,ELA mind map,education,screenshot,A,original educational placeholders
-scamper,SCAMPER,brainstorming,screenshot,A,original prompts and seven editable sections
-venn-two-set,Two-set Venn diagram,analysis,screenshot,A,editable translucent ellipses and labels
-mobile-wireframe,Mobile wireframe,design,screenshot,A,static editable shapes; no interactive widgets
-journey-five-stage,5-stage user journey map,design,screenshot,A,static grid and notes; no table engine
-ai-readiness,AI readiness workshop,analysis,screenshot-family,A,unscored original worksheet
-fishbone,Root cause analysis fishbone,analysis,screenshot,A,editable nodes/connectors
-systems-overview,Company systems overview,architecture,screenshot,A,generic original system nodes
-process-swimlane,Business process swimlane,process,screenshot-related-family,A,flat labelled bands; not BPMN
-infographic-layout,Infographic layout,layouts,screenshot-family,A,original neutral placeholder text; no health guidance
-sales-career-path,Software sales career path,planning,screenshot-related-family,A,original example; not career advice
-retrospective,Team retrospective,brainstorming,recommended,A,original generic retrospective
-ai-workflow,AI workflow,architecture,recommended,B,YUBU-107/108 reviewed generic AI symbols
-aws-web-app,AWS web application,architecture,recommended,B,YUBU-110 reviewed AWS definitions
-gcp-web-app,Google Cloud web application,architecture,recommended,B,YUBU-111 reviewed GCP definitions
-single-org-architecture,Single-organization application architecture,architecture,screenshot-family,B,Salesforce/reference identity and asset review; original layout
-bpmn-process,BPMN process flow,process,screenshot,C,notation subset and lane/flow editor discovery
-bpmn-choreography,BPMN choreography,process,screenshot,C,participant/message/flow model discovery
-bpmn-collaboration,BPMN collaboration,process,screenshot-related-family,C,participant/pool/message model discovery
-bpmn-manufacturing,BPMN manufacturing collaboration,process,screenshot-related-family,C,notation and original manufacturing example review
-speedboat,Speedboat retrospective,brainstorming,screenshot-attributed,C,method/source/attribution review; no copied Luke Hohmann artwork
-event-floor-plan,Event floor plan,layouts,screenshot,C,wall/furniture/scale/snapping discovery; no safety compliance claim
+template_id,proposed_name,category,evidence,proposed_stage,dependency_or_limitation,implementation_status
+blank,Blank canvas,general,existing,A,none,implemented-stage-a
+flowchart,Map a process,process,existing,A,none,implemented-stage-a
+brainstorm,Gather your ideas,brainstorming,existing,A,none,implemented-stage-a
+mixed,Plan something great,planning,existing,A,none,implemented-stage-a
+org-chart,Org chart,diagramming,screenshot,A,fixed editable layout; no automatic org engine,implemented-stage-a
+concept-map,Concept map,diagramming,screenshot,A,generic nodes/connectors,implemented-stage-a
+mind-map,Mind map,brainstorming,screenshot,A,fixed layout; no auto-layout,implemented-stage-a
+ela-mind-map,ELA mind map,education,screenshot,A,original educational placeholders,implemented-stage-a
+scamper,SCAMPER,brainstorming,screenshot,A,original prompts and seven editable sections,implemented-stage-a
+venn-two-set,Two-set Venn diagram,analysis,screenshot,A,editable translucent ellipses and labels,implemented-stage-a
+mobile-wireframe,Mobile wireframe,design,screenshot,A,static editable shapes; no interactive widgets,implemented-stage-a
+journey-five-stage,5-stage user journey map,design,screenshot,A,static grid and notes; no table engine,implemented-stage-a
+ai-readiness,AI readiness workshop,analysis,screenshot-family,A,unscored original worksheet,implemented-stage-a
+fishbone,Root cause analysis fishbone,analysis,screenshot,A,editable nodes/connectors,implemented-stage-a
+systems-overview,Company systems overview,architecture,screenshot,A,generic original system nodes,implemented-stage-a
+process-swimlane,Business process swimlane,process,screenshot-related-family,A,flat labelled bands; not BPMN,implemented-stage-a
+infographic-layout,Infographic layout,layouts,screenshot-family,A,original neutral placeholder text; no health guidance,implemented-stage-a
+sales-career-path,Software sales career path,planning,screenshot-related-family,A,original example; not career advice,implemented-stage-a
+retrospective,Team retrospective,brainstorming,recommended,A,original generic retrospective,implemented-stage-a
+ai-workflow,AI workflow,architecture,recommended,B,YUBU-107/108 reviewed generic AI symbols,deferred-see-specialist-capability-audit
+aws-web-app,AWS web application,architecture,recommended,B,YUBU-110 reviewed AWS definitions,deferred-see-specialist-capability-audit
+gcp-web-app,Google Cloud web application,architecture,recommended,B,YUBU-111 reviewed GCP definitions,deferred-see-specialist-capability-audit
+single-org-architecture,Single-organization application architecture,architecture,screenshot-family,B,Salesforce/reference identity and asset review; original layout,deferred-see-specialist-capability-audit
+bpmn-process,BPMN process flow,process,screenshot,C,notation subset and lane/flow editor discovery,deferred-see-specialist-capability-audit
+bpmn-choreography,BPMN choreography,process,screenshot,C,participant/message/flow model discovery,deferred-see-specialist-capability-audit
+bpmn-collaboration,BPMN collaboration,process,screenshot-related-family,C,participant/pool/message model discovery,deferred-see-specialist-capability-audit
+bpmn-manufacturing,BPMN manufacturing collaboration,process,screenshot-related-family,C,notation and original manufacturing example review,deferred-see-specialist-capability-audit
+speedboat,Speedboat retrospective,brainstorming,screenshot-attributed,C,method/source/attribution review; no copied Luke Hohmann artwork,deferred-see-specialist-capability-audit
+event-floor-plan,Event floor plan,layouts,screenshot,C,wall/furniture/scale/snapping discovery; no safety compliance claim,deferred-see-specialist-capability-audit

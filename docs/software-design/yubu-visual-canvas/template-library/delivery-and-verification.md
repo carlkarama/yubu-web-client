@@ -2,19 +2,19 @@
 
 ## Ticket sequence
 
-Templates are a separate epic linked to the icon plan. Documentation branch: `feat/yubu-template-library-specification`. Proposed implementation branches live in the individual tickets; none are created merely by this plan. Do not combine all template work into an epic-sized branch.
+Templates are a separate epic linked to the icon plan. Documentation branch: `feat/yubu-template-library-specification`. Five actual ticket branches now exist; the [implementation record](implementation-progress.md) gives checkpoints, results and pending gates. Do not combine all template work into an epic-sized branch.
 
 | Ticket | Result | Readiness / dependencies | Requirements / verification |
 |---|---|---|---|
-| [YUBU-113](../tickets/YUBU-113.md) | Browse and preview existing starters through the expanded gallery | Ready when implementation is requested; None; use current four schema-1 seeds | TPL-REQ-01/02/03/07; TPL-TEST-01/02/03/07 |
-| [YUBU-114](../tickets/YUBU-114.md) | Author stage-A editable template scenes | Ready for original content authoring; integration follows YUBU-113; Existing primitives; YUBU-113 for gallery integration | TPL-REQ-05; TPL-TEST-05 |
-| [YUBU-115](../tickets/YUBU-115.md) | Add an explicit insert-into-current-board workflow | Dependency pending: seed contract; asset-aware history discovery; YUBU-113 seed contract; YUBU-107 for symbol cases | TPL-REQ-04/06; TPL-TEST-04/06 |
-| [YUBU-116](../tickets/YUBU-116.md) | Resolve specialist notation, provider and attributed content dependencies | Ready: bounded discovery; specialized publication is not ready; Screenshots/catalog; relevant icon tickets for provider evidence | TPL-REQ-05/06; TPL-TEST-05/06 |
-| [YUBU-117](../tickets/YUBU-117.md) | Verify template creation, insertion and portable recovery | Dependency pending: selected implementation/content tickets; YUBU-113/114 and chosen YUBU-115/116 outcomes | TPL-REQ-01–07; TPL-TEST-01–07 |
+| [YUBU-113](../tickets/YUBU-113.md) | Browse and preview existing starters through the expanded gallery | Implemented stage A; manual UAT pending | TPL-REQ-01/02/03/07; TPL-TEST-01/02/03/07 |
+| [YUBU-114](../tickets/YUBU-114.md) | Author stage-A editable template scenes | Implemented: 15 original additions; content acceptance pending | TPL-REQ-05; TPL-TEST-05 |
+| [YUBU-115](../tickets/YUBU-115.md) | Add an explicit insert-into-current-board workflow | Implemented for stage A; symbol cases depend on YUBU-107 | TPL-REQ-04/06; TPL-TEST-04/06 |
+| [YUBU-116](../tickets/YUBU-116.md) | Resolve specialist notation, provider and attributed content dependencies | Audit recorded; specialist fixtures still discovery; source/icon dependencies remain | TPL-REQ-05/06; TPL-TEST-05/06 |
+| [YUBU-117](../tickets/YUBU-117.md) | Verify template creation, insertion and portable recovery | Automated stage-A checks pass; manual release gates pending | TPL-REQ-01–07; TPL-TEST-01–07 |
 
-First ready implementation slice: YUBU-113 on existing starters, once implementation is requested. Original stage-A authoring and specialist audit have independent useful work. Specialist publication remains discovery until capability/source contracts are resolved; follow-on tickets must preserve all CSV families and explicitly disposition included/deferred/excluded content. Carl chooses final release breadth; technical/content review ownership is unassigned. No schedule or cost estimates are invented.
+Stage-A implementation is delivered; read implementation-progress.md for evidence. Next useful work is Carl’s content/UAT review and retained specialist/icon discovery. Specialist publication remains discovery until capability/source contracts are resolved; follow-on tickets must preserve all CSV families and explicitly disposition included/deferred/excluded content. Carl chooses final release breadth; technical/content review ownership is unassigned. No schedule or cost estimates are invented.
 
-## Planned verification — not executed
+## Verification matrix — execution tracked separately
 
 | ID | Scenario | Expected evidence |
 |---|---|---|
@@ -50,6 +50,6 @@ Maintenance: version any seed/description/thumbnail change; regenerate preview a
 | TPL-OBJ-01 | TPL-REQ-05 | Catalog/source rubric; TPL-BR-04 | YUBU-114/116/117 | TPL-TEST-05 |
 | TPL-OBJ-01 | TPL-REQ-04/06 | TPL-BR-01/03; TPL-CT-02; icon portability | YUBU-115/116/117 | TPL-TEST-04/06 |
 
-Read catalog→design→chosen ticket. Stage-A contracts are ready to begin under the proposed defaults; source-attributed/specialist examples need the named discovery, and stage-B symbol delivery depends on icon implementation. All stage/UX choices remain proposals rather than user approval of detailed behavior. TPL-DEC-01–03 and TPL-RISK-01–04 are defined in design.md; no duplicate registers with competing rules. Documentation coverage does not establish implemented or release-ready templates.
+Read catalog→design→chosen ticket. Stage-A code is implemented and automated checks pass; source-attributed/specialist examples need the named discovery, and stage-B symbol delivery depends on icon implementation. Routine stage-A engineering defaults were selected during authorized implementation; later stage choices remain proposals and user acceptance remains pending. TPL-DEC-01–03 and TPL-RISK-01–04 are defined in design.md; no duplicate registers with competing rules. Documentation coverage does not establish implemented or release-ready templates.
 
-Documentation validation executed 15 November 2026: 29 unique inventory IDs (four existing, 25 proposed additions), 128 local Markdown file links resolve across the combined pack, and whitespace diff check passed. No expanded-template application tests were run: this is a documentation-only change.
+Documentation validation executed 15 November 2026: 29 unique inventory IDs (four existing, 25 proposed additions), 128 local Markdown file links resolve across the combined pack, and whitespace diff check passed. That was the planning baseline; subsequent executed application checks are recorded in implementation-progress.md.
