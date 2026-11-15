@@ -24,6 +24,8 @@ R1 must include shapes, attached connectors, sticky notes, freehand strokes, tex
 
 ## Status and first work
 
+Active build: [implementation progress and ticket branches](implementation-progress.md). The proposal below is the original planning baseline; use the progress record for actual execution status.
+
 Confirmed: combined canvas, personal local-first release, later team collaboration, existing project as candidate foundation. All detailed feature boundaries and numerical targets below are proposals. Carl is the product decision owner; engineering, testing and operational owners are unassigned.
 
 **First ready implementation slice: WORK-01**, a versioned document model, validation and local storage repository, independent of the canvas library. **First discovery slice: WORK-02**, a bounded engine comparison. Editor integration waits for DEC-01. No full-project readiness or production readiness is claimed.
