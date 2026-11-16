@@ -3,6 +3,7 @@ import { useAppearance } from '../../appearance/useAppearance';
 import { Minus, Plus, Maximize, MousePointer2 } from 'lucide-react';
 import type { Scene, BoardElement } from '../../documents/domain/document';
 import { SceneHitAreas } from './SceneHitAreas';
+import { InlineNoteEditor } from './InlineNoteEditor';
 import { SceneArtwork } from './SceneArtwork';
 import {
   fitCamera,
@@ -48,6 +49,8 @@ type Props = {
   commit: (scene: Scene) => void;
   assetUrls: Record<string, string>;
   onEdit: () => void;
+  onNoteTextChange: (id: string, text: string) => void;
+  onEndNoteTyping: () => void;
   onMessage: (message: string) => void;
   onViewportCenter?: (point: Point) => void;
 };
@@ -61,11 +64,33 @@ export function CanvasSurface({
   commit,
   assetUrls,
   onEdit,
+  onNoteTextChange,
+  onEndNoteTyping,
   onMessage,
   onViewportCenter,
 }: Props) {
   const { resolved } = useAppearance();
   const svg = useRef<SVGSVGElement>(null);
+  const [noteEditor, setNoteEditor] = useState<{ id: string; selectText: boolean } | null>(null);
+  const editingNote =
+    !readOnly && tool === 'select' && selected.length === 1 && selected[0] === noteEditor?.id
+      ? scene.elements.find(
+          (element): element is Extract<BoardElement, { kind: 'note' }> =>
+            element.id === noteEditor.id && element.kind === 'note',
+        )
+      : undefined;
+  const editSelected = () => {
+    const note =
+      selected.length === 1 &&
+      scene.elements.find((element) => element.id === selected[0] && element.kind === 'note');
+    if (note && !readOnly) setNoteEditor({ id: note.id, selectText: false });
+    else onEdit();
+  };
+  const finishNote = (focusCanvas = false) => {
+    setNoteEditor(null);
+    onEndNoteTyping();
+    if (focusCanvas) requestAnimationFrame(() => svg.current?.focus());
+  };
   const [camera, setCamera] = useState<Camera>({ x: 70, y: 70, zoom: 1 });
   const [size, setSize] = useState({ width: 1000, height: 700 });
   useEffect(() => {
@@ -108,6 +133,7 @@ export function CanvasSurface({
     const el = svg.current;
     if (!el) return;
     const wheel = (event: WheelEvent) => {
+      if (event.target instanceof Element && event.target.closest('.inline-note-input')) return;
       event.preventDefault();
       const r = el.getBoundingClientRect();
       setCamera((c) => {
@@ -354,7 +380,16 @@ export function CanvasSurface({
       if (g.mode === 'create') {
         setSelected(g.ids);
         setTool('select');
+        if (g.element?.kind === 'note') setNoteEditor({ id: g.element.id, selectText: true });
       }
+    } else if (
+      g.mode === 'move' &&
+      !g.moved &&
+      !e.shiftKey &&
+      g.ids.length === 1 &&
+      scene.elements.some((element) => element.id === g.ids[0] && element.kind === 'note')
+    ) {
+      setNoteEditor({ id: g.ids[0], selectText: false });
     }
     setPreview(null);
     setMarquee(null);
@@ -391,7 +426,7 @@ export function CanvasSurface({
         onPointerUp={up}
         onPointerCancel={cancel}
         onDoubleClick={() => {
-          if (tool === 'select' && selected.length === 1) onEdit();
+          if (tool === 'select' && selected.length === 1) editSelected();
         }}
         onKeyDown={(e) => {
           delete e.currentTarget.dataset.pointerFocus;
@@ -450,7 +485,7 @@ export function CanvasSurface({
             cancel();
             setTool('select');
           }
-          if (e.key === 'Enter') onEdit();
+          if (e.key === 'Enter') editSelected();
         }}
         onKeyUp={(e) => {
           if (e.key === ' ') space.current = false;
@@ -476,6 +511,15 @@ export function CanvasSurface({
         <g transform={`translate(${camera.x} ${camera.y}) scale(${camera.zoom})`}>
           <SceneArtwork scene={shown} assetUrls={assetUrls} appearance={resolved} />
           <SceneHitAreas scene={shown} selected={selected} readOnly={readOnly} zoom={camera.zoom} />
+          {editingNote && (
+            <InlineNoteEditor
+              key={editingNote.id}
+              note={editingNote}
+              selectText={noteEditor?.selectText ?? false}
+              onChange={(text) => onNoteTextChange(editingNote.id, text)}
+              onFinish={finishNote}
+            />
+          )}
           {marquee && (
             <rect
               {...marquee}

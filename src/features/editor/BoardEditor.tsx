@@ -32,7 +32,7 @@ import {
 import { ShapeLibrary } from './components/ShapeLibrary';
 import { TemplateGallery } from '../templates/TemplateGallery';
 import { insertTemplate } from '../templates/insertTemplate';
-import { sceneBounds, type Point } from './sceneCommands';
+import { sceneBounds, wrapText, type Point } from './sceneCommands';
 import type { BoardFile } from '../documents/domain/document';
 import { readRaster } from '../documents/storage/rasterAssets';
 import { useBoardSession } from './hooks/useBoardSession';
@@ -374,6 +374,30 @@ export function BoardEditor({
           commit={session.commit}
           assetUrls={assetUrls}
           onViewportCenter={onViewportCenter}
+          onNoteTextChange={(id, text) => {
+            session.commit(
+              {
+                ...session.scene,
+                elements: session.scene.elements.map((element) =>
+                  element.id === id && element.kind === 'note'
+                    ? {
+                        ...element,
+                        text,
+                        height: Math.max(
+                          element.height,
+                          wrapText(text, element.width, element.style.fontSize).length *
+                            element.style.fontSize *
+                            1.4 +
+                            20,
+                        ),
+                      }
+                    : element,
+                ),
+              },
+              `note-text:${id}`,
+            );
+          }}
+          onEndNoteTyping={session.endTyping}
           onEdit={() => {
             setPanel(true);
             setTimeout(() => textRef.current?.focus(), 0);
