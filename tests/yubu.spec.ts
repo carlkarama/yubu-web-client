@@ -540,3 +540,47 @@ test('engine qualification retains diagrams, notes, drawings and images on one c
   await page.reload();
   await expect(page.getByRole('listitem')).toHaveCount(62);
 });
+
+test('toolbar duplicates notes and whole groups with properties hidden, preserving history and saving', async ({
+  page,
+}) => {
+  await blank(page);
+  const duplicate = page.getByRole('button', { name: 'Duplicate elements', exact: true });
+  await expect(duplicate).toBeDisabled();
+  await add(page, 'note', 'Keep this idea');
+  await page.getByRole('button', { name: 'Hide properties', exact: true }).click();
+  await duplicate.click();
+  const first = (await backup(page)).content.document.scene;
+  expect(first.elements).toHaveLength(2);
+  const [original, copy] = first.elements;
+  expect(copy).toMatchObject({
+    kind: 'note',
+    text: 'Keep this idea',
+    x: original.x + 32,
+    y: original.y + 32,
+  });
+  expect(copy.id).not.toBe(original.id);
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  expect((await backup(page)).content.document.scene.elements).toHaveLength(1);
+  await page.getByRole('button', { name: 'Redo', exact: true }).click();
+  await page.getByRole('button', { name: 'Show properties', exact: true }).click();
+  await page.getByRole('button', { name: 'Select all', exact: true }).click();
+  await page.getByRole('button', { name: 'Group selection', exact: true }).click();
+  await page.getByRole('listitem').filter({ hasText: 'Group' }).click();
+  await page.getByRole('button', { name: 'Hide properties', exact: true }).click();
+  await duplicate.click();
+  const grouped = (await backup(page)).content.document.scene;
+  expect(grouped.elements).toHaveLength(6);
+  const frames = grouped.elements.filter((e) => e.kind === 'frame');
+  expect(frames).toHaveLength(2);
+  for (const frame of frames)
+    expect(grouped.elements.filter((e) => e.parentFrameId === frame.id)).toHaveLength(2);
+  expect(new Set(grouped.elements.map((e) => e.id)).size).toBe(6);
+  await saved(page);
+  await page.reload();
+  expect((await backup(page)).content.document.scene).toEqual(grouped);
+  await page.getByRole('application').focus();
+  await page.keyboard.press('Control+a');
+  await page.keyboard.press('Control+d');
+  expect((await backup(page)).content.document.scene.elements).toHaveLength(12);
+});

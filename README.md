@@ -19,6 +19,7 @@ Open [Yubu](http://127.0.0.1:5173). The development command uses a fixed port be
 - Mix shapes, attached connectors, sticky notes, plain text, freehand strokes and local raster images on one canvas.
 - Click a sticky note to type directly inside it. Enter adds a line; click outside, Escape or Ctrl/Cmd+Enter finishes editing. New notes are ready to type immediately; edits autosave and support undo/redo.
 - Select, group, align, distribute, resize, duplicate and undo/redo; use the element list and properties with your keyboard.
+- Duplicate selected elements with the copy button beside Undo/Redo or Ctrl/Cmd+D while the canvas is focused. Copies appear in front with a small offset; selected groups include their contents and internal connectors.
 - Autosave locally, recover a checkpoint copy, download unsaved work after a storage failure, and protect against stale tabs.
 - Export editable `.yubu.json` backups or SVG/PNG images. Import always makes an independent copy.
 
