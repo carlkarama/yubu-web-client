@@ -128,14 +128,21 @@ export function moveSelection(scene: Scene, ids: string[], dx: number, dy: numbe
 }
 export function duplicateSelection(scene: Scene, ids: string[]): { scene: Scene; ids: string[] } {
   const selected = expandSelection(scene, ids);
+  const topIndex = Math.max(
+    0,
+    ...scene.elements.map((e) => e.zIndex),
+    ...scene.connectors.map((c) => c.zIndex),
+  );
   const mapping = new Map(
     scene.elements.filter((e) => selected.has(e.id)).map((e) => [e.id, crypto.randomUUID()]),
   );
   const elements = scene.elements
     .filter((e) => selected.has(e.id))
-    .map((e) => ({
+    .sort((a, b) => a.zIndex - b.zIndex || a.id.localeCompare(b.id))
+    .map((e, index) => ({
       ...e,
       id: mapping.get(e.id) ?? e.id,
+      zIndex: topIndex + index + 1,
       x: e.x + 32,
       y: e.y + 32,
       parentFrameId: e.parentFrameId ? (mapping.get(e.parentFrameId) ?? null) : null,

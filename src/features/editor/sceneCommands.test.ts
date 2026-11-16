@@ -38,6 +38,10 @@ describe('canonical scene engine', () => {
     );
     expect(both.scene.connectors).toHaveLength(2);
     expect(both.scene.connectors[1].sourceId).not.toBe(s.elements[0].id);
+    const copies = both.scene.elements.filter((e) => both.ids.includes(e.id));
+    expect(Math.min(...copies.map((e) => e.zIndex))).toBeGreaterThan(
+      Math.max(...s.elements.map((e) => e.zIndex)),
+    );
     expect(validateScene(both.scene, [])).toBeTruthy();
   });
   it('groups without moving children and moves a group as one unit', () => {
