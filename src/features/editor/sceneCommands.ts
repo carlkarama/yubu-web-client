@@ -1,5 +1,6 @@
 import {
   defaultStyle,
+  isNativeSymbol,
   shapeNames,
   type BoardElement,
   type Connector,
@@ -58,7 +59,7 @@ export function makeElement(
     };
   if (kind === 'image') throw new Error('Create images with a validated raster asset');
   const shape = shapeNames.find((name) => name === kind) ?? 'rectangle';
-  const glyph = shape === 'person' || shape === 'ai-chip';
+  const glyph = isNativeSymbol(shape);
   const annotation = shape === 'line' || shape === 'bracket';
   return {
     ...base,

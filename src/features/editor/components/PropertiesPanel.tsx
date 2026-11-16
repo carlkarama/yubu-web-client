@@ -12,7 +12,7 @@ import {
   Plus,
   Shapes,
 } from 'lucide-react';
-import { shapeNames } from '../../documents/domain/document';
+import { isNativeSymbol, shapeNames } from '../../documents/domain/document';
 import type { Scene, BoardElement, Style } from '../../documents/domain/document';
 import {
   alignSelection,
@@ -88,7 +88,7 @@ export function PropertiesPanel({
   };
   const isOutline =
     el?.kind === 'shape' &&
-    ['person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'].includes(el.shape);
+    (isNativeSymbol(el.shape) || ['line', 'bracket', 'dashed-rectangle'].includes(el.shape));
   const styleFields: ('fill' | 'stroke' | 'textColor')[] = isOutline
     ? ['stroke', 'textColor']
     : ['fill', 'stroke', 'textColor'];
@@ -417,6 +417,11 @@ export function PropertiesPanel({
               <option value="diamond">Diamond</option>
               <option value="person">Person</option>
               <option value="ai-chip">AI chip</option>
+              <option value="bank">Bank</option>
+              <option value="umbrella">Umbrella</option>
+              <option value="dollar-sign">Dollar sign</option>
+              <option value="dollar-coin">Dollar coin</option>
+              <option value="government-building">Government building</option>
               <option value="line">Line</option>
               <option value="bracket">Bracket</option>
               <option value="dashed-rectangle">Dashed rectangle</option>

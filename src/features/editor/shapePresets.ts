@@ -3,6 +3,11 @@ import type { BoardElement } from '../documents/domain/document';
 export const shapePresets = [
   { id: 'person', name: 'Person' },
   { id: 'ai-chip', name: 'AI chip' },
+  { id: 'bank', name: 'Bank' },
+  { id: 'umbrella', name: 'Umbrella' },
+  { id: 'dollar-sign', name: 'Dollar sign' },
+  { id: 'dollar-coin', name: 'Dollar coin' },
+  { id: 'government-building', name: 'Government building' },
   { id: 'line', name: 'Line' },
   { id: 'bracket', name: 'Bracket' },
   { id: 'dashed-rectangle', name: 'Dashed rectangle' },

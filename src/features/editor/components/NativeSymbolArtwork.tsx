@@ -65,8 +65,27 @@ export function NativeSymbolArtwork({
         stroke={s.stroke}
         strokeWidth={(s.strokeWidth * 100) / side}
       >
-        <circle cx="50" cy="28" r="15" />
-        <path d="M17 90 C17 57 83 57 83 90 Z" />
+        <g strokeLinecap="round" strokeLinejoin="round">
+          {e.shape === 'bank' ? (
+            <>
+              <path d="M10 32 L50 10 L90 32 Z M16 87 H84 M10 94 H90 M23 42 V77 M41 42 V77 M59 42 V77 M77 42 V77" />
+            </>
+          ) : e.shape === 'government-building' ? (
+            <path d="M50 6 V16 M29 36 A21 20 0 0 1 71 36 M23 36 H77 V46 H23 Z M12 46 H88 M18 46 V84 M34 46 V84 M50 46 V84 M66 46 V84 M82 46 V84 M9 86 H91 M5 94 H95" />
+          ) : e.shape === 'umbrella' ? (
+            <path d="M10 53 A40 40 0 0 1 90 53 Z M50 53 V80 C50 97 32 97 32 83" />
+          ) : e.shape === 'dollar-sign' || e.shape === 'dollar-coin' ? (
+            <>
+              {e.shape === 'dollar-coin' && <circle cx="50" cy="50" r="43" />}
+              <path d="M65 33 C60 22 34 24 34 39 C34 53 66 47 66 62 C66 77 40 80 33 67 M50 18 V83" />
+            </>
+          ) : (
+            <>
+              <circle cx="50" cy="28" r="15" />
+              <path d="M17 90 C17 57 83 57 83 90 Z" />
+            </>
+          )}
+        </g>
       </svg>
       <text
         fill={s.textColor}

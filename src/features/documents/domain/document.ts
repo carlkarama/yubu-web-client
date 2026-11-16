@@ -45,10 +45,21 @@ export const styleSchema = z
   })
   .strict();
 export const originalShapeNames = ['rectangle', 'ellipse', 'diamond'] as const;
-export const shapeNames = [
-  ...originalShapeNames,
+export const nativeSymbolNames = [
   'person',
   'ai-chip',
+  'bank',
+  'umbrella',
+  'dollar-sign',
+  'dollar-coin',
+  'government-building',
+] as const;
+export function isNativeSymbol(shape: string): boolean {
+  return nativeSymbolNames.some((name) => name === shape);
+}
+export const shapeNames = [
+  ...originalShapeNames,
+  ...nativeSymbolNames,
   'line',
   'bracket',
   'dashed-rectangle',

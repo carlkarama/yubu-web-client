@@ -1,4 +1,5 @@
 import { memo, useMemo } from 'react';
+import { isNativeSymbol } from '../../documents/domain/document';
 import type { Scene, BoardElement, Connector } from '../../documents/domain/document';
 import type { Appearance } from '../../appearance/appearance';
 import { NativeSymbolArtwork } from './NativeSymbolArtwork';
@@ -35,7 +36,7 @@ export const ElementArtwork = memo(function ElementArtwork({
       e.kind === 'stroke' ||
       e.kind === 'frame' ||
       (e.kind === 'shape' &&
-        ['person', 'ai-chip', 'line', 'bracket', 'dashed-rectangle'].includes(e.shape)),
+        (isNativeSymbol(e.shape) || ['line', 'bracket', 'dashed-rectangle'].includes(e.shape))),
   );
   const shapeProps = { fill: s.fill, stroke: s.stroke, strokeWidth: s.strokeWidth };
   if (e.kind === 'stroke')
@@ -51,7 +52,7 @@ export const ElementArtwork = memo(function ElementArtwork({
         />
       </g>
     );
-  if (e.kind === 'shape' && (e.shape === 'person' || e.shape === 'ai-chip'))
+  if (e.kind === 'shape' && isNativeSymbol(e.shape))
     return (
       <g transform={transform} opacity={s.opacity}>
         <NativeSymbolArtwork element={e} style={s} />
