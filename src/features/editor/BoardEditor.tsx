@@ -28,6 +28,7 @@ import {
   LayoutTemplate,
   Shapes,
   Cloud,
+  Copy,
 } from 'lucide-react';
 import { ShapeLibrary } from './components/ShapeLibrary';
 import { TemplateGallery } from '../templates/TemplateGallery';
@@ -249,6 +250,24 @@ export function BoardEditor({
         <div className="header-actions">
           <AppearanceControl />
           <div className="history-buttons">
+            <button
+              className="icon-button"
+              aria-label="Duplicate elements"
+              title="Duplicate selected elements (Ctrl/⌘ + D)"
+              disabled={
+                session.readOnly || !session.scene.elements.some((e) => selected.includes(e.id))
+              }
+              onClick={() => {
+                session.endTyping();
+                const next = duplicateSelection(session.scene, selected);
+                if (session.commit(next.scene)) {
+                  setSelected(next.ids);
+                  setTool('select');
+                }
+              }}
+            >
+              <Copy size={18} />
+            </button>
             <button
               className="icon-button"
               aria-label="Undo"
@@ -537,6 +556,10 @@ export function BoardEditor({
             <p>
               <span>Undo / redo</span>
               <kbd>⌘ / Ctrl Z · Shift Z</kbd>
+            </p>
+            <p>
+              <span>Duplicate selection</span>
+              <kbd>⌘ / Ctrl D</kbd>
             </p>
             <p>
               <span>Move selection</span>
