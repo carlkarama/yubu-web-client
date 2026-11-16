@@ -134,6 +134,7 @@ export function CanvasSurface({
   };
   function down(e: ReactPointerEvent<SVGSVGElement>) {
     if (e.button !== 0 && e.button !== 1) return;
+    e.currentTarget.dataset.pointerFocus = 'true';
     e.currentTarget.focus();
     const screen = local(e);
     const p = screenToWorld(screen, camera);
@@ -393,6 +394,7 @@ export function CanvasSurface({
           if (tool === 'select' && selected.length === 1) onEdit();
         }}
         onKeyDown={(e) => {
+          delete e.currentTarget.dataset.pointerFocus;
           if (tool === 'hand' && e.key.startsWith('Arrow')) {
             e.preventDefault();
             e.stopPropagation();
@@ -453,7 +455,8 @@ export function CanvasSurface({
         onKeyUp={(e) => {
           if (e.key === ' ') space.current = false;
         }}
-        onBlur={() => {
+        onBlur={(e) => {
+          delete e.currentTarget.dataset.pointerFocus;
           space.current = false;
         }}
       >

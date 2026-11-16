@@ -1037,7 +1037,11 @@ label + label {
   display: block;
   touch-action: none;
   user-select: none;
+  outline: none;
   outline-offset: -4px;
+}
+.canvas-surface:focus-visible:not([data-pointer-focus]) {
+  outline: 2px solid var(--accent-text);
 }
 .tool-hand {
   cursor: grab;
