@@ -130,15 +130,27 @@ test('native symbols are editable connectable undoable durable and portable', as
 }) => {
   await blank(page);
   await page.getByRole('combobox', { name: 'Appearance' }).selectOption('dark');
-  for (const shape of ['Person', 'AI chip', 'Line', 'Bracket', 'Dashed rectangle', 'Colored bar'])
+  for (const shape of [
+    'Person',
+    'AI chip',
+    'Bank',
+    'Umbrella',
+    'Dollar sign',
+    'Dollar coin',
+    'Government building',
+    'Line',
+    'Bracket',
+    'Dashed rectangle',
+    'Colored bar',
+  ])
     await add(page, shape);
-  await expect(page.getByRole('listitem')).toHaveCount(6);
+  await expect(page.getByRole('listitem')).toHaveCount(11);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
-  await expect(page.getByRole('listitem')).toHaveCount(5);
+  await expect(page.getByRole('listitem')).toHaveCount(10);
   await page.getByRole('button', { name: 'Redo', exact: true }).click();
   await saved(page);
   await page.reload();
-  await expect(page.getByRole('listitem')).toHaveCount(6);
+  await expect(page.getByRole('listitem')).toHaveCount(11);
   await page.getByText('Connect with keyboard', { exact: true }).click();
   const before = await backup(page);
   const person = before.file.document.scene.elements.find(
@@ -162,7 +174,7 @@ test('native symbols are editable connectable undoable durable and portable', as
     const picker = other.waitForEvent('filechooser');
     await other.getByRole('button', { name: 'Import board', exact: true }).click();
     await (await picker).setFiles(next.path);
-    await expect(other.getByRole('listitem')).toHaveCount(7);
+    await expect(other.getByRole('listitem')).toHaveCount(12);
     const imported = await backup(other);
     expect(
       imported.file.document.scene.elements
@@ -305,4 +317,48 @@ test('visual exports honor transparent light and dark backgrounds without changi
   }
   await saved(page);
   expect((await backup(page)).file.document.scene).toEqual(before.scene);
+});
+
+test('general-purpose symbols render distinct outline artwork in Noir and retain edited colors in SVG', async ({
+  page,
+}) => {
+  await blank(page);
+  await page.getByRole('combobox', { name: 'Appearance' }).selectOption('dark');
+  for (const name of ['Bank', 'Umbrella', 'Dollar sign', 'Dollar coin', 'Government building'])
+    await add(page, name);
+  const icons = page.locator('.canvas-surface svg[viewBox="0 0 100 100"]');
+  await expect(icons).toHaveCount(5);
+  for (const icon of await icons.all()) await expect(icon).toHaveAttribute('stroke', '#c4c4c4');
+  const paths = await icons.evaluateAll((nodes) =>
+    nodes.map((node) =>
+      [...node.querySelectorAll('path')].map((path) => path.getAttribute('d')).join(' '),
+    ),
+  );
+  expect(new Set(paths).size).toBe(4); // Dollar sign and coin intentionally share the dollar stroke.
+  await expect(icons.nth(3).locator('circle')).toHaveCount(1);
+  await page.getByLabel('Element width', { exact: true }).fill('180');
+  await page.getByRole('textbox', { name: 'Element text', exact: true }).fill('Public services');
+  await page.getByLabel('Border color', { exact: true }).fill('#ffbb55');
+  await page.getByLabel('Border color', { exact: true }).blur();
+  await expect(icons.last()).toHaveAttribute('stroke', '#ffbb55');
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
+  await page.getByRole('button', { name: /^SVG / }).click();
+  await page.getByLabel('Export background').selectOption('dark');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
+  const path = await (await pending).path();
+  if (!path) throw Error('SVG unavailable');
+  const svg = await readFile(path, 'utf8');
+  for (const artwork of paths) expect(svg).toContain(artwork);
+  expect(svg).toContain('#ffbb55');
+  expect(svg).toContain('Public services');
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  const data = (await backup(page)).file;
+  expect(data.document.scene.elements.at(-1)).toMatchObject({
+    kind: 'shape',
+    shape: 'government-building',
+    width: 180,
+    text: 'Public services',
+    style: { stroke: '#ffbb55' },
+  });
 });
