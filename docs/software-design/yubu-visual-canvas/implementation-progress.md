@@ -1,5 +1,9 @@
 # R1 implementation progress
 
+## Reference icons, shapes and emojis — 29 November 2026
+
+Added 32 missing pieces to the existing 13-entry native library, with search/categories, status and flow icons, layout shapes and editable emoji text. [Coverage and execution record](icon-library/reference-expansion.md) maps the eight references to reusable parts and records 45 unit passes, 42 browser passes across three engines, type/lint/build checks and visually inspected local preview. Original screenshot financial content is not copied into the app; sliders/grids are static diagram pieces. New shape names require this updated client; original v1 recovery behavior remains covered.
+
 Target: personal combined-canvas R1 plus supporting foundations. Implemented locally on 15 November 2026, Australia/Melbourne. Formal release acceptance remains pending the gates in [verification results](verification-results.md).
 
 ## Tickets and branch stack

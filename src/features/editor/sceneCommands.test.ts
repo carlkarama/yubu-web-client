@@ -92,3 +92,9 @@ it('keeps fitting words whole while wrapping narrow diagram labels', () => {
   expect(wrapText('Ready to build?', 100, 16)).toEqual(['Ready', 'to', 'build?']);
   expect(wrapText('abcdefghij', 60, 16)).toEqual(['abc', 'def', 'ghi', 'j']);
 });
+
+it('never splits flag pairs, skin tones or joined emojis when wrapping text', () => {
+  expect(wrapText('🇨🇳🇺🇸🇪🇺', 38, 16)).toEqual(['🇨🇳', '🇺🇸', '🇪🇺']);
+  expect(wrapText('👩🏽‍💻✅', 38, 16)).toEqual(['👩🏽‍💻', '✅']);
+  expect(wrapText('⚠️\n🇺🇬', 38, 16)).toEqual(['⚠️', '🇺🇬']);
+});
