@@ -21,7 +21,7 @@ Open [Yubu](http://127.0.0.1:5173). The development command uses a fixed port be
 - Select, group, align, distribute, resize, duplicate and undo/redo; use the element list and properties with your keyboard.
 - Duplicate selected elements with the copy button beside Undo/Redo or Ctrl/Cmd+D while the canvas is focused. Copies appear in front with a small offset; selected groups include their contents and internal connectors.
 - Autosave locally, recover a checkpoint copy, download unsaved work after a storage failure, and protect against stale tabs.
-- Export editable `.yubu.json` backups or SVG/PNG images. Import always makes an independent copy.
+- Save editable `.ybx` project files with **Save project** in the editor or the board's library menu. **Export** also offers `.ybx`, SVG and PNG. Project files include all referenced images; use **Import board** to reopen them as an independent copy. Older `.yubu.json` backups remain importable.
 
 Press the help button in the editor for shortcuts. With Pen selected and the canvas focused, Enter starts a stroke, arrows extend it and Enter finishes; Escape cancels. Pan supports space-drag and keyboard arrows. Full editing needs a window at least 1024 pixels wide; the library and export remain available on narrow screens.
 

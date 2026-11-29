@@ -12,7 +12,7 @@ import {
   writeDocument,
 } from '../features/documents/storage/localDocuments';
 import {
-  backupBlob,
+  downloadProjectFile,
   downloadBlob,
   importBackup,
   rawRecordBackup,
@@ -72,7 +72,7 @@ export function YubuApp() {
     location.hash = '';
   };
   const backup = useCallback(async (file: BoardFile) => {
-    downloadBlob(await backupBlob(file), `${file.document.name}.yubu.json`);
+    await downloadProjectFile(file);
     recordDiagnostic('backup_exported');
   }, []);
   const rawBackup = async (id: string) => {

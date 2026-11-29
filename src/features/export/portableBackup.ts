@@ -69,14 +69,17 @@ export async function backupBlob(file: BoardFile): Promise<Blob> {
     throw new DocumentError('VALIDATION', 'This backup exceeds the 20 MiB file limit.');
   return blob;
 }
+export async function downloadProjectFile(file: BoardFile): Promise<void> {
+  downloadBlob(await backupBlob(file), `${file.document.name}.ybx`);
+}
 export async function importBackup(blob: Blob): Promise<BoardFile> {
   if (blob.size > limits.file)
-    throw new DocumentError('VALIDATION', 'Choose a Yubu backup within 20 MiB.');
+    throw new DocumentError('VALIDATION', 'Choose a Yubu project or backup within 20 MiB.');
   let raw: unknown;
   try {
     raw = JSON.parse(await blob.text());
   } catch {
-    throw new DocumentError('VALIDATION', 'This is not a valid JSON backup.');
+    throw new DocumentError('VALIDATION', 'This is not a valid Yubu project or backup.');
   }
   if (
     raw &&

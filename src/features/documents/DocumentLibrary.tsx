@@ -186,7 +186,7 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
             </p>
             <button onClick={() => input.current?.click()}>
               <Upload size={14} />
-              Import a backup
+              Open project or backup
             </button>
           </div>
           <div className="profile">
@@ -437,7 +437,7 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
                               </button>
                               <button onClick={() => void action(() => onBackup(file))}>
                                 <Download size={14} />
-                                Download backup
+                                Save project (.ybx)
                               </button>
                               <button
                                 className="danger"
@@ -517,7 +517,7 @@ export function DocumentLibrary({ onOpen, onImport, onBackup, onRaw, onTemporary
         ref={input}
         hidden
         type="file"
-        accept=".json,.yubu.json,application/json"
+        accept=".ybx,.json,.yubu.json,application/json"
         onChange={(e) => {
           const file = e.target.files?.[0];
           e.target.value = '';

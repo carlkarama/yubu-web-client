@@ -29,6 +29,7 @@ import {
   Shapes,
   Cloud,
   Copy,
+  Save,
 } from 'lucide-react';
 import { ShapeLibrary } from './components/ShapeLibrary';
 import { TemplateGallery } from '../templates/TemplateGallery';
@@ -190,9 +191,9 @@ export function BoardEditor({
   const backup = async () => {
     try {
       await onBackup(session.file());
-      setMessage('Backup download started. Keep it somewhere safe.');
+      setMessage('Project download started (.ybx). Keep it somewhere safe.');
     } catch (e) {
-      session.setError(e instanceof Error ? e.message : 'Could not export backup');
+      session.setError(e instanceof Error ? e.message : 'Could not save project file');
     }
   };
   const home = async () => {
@@ -287,6 +288,14 @@ export function BoardEditor({
           </div>
           <button className="icon-button" aria-label="Keyboard help" onClick={() => setHelp(true)}>
             <HelpCircle size={18} />
+          </button>
+          <button
+            className="button secondary"
+            title="Download an editable .ybx project with images"
+            onClick={() => void backup()}
+          >
+            <Save size={15} />
+            Save project
           </button>
           <button className="button primary" onClick={() => onExport(session.file(), selected)}>
             <Download size={15} />

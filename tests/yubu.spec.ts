@@ -43,6 +43,9 @@ async function backup(page: Page) {
   const pending = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download', exact: true }).click();
   const download = await pending;
+  expect(download.suggestedFilename()).toBe(
+    `${await page.getByLabel('Board name', { exact: true }).inputValue()}.ybx`,
+  );
   const path = await download.path();
   if (!path) throw Error('No backup');
   const raw: unknown = JSON.parse(await readFile(path, 'utf8'));

@@ -4,7 +4,7 @@ import { Download, FileJson, Image, Check, ShieldCheck } from 'lucide-react';
 import { Modal } from '../../shared/ui/Modal';
 import { limits, type BoardFile } from '../documents/domain/document';
 import { sceneBounds } from '../editor/sceneCommands';
-import { backupBlob, downloadBlob } from './portableBackup';
+import { downloadProjectFile, downloadBlob } from './portableBackup';
 import { exportScene, visualSvg, visualPng } from './visualExport';
 export function ExportDialog({
   file,
@@ -15,7 +15,7 @@ export function ExportDialog({
   selected: string[];
   onClose: () => void;
 }) {
-  const [format, setFormat] = useState<'json' | 'svg' | 'png'>('json');
+  const [format, setFormat] = useState<'ybx' | 'svg' | 'png'>('ybx');
   const [scope, setScope] = useState('all');
   const [background, setBackground] = useState<'transparent' | 'light' | 'dark'>('transparent');
   const [scale, setScale] = useState(1);
@@ -32,14 +32,13 @@ export function ExportDialog({
     setError('');
     setDone(false);
     try {
-      let blob: Blob;
-      if (format === 'json') blob = await backupBlob(file);
+      if (format === 'ybx') await downloadProjectFile(file);
       else {
         const svg = await visualSvg(file, scope === 'selected' ? selected : null, background);
-        blob = format === 'svg' ? svg.blob : await visualPng(svg, scale);
+        const blob = format === 'svg' ? svg.blob : await visualPng(svg, scale);
+        downloadBlob(blob, `${file.document.name}.${format}`);
       }
-      downloadBlob(blob, `${file.document.name}.${format === 'json' ? 'yubu.json' : format}`);
-      recordDiagnostic(format === 'json' ? 'backup_exported' : 'visual_export_completed');
+      recordDiagnostic(format === 'ybx' ? 'backup_exported' : 'visual_export_completed');
       setDone(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Export failed. Your board is unchanged.');
@@ -49,13 +48,13 @@ export function ExportDialog({
   };
   return (
     <Modal title="Take your ideas with you" onClose={onClose}>
-      <p className="muted">Make a backup to keep editing, or export an image to share.</p>
+      <p className="muted">Save a project to keep editing, or export an image to share.</p>
       <div className="export-formats">
         {(
           [
             {
-              id: 'json',
-              name: 'Yubu backup',
+              id: 'ybx',
+              name: 'Yubu project (.ybx)',
               icon: FileJson,
               detail: 'Editable · includes images',
             },
@@ -79,7 +78,7 @@ export function ExportDialog({
           </button>
         ))}
       </div>
-      {format !== 'json' && (
+      {format !== 'ybx' && (
         <label>
           What to export
           <select value={scope} onChange={(e) => setScope(e.target.value)}>
@@ -132,11 +131,11 @@ export function ExportDialog({
       )}
       <p className="export-note">
         <ShieldCheck size={17} />
-        {format === 'json'
+        {format === 'ybx'
           ? 'Keep this file somewhere safe. Browser storage can be cleared.'
-          : 'Images are visual copies. Export a Yubu backup to edit again later.'}
+          : 'Images are visual copies. Save a .ybx project to edit again later.'}
       </p>
-      {format !== 'json' && (
+      {format !== 'ybx' && (
         <label>
           Background
           <select
