@@ -322,18 +322,20 @@ export function fitCamera(scene: Scene, width: number, height: number): Camera {
     zoom,
   };
 }
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 export function wrapText(text: string, width: number, fontSize: number): string[] {
   const length = Math.max(1, Math.floor((width - 28) / (fontSize * 0.6)));
   return text.split('\n').flatMap((line) => {
     const result: string[] = [];
-    let pending = line;
+    let pending = Array.from(graphemes.segment(line), (part) => part.segment);
     while (pending.length > length) {
       let split = pending.lastIndexOf(' ', length);
       if (split <= 0) split = length;
-      result.push(pending.slice(0, split));
-      pending = pending.slice(split).trimStart();
+      result.push(pending.slice(0, split).join(''));
+      pending = pending.slice(split);
+      while (pending[0] === ' ') pending.shift();
     }
-    result.push(pending);
+    result.push(pending.join(''));
     return result;
   });
 }

@@ -1,5 +1,6 @@
 import type { BoardElement, Style } from '../../documents/domain/document';
 import { wrapText } from '../sceneCommands';
+import { ReferenceSymbolArtwork } from './ReferenceSymbolArtwork';
 type NativeShape = Extract<BoardElement, { kind: 'shape' }>;
 export function NativeSymbolArtwork({
   element: e,
@@ -79,11 +80,13 @@ export function NativeSymbolArtwork({
               {e.shape === 'dollar-coin' && <circle cx="50" cy="50" r="43" />}
               <path d="M65 33 C60 22 34 24 34 39 C34 53 66 47 66 62 C66 77 40 80 33 67 M50 18 V83" />
             </>
-          ) : (
+          ) : e.shape === 'person' ? (
             <>
               <circle cx="50" cy="28" r="15" />
               <path d="M17 90 C17 57 83 57 83 90 Z" />
             </>
+          ) : (
+            <ReferenceSymbolArtwork shape={e.shape} />
           )}
         </g>
       </svg>

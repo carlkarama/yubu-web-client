@@ -53,6 +53,20 @@ export const nativeSymbolNames = [
   'dollar-sign',
   'dollar-coin',
   'government-building',
+  'check',
+  'check-circle',
+  'clock',
+  'alert-circle',
+  'calendar',
+  'progress',
+  'minus',
+  'arrow-down',
+  'arrow-up',
+  'arrow-left',
+  'arrow-right',
+  'arrow-down-circle',
+  'arrows-up-down',
+  'refresh',
 ] as const;
 export function isNativeSymbol(shape: string): boolean {
   return nativeSymbolNames.some((name) => name === shape);
@@ -63,6 +77,10 @@ export const shapeNames = [
   'line',
   'bracket',
   'dashed-rectangle',
+  'pill',
+  'vertical-line',
+  'slider',
+  'quadrant-grid',
 ] as const;
 const base = z.object({
   id,

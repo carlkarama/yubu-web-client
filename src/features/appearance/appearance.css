@@ -105,6 +105,22 @@ html,
   gap: 12px;
   margin-top: 20px;
 }
+.symbol-library-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.symbol-library-filters label {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.symbol-library-filters input,
+.symbol-library-filters select {
+  width: 100%;
+  min-width: 0;
+}
 .shape-preset {
   display: flex;
   align-items: center;

@@ -36,7 +36,10 @@ export const ElementArtwork = memo(function ElementArtwork({
       e.kind === 'stroke' ||
       e.kind === 'frame' ||
       (e.kind === 'shape' &&
-        (isNativeSymbol(e.shape) || ['line', 'bracket', 'dashed-rectangle'].includes(e.shape))),
+        (isNativeSymbol(e.shape) ||
+          ['line', 'bracket', 'dashed-rectangle', 'vertical-line', 'quadrant-grid'].includes(
+            e.shape,
+          ))),
   );
   const shapeProps = { fill: s.fill, stroke: s.stroke, strokeWidth: s.strokeWidth };
   if (e.kind === 'stroke')
@@ -82,7 +85,40 @@ export const ElementArtwork = memo(function ElementArtwork({
           fillOpacity={0.35}
           strokeDasharray="6 5"
         />
-      ) : e.kind === 'text' ? null : e.kind === 'shape' && e.shape === 'line' ? (
+      ) : e.kind === 'text' ? null : e.kind === 'shape' && e.shape === 'slider' ? (
+        <>
+          <rect
+            x={0}
+            y={e.height * 0.4}
+            width={e.width}
+            height={e.height * 0.2}
+            rx={e.height * 0.1}
+            fill={s.stroke}
+          />
+          <circle
+            cx={e.width / 2}
+            cy={e.height / 2}
+            r={Math.min(e.width / 2, e.height * 0.32)}
+            fill={s.fill}
+          />
+        </>
+      ) : e.kind === 'shape' && e.shape === 'quadrant-grid' ? (
+        <path
+          d={`M0 0H${e.width}V${e.height}H0Z M${e.width / 2} 0V${e.height} M0 ${e.height / 2}H${e.width}`}
+          fill="none"
+          stroke={s.stroke}
+          strokeWidth={s.strokeWidth}
+        />
+      ) : e.kind === 'shape' && e.shape === 'vertical-line' ? (
+        <line
+          x1={e.width / 2}
+          y1={0}
+          x2={e.width / 2}
+          y2={e.height}
+          stroke={s.stroke}
+          strokeWidth={s.strokeWidth}
+        />
+      ) : e.kind === 'shape' && e.shape === 'line' ? (
         <line
           x1={0}
           y1={e.height / 2}
@@ -121,14 +157,25 @@ export const ElementArtwork = memo(function ElementArtwork({
           {...shapeProps}
         />
       ) : (
-        <rect width={e.width} height={e.height} rx={e.kind === 'note' ? 2 : 8} {...shapeProps} />
+        <rect
+          width={e.width}
+          height={e.height}
+          rx={
+            e.kind === 'note'
+              ? 2
+              : e.kind === 'shape' && e.shape === 'pill'
+                ? Math.min(e.width, e.height) / 2
+                : 8
+          }
+          {...shapeProps}
+        />
       )}
       {e.kind === 'note' && (
         <path d={`M${e.width - 20},${e.height} l20,-20 v20 Z`} fill="#000000" opacity="0.06" />
       )}
       <text
         fill={s.textColor}
-        fontFamily="Inter, sans-serif"
+        fontFamily="Inter, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif"
         fontSize={e.kind === 'frame' ? 12 : s.fontSize}
         fontWeight={e.kind === 'frame' ? 600 : 400}
       >

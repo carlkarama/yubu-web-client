@@ -88,7 +88,8 @@ export function PropertiesPanel({
   };
   const isOutline =
     el?.kind === 'shape' &&
-    (isNativeSymbol(el.shape) || ['line', 'bracket', 'dashed-rectangle'].includes(el.shape));
+    (isNativeSymbol(el.shape) ||
+      ['line', 'bracket', 'dashed-rectangle', 'vertical-line', 'quadrant-grid'].includes(el.shape));
   const styleFields: ('fill' | 'stroke' | 'textColor')[] = isOutline
     ? ['stroke', 'textColor']
     : ['fill', 'stroke', 'textColor'];
@@ -412,19 +413,13 @@ export function PropertiesPanel({
         <fieldset disabled={readOnly}>
           <div className="inline-fields">
             <select ref={type} aria-label="Element type">
-              <option value="rectangle">Rectangle</option>
-              <option value="ellipse">Ellipse</option>
-              <option value="diamond">Diamond</option>
-              <option value="person">Person</option>
-              <option value="ai-chip">AI chip</option>
-              <option value="bank">Bank</option>
-              <option value="umbrella">Umbrella</option>
-              <option value="dollar-sign">Dollar sign</option>
-              <option value="dollar-coin">Dollar coin</option>
-              <option value="government-building">Government building</option>
-              <option value="line">Line</option>
-              <option value="bracket">Bracket</option>
-              <option value="dashed-rectangle">Dashed rectangle</option>
+              {shapeNames.map((name) => (
+                <option key={name} value={name}>
+                  {name === 'ai-chip'
+                    ? 'AI chip'
+                    : name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())}
+                </option>
+              ))}
               <option value="note">Sticky note</option>
               <option value="text">Text</option>
             </select>
